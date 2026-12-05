@@ -1,0 +1,49 @@
+{
+  "query": "住宿费超标需要提交哪些证明并经过谁审批？",
+  "embedding_model": "bge-small-zh-v1.5",
+  "reranker_model": "bge-reranker-base",
+  "candidate_count": 7,
+  "result_count": 5,
+  "latency_ms": {
+    "retrieval": 3856.1,
+    "rerank": 2777.66,
+    "total": 6633.76
+  },
+  "results": [
+    {
+      "section": "住宿费超标处理",
+      "retrieval_score": 0.7486237287521362,
+      "rerank_score": 0.9996368885040283,
+      "retrieval_rank": 1,
+      "rank": 1
+    },
+    {
+      "section": "报销时限",
+      "retrieval_score": 0.5850907564163208,
+      "rerank_score": 0.7341467142105103,
+      "retrieval_rank": 3,
+      "rank": 2
+    },
+    {
+      "section": "住宿标准",
+      "retrieval_score": 0.5984997749328613,
+      "rerank_score": 0.717620849609375,
+      "retrieval_rank": 2,
+      "rank": 3
+    },
+    {
+      "section": "适用范围",
+      "retrieval_score": 0.48658835887908936,
+      "rerank_score": 0.7050656080245972,
+      "retrieval_rank": 4,
+      "rank": 4
+    },
+    {
+      "section": "安全事件报告",
+      "retrieval_score": 0.33061352372169495,
+      "rerank_score": 0.00020963308634236455,
+      "retrieval_rank": 7,
+      "rank": 5
+    }
+  ]
+}

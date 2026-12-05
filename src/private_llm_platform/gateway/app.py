@@ -1,6 +1,7 @@
-"""FastAPI gateway for generation and embedding backends."""
+"""FastAPI gateway for generation, embedding, and reranking backends."""
 
 import base64
+import math
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from time import time
@@ -16,6 +17,11 @@ from private_llm_platform.knowledge.embedding import (
     EmbeddingBackend,
     EmbeddingBackendError,
     SentenceTransformerEmbeddingBackend,
+)
+from private_llm_platform.knowledge.reranking import (
+    RerankerBackend,
+    RerankerBackendError,
+    TransformersRerankerBackend,
 )
 
 from .config import GatewaySettings
@@ -70,6 +76,7 @@ def create_app(
     upstream_transport: httpx.AsyncBaseTransport | httpx.BaseTransport | None = None,
     model_registry: ModelRegistry | None = None,
     embedding_backend: EmbeddingBackend | None = None,
+    reranker_backend: RerankerBackend | None = None,
 ) -> FastAPI:
     """Create a gateway application.
 
@@ -78,6 +85,7 @@ def create_app(
         upstream_transport: Optional HTTPX transport used by tests.
         model_registry: Optional logical model registry used by tests.
         embedding_backend: Optional embedding backend used by tests.
+        reranker_backend: Optional reranker backend used by tests.
 
     Returns:
         Configured FastAPI application.
@@ -95,6 +103,13 @@ def create_app(
             model_name=resolved_settings.embedding_model_name,
             device=resolved_settings.embedding_device,
         )
+    )
+    resolved_reranker_backend = reranker_backend or TransformersRerankerBackend(
+        resolved_settings.reranker_model_path,
+        model_name=resolved_settings.reranker_model_name,
+        device=resolved_settings.reranker_device,
+        max_length=resolved_settings.reranker_max_length,
+        batch_size=resolved_settings.reranker_batch_size,
     )
     registry_created = int(time())
 
@@ -166,7 +181,11 @@ def create_app(
     @application.get("/v1/models")
     async def list_models() -> dict[str, Any]:
         model_names = sorted(
-            {*resolved_registry.names, resolved_embedding_backend.model_name}
+            {
+                *resolved_registry.names,
+                resolved_embedding_backend.model_name,
+                resolved_reranker_backend.model_name,
+            }
         )
         return {
             "object": "list",
@@ -345,6 +364,165 @@ def create_app(
                     "prompt_tokens": result.prompt_tokens,
                     "total_tokens": result.prompt_tokens,
                 },
+            }
+        )
+
+    @application.post("/v1/rerank")
+    async def create_rerank(request: Request) -> Response:
+        request_id = _request_id(request)
+        try:
+            payload = await request.json()
+        except ValueError:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body must be valid JSON",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        if not isinstance(payload, dict):
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body must be a JSON object",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        model = payload.get("model")
+        if not isinstance(model, str) or not model:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request field 'model' must be a non-empty string",
+                request_id=request_id,
+                retryable=False,
+            )
+        if model != resolved_reranker_backend.model_name:
+            return _error_response(
+                status_code=404,
+                code="MODEL_NOT_FOUND",
+                message=f"The model {model!r} does not exist",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        query = payload.get("query")
+        if not isinstance(query, str) or not query.strip():
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request field 'query' must be a non-empty string",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        raw_documents = payload.get("documents")
+        if (
+            not isinstance(raw_documents, list)
+            or not raw_documents
+            or len(raw_documents) > 100
+        ):
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="documents must contain between 1 and 100 items",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        documents: list[str] = []
+        response_documents: list[dict[str, Any]] = []
+        for item in raw_documents:
+            if isinstance(item, str) and item.strip():
+                documents.append(item)
+                response_documents.append({"text": item})
+            elif (
+                isinstance(item, dict)
+                and isinstance(item.get("text"), str)
+                and item["text"].strip()
+            ):
+                documents.append(item["text"])
+                response_documents.append(dict(item))
+            else:
+                return _error_response(
+                    status_code=400,
+                    code="INVALID_REQUEST",
+                    message=(
+                        "Each document must be text or an object "
+                        "with non-empty text"
+                    ),
+                    request_id=request_id,
+                    retryable=False,
+                )
+
+        top_n = payload.get("top_n", len(documents))
+        if isinstance(top_n, bool) or not isinstance(top_n, int) or top_n <= 0:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="top_n must be a positive integer",
+                request_id=request_id,
+                retryable=False,
+            )
+        top_n = min(top_n, len(documents))
+
+        return_documents = payload.get("return_documents", False)
+        if not isinstance(return_documents, bool):
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="return_documents must be a boolean",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        try:
+            scores = await run_in_threadpool(
+                resolved_reranker_backend.score,
+                query,
+                documents,
+            )
+        except RerankerBackendError:
+            return _error_response(
+                status_code=503,
+                code="RERANKER_UNAVAILABLE",
+                message="Reranker backend is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+
+        if len(scores) != len(documents) or any(
+            not math.isfinite(score) for score in scores
+        ):
+            return _error_response(
+                status_code=503,
+                code="RERANKER_UNAVAILABLE",
+                message="Reranker backend returned invalid scores",
+                request_id=request_id,
+                retryable=True,
+            )
+
+        ranked_indices = sorted(
+            range(len(documents)),
+            key=lambda index: (-scores[index], index),
+        )[:top_n]
+        results = []
+        for index in ranked_indices:
+            item: dict[str, Any] = {
+                "index": index,
+                "relevance_score": scores[index],
+            }
+            if return_documents:
+                item["document"] = response_documents[index]
+            results.append(item)
+
+        return JSONResponse(
+            {
+                "id": f"rerank-{uuid4()}",
+                "model": resolved_reranker_backend.model_name,
+                "results": results,
             }
         )
 

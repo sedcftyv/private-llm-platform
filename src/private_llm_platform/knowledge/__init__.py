@@ -2,7 +2,8 @@
 
 from .chunking import chunk_document
 from .embedding import EmbeddingBackend, EmbeddingResult
-from .models import DocumentChunk, SearchResult
+from .models import DocumentChunk, RerankResult, SearchResult
+from .reranking import RerankerBackend, rerank_search_results
 from .store import FaissKnowledgeBase
 
 __all__ = [
@@ -10,6 +11,9 @@ __all__ = [
     "EmbeddingBackend",
     "EmbeddingResult",
     "FaissKnowledgeBase",
+    "RerankResult",
+    "RerankerBackend",
     "SearchResult",
     "chunk_document",
+    "rerank_search_results",
 ]

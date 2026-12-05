@@ -7,7 +7,8 @@ import numpy as np
 
 from private_llm_platform.knowledge.chunking import chunk_document
 from private_llm_platform.knowledge.embedding import EmbeddingResult
-from private_llm_platform.knowledge.models import DocumentChunk
+from private_llm_platform.knowledge.models import DocumentChunk, SearchResult
+from private_llm_platform.knowledge.reranking import rerank_search_results
 from private_llm_platform.knowledge.store import FaissKnowledgeBase
 
 
@@ -34,6 +35,14 @@ class KeywordEmbeddingBackend:
             vectors=np.asarray(vectors, dtype=np.float32),
             prompt_tokens=sum(len(text) for text in texts),
         )
+
+
+class KeywordRerankerBackend:
+    model_name = "keyword-reranker"
+
+    def score(self, query: str, documents: Sequence[str]) -> list[float]:
+        assert "住宿" in query
+        return [0.99 if "超标" in document else 0.1 for document in documents]
 
 
 def _chunk(chunk_id: str, section: str, content: str) -> DocumentChunk:
@@ -116,3 +125,26 @@ def test_faiss_index_round_trip_and_semantic_search(tmp_path: Path) -> None:
     assert (index_path / "index.faiss").is_file()
     assert (index_path / "metadata.json").is_file()
     assert (index_path / "manifest.json").is_file()
+
+
+def test_reranker_reorders_candidates_and_preserves_retrieval_scores() -> None:
+    normal = _chunk("travel-normal", "住宿标准", "住宿标准以内凭发票报销。")
+    exception = _chunk("travel-exception", "超标处理", "住宿费超标需要说明和审批。")
+    candidates = [
+        SearchResult(chunk=normal, score=0.82, rank=1),
+        SearchResult(chunk=exception, score=0.78, rank=2),
+    ]
+
+    results = rerank_search_results(
+        "住宿费超标怎么办？",
+        candidates,
+        KeywordRerankerBackend(),
+        limit=2,
+    )
+
+    assert results[0].chunk.chunk_id == "travel-exception"
+    assert results[0].retrieval_rank == 2
+    assert results[0].retrieval_score == 0.78
+    assert results[0].rerank_score == 0.99
+    assert results[0].rank == 1
+    assert results[1].retrieval_rank == 1

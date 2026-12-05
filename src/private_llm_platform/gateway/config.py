@@ -16,6 +16,17 @@ def _positive_float(name: str, default: float) -> float:
     return value
 
 
+def _positive_int(name: str, default: int) -> int:
+    raw_value = os.getenv(name)
+    if raw_value is None:
+        return default
+
+    value = int(raw_value)
+    if value <= 0:
+        raise ValueError(f"{name} must be greater than zero")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class GatewaySettings:
     """Runtime settings for the gateway."""
@@ -27,6 +38,11 @@ class GatewaySettings:
     embedding_model_name: str = "bge-small-zh-v1.5"
     embedding_model_path: str = "BAAI/bge-small-zh-v1.5"
     embedding_device: str = "cpu"
+    reranker_model_name: str = "bge-reranker-base"
+    reranker_model_path: str = "BAAI/bge-reranker-base"
+    reranker_device: str = "cpu"
+    reranker_max_length: int = 512
+    reranker_batch_size: int = 8
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -59,4 +75,15 @@ class GatewaySettings:
                 "BAAI/bge-small-zh-v1.5",
             ),
             embedding_device=os.getenv("EMBEDDING_DEVICE", "cpu"),
+            reranker_model_name=os.getenv(
+                "RERANKER_MODEL_NAME",
+                "bge-reranker-base",
+            ),
+            reranker_model_path=os.getenv(
+                "RERANKER_MODEL_PATH",
+                "BAAI/bge-reranker-base",
+            ),
+            reranker_device=os.getenv("RERANKER_DEVICE", "cpu"),
+            reranker_max_length=_positive_int("RERANKER_MAX_LENGTH", 512),
+            reranker_batch_size=_positive_int("RERANKER_BATCH_SIZE", 8),
         )

@@ -1,0 +1,5 @@
+Day 5 reranker smoke test passed
+model: bge-reranker-base
+top result: lodging-exception
+top score: 0.999328
+normalized scores: passed

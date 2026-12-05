@@ -2,8 +2,8 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 4 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
-能力路由、BGE Embedding，以及 Markdown/TXT 到 FAISS 的可检索知识库。
+当前进度：Day 5 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+能力路由、BGE Embedding、FAISS 知识库，以及 BGE Cross-Encoder 重排。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -147,3 +147,49 @@ curl http://127.0.0.1:8080/v1/embeddings \
 配置坚持使用 CPU。
 
 Day 4 实测结果见 [`artifacts/day4/README.md`](artifacts/day4/README.md)。
+
+## Day 5
+
+Reranker 使用 `BAAI/bge-reranker-base`，与 Embedding 一样默认在 CPU 上运行。
+检索链路先用 FAISS 召回最多 20 个候选，再用 Cross-Encoder 对问题和候选文本逐对
+打分并保留前 5 个。结果同时保留 `retrieval_score`、`rerank_score`、
+`retrieval_rank` 和最终 `rank`，便于后续失败归因。
+
+运行真实知识库重排：
+
+```bash
+.venv/bin/python scripts/rerank_knowledge_base.py \
+  '住宿费超标需要提交哪些证明并经过谁审批？' \
+  --index data/knowledge_base \
+  --retrieve-limit 20 \
+  --top-n 5
+```
+
+启动网关后，可以直接调用 Reranker 接口：
+
+```bash
+curl http://127.0.0.1:8080/v1/rerank \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "bge-reranker-base",
+    "query": "住宿费超标后需要什么材料和审批？",
+    "documents": [
+      {"id": "normal", "text": "住宿费在标准以内凭发票报销。"},
+      {"id": "exception", "text": "住宿费超标需提交说明和证明并经过审批。"}
+    ],
+    "top_n": 2,
+    "return_documents": true
+  }'
+```
+
+运行真实接口验收：
+
+```bash
+./scripts/start_gateway.sh
+# 在另一个终端执行
+.venv/bin/python scripts/reranker_smoke_test.py
+```
+
+可通过 `RERANKER_MODEL_PATH`、`RERANKER_DEVICE`、
+`RERANKER_MAX_LENGTH` 和 `RERANKER_BATCH_SIZE` 修改运行配置。Day 5 实测结果和
+已知限制见 [`artifacts/day5/README.md`](artifacts/day5/README.md)。

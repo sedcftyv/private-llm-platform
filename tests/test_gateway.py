@@ -36,15 +36,28 @@ class FakeEmbeddingBackend:
         return self.encode_documents(texts)
 
 
+class FakeRerankerBackend:
+    model_name = "bge-reranker-base"
+
+    def score(self, query: str, documents: Sequence[str]) -> list[float]:
+        assert query
+        return [
+            0.95 if "超标" in document else 0.2 if "住宿" in document else 0.01
+            for document in documents
+        ]
+
+
 def make_client(
     handler: httpx.MockTransport,
     *,
     embedding_backend: FakeEmbeddingBackend | None = None,
+    reranker_backend: FakeRerankerBackend | None = None,
 ) -> TestClient:
     app = create_app(
         GatewaySettings(upstream_base_url="http://upstream.test"),
         upstream_transport=handler,
         embedding_backend=embedding_backend,
+        reranker_backend=reranker_backend,
     )
     return TestClient(app)
 
@@ -94,6 +107,7 @@ def test_models_lists_registered_generation_and_embedding_models() -> None:
 
     assert response.status_code == 200
     assert [model["id"] for model in response.json()["data"]] == [
+        "bge-reranker-base",
         "bge-small-zh-v1.5",
         "qwen3-fast",
         "qwen3-reasoning",
@@ -183,6 +197,77 @@ def test_embeddings_rejects_token_ids_and_unknown_model() -> None:
     assert missing_model_response.json()["error"]["code"] == "INVALID_REQUEST"
     assert dimensions_response.status_code == 400
     assert dimensions_response.json()["error"]["code"] == "UNSUPPORTED_DIMENSIONS"
+
+
+def test_rerank_orders_documents_and_optionally_returns_them() -> None:
+    transport = httpx.MockTransport(lambda _: httpx.Response(500))
+    documents = [
+        {"id": "normal", "text": "住宿标准以内凭发票报销。"},
+        {"id": "exception", "text": "住宿费超标需要说明和审批。"},
+        {"id": "security", "text": "账号异常后修改密码。"},
+    ]
+    with make_client(
+        transport,
+        reranker_backend=FakeRerankerBackend(),
+    ) as client:
+        response = client.post(
+            "/v1/rerank",
+            json={
+                "model": "bge-reranker-base",
+                "query": "住宿费超标怎么办？",
+                "documents": documents,
+                "top_n": 2,
+                "return_documents": True,
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.json()["model"] == "bge-reranker-base"
+    assert response.json()["results"] == [
+        {
+            "index": 1,
+            "relevance_score": 0.95,
+            "document": documents[1],
+        },
+        {
+            "index": 0,
+            "relevance_score": 0.2,
+            "document": documents[0],
+        },
+    ]
+
+
+def test_rerank_rejects_invalid_requests_without_loading_model() -> None:
+    transport = httpx.MockTransport(lambda _: httpx.Response(500))
+    with make_client(
+        transport,
+        reranker_backend=FakeRerankerBackend(),
+    ) as client:
+        unknown_model = client.post(
+            "/v1/rerank",
+            json={"model": "unknown", "query": "q", "documents": ["d"]},
+        )
+        empty_query = client.post(
+            "/v1/rerank",
+            json={
+                "model": "bge-reranker-base",
+                "query": "",
+                "documents": ["d"],
+            },
+        )
+        invalid_documents = client.post(
+            "/v1/rerank",
+            json={
+                "model": "bge-reranker-base",
+                "query": "q",
+                "documents": [{"id": "missing-text"}],
+            },
+        )
+
+    assert unknown_model.status_code == 404
+    assert unknown_model.json()["error"]["code"] == "MODEL_NOT_FOUND"
+    assert empty_query.status_code == 400
+    assert invalid_documents.status_code == 400
 
 
 def test_non_streaming_chat_completion_is_forwarded() -> None:
