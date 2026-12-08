@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 8 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 9 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答、结构化报告生成，以及包含证据和事实标签的固定回归评测集。
+问答、结构化报告生成、固定回归评测集，以及检索/重排分层评测。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -291,3 +291,21 @@ Day 8 将示例知识库扩展为 8 份制度文档、31 个确定性分块，�
 数据集设计和维护方法见
 [`evals/datasets/README.md`](evals/datasets/README.md)，实测结果见
 [`artifacts/day8/README.md`](artifacts/day8/README.md)。
+
+## Day 9
+
+离线评测器使用 Day 8 的证据标签，分别计算 FAISS 召回和 BGE 重排后的
+Recall@1/5/20、MRR、NDCG@1/5/20、文档 MRR、Top-5 命中率和空召回率：
+
+```bash
+.venv/bin/python scripts/evaluate_retrieval.py
+```
+
+默认对全部 40 条样本运行，其中 35 条可回答样本参与排名指标，5 条无答案样本作为
+排除项单独计数。完整报告写入
+`artifacts/day9/retrieval-evaluation.json`；也可以使用 `--split dev` 或
+`--split test` 单独评测固定分割。
+
+本次真实 CPU 评测中，重排将整体 MRR 从 `0.900000` 提升到 `1.000000`，
+Recall@5 从 `0.928571` 提升到 `0.992857`。指标定义、弱项分析和完整结果见
+[`artifacts/day9/README.md`](artifacts/day9/README.md)。

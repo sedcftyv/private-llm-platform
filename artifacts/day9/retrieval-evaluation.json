@@ -1,0 +1,3477 @@
+{
+  "dataset": "evals/datasets/knowledge_eval.jsonl",
+  "split": "all",
+  "embedding_model": "bge-small-zh-v1.5",
+  "reranker_model": "bge-reranker-base",
+  "sample_count": 40,
+  "evaluated_count": 35,
+  "excluded_abstention_count": 5,
+  "retrieve_limit": 20,
+  "rerank_limit": 20,
+  "cutoffs": [
+    1,
+    5,
+    20
+  ],
+  "overall": {
+    "evaluated_count": 35,
+    "retrieval": {
+      "recall_at": {
+        "1": 0.702381,
+        "5": 0.928571,
+        "20": 1.0
+      },
+      "mrr": 0.9,
+      "ndcg_at": {
+        "1": 0.828571,
+        "5": 0.887793,
+        "20": 0.917625
+      },
+      "document_mrr": 0.971429,
+      "top_5_hit_rate": 1.0
+    },
+    "rerank": {
+      "recall_at": {
+        "1": 0.809524,
+        "5": 0.992857,
+        "20": 1.0
+      },
+      "mrr": 1.0,
+      "ndcg_at": {
+        "1": 1.0,
+        "5": 0.985448,
+        "20": 0.989165
+      },
+      "document_mrr": 1.0,
+      "top_5_hit_rate": 1.0
+    },
+    "delta": {
+      "recall_at": {
+        "1": 0.107143,
+        "5": 0.064286,
+        "20": 0.0
+      },
+      "mrr": 0.1,
+      "ndcg_at": {
+        "1": 0.171429,
+        "5": 0.097655,
+        "20": 0.07154
+      }
+    },
+    "empty_retrieval_rate": 0.0
+  },
+  "by_split": {
+    "dev": {
+      "evaluated_count": 30,
+      "retrieval": {
+        "recall_at": {
+          "1": 0.783333,
+          "5": 0.95,
+          "20": 1.0
+        },
+        "mrr": 0.922222,
+        "ndcg_at": {
+          "1": 0.866667,
+          "5": 0.914583,
+          "20": 0.934219
+        },
+        "document_mrr": 0.983333,
+        "top_5_hit_rate": 1.0
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.883333,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.993231,
+          "20": 0.993231
+        },
+        "document_mrr": 1.0,
+        "top_5_hit_rate": 1.0
+      },
+      "delta": {
+        "recall_at": {
+          "1": 0.1,
+          "5": 0.05,
+          "20": 0.0
+        },
+        "mrr": 0.077778,
+        "ndcg_at": {
+          "1": 0.133333,
+          "5": 0.078648,
+          "20": 0.059012
+        }
+      },
+      "empty_retrieval_rate": 0.0
+    },
+    "test": {
+      "evaluated_count": 5,
+      "retrieval": {
+        "recall_at": {
+          "1": 0.216667,
+          "5": 0.8,
+          "20": 1.0
+        },
+        "mrr": 0.766667,
+        "ndcg_at": {
+          "1": 0.6,
+          "5": 0.727051,
+          "20": 0.818063
+        },
+        "document_mrr": 0.9,
+        "top_5_hit_rate": 1.0
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.366667,
+          "5": 0.95,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.938745,
+          "20": 0.964771
+        },
+        "document_mrr": 1.0,
+        "top_5_hit_rate": 1.0
+      },
+      "delta": {
+        "recall_at": {
+          "1": 0.15,
+          "5": 0.15,
+          "20": 0.0
+        },
+        "mrr": 0.233333,
+        "ndcg_at": {
+          "1": 0.4,
+          "5": 0.211694,
+          "20": 0.146708
+        }
+      },
+      "empty_retrieval_rate": 0.0
+    }
+  },
+  "samples": [
+    {
+      "id": "case-001",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "住宿费超过公司标准后需要如何处理？",
+      "relevant_chunk_ids": [
+        "travel-policy-c187f0db1bf7"
+      ],
+      "relevant_document_ids": [
+        "travel-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-c87c2e5c5bd0",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-f366e28f1330",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-19a88f3a84a0",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-819c0d64ea74",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-ff3fa12d4c68"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-c187f0db1bf7": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-006e840d1929",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-6a345440ea24",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-c87c2e5c5bd0",
+          "procurement-policy-c48fef62931b",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-c187f0db1bf7": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-002",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "标准以内的住宿费凭什么材料报销？",
+      "relevant_chunk_ids": [
+        "travel-policy-7b13223992f0"
+      ],
+      "relevant_document_ids": [
+        "travel-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-f366e28f1330",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-006e840d1929",
+          "procurement-policy-c48fef62931b",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-382db4e5c1a8",
+          "procurement-policy-eec9163ec7a3",
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-f98b355a02bf",
+          "procurement-policy-18585ccbeb97",
+          "remote-work-policy-c87c2e5c5bd0",
+          "security-policy-2ccabdb61ab8",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-f366e28f1330",
+          "leave-policy-b442d73ebb94",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-6a345440ea24",
+          "travel-policy-382db4e5c1a8",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "leave-policy-006e840d1929",
+          "leave-policy-ff3fa12d4c68",
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-c87c2e5c5bd0",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-003",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "发现本人账号异常登录时应做什么？",
+      "relevant_chunk_ids": [
+        "security-policy-b26526b34803"
+      ],
+      "relevant_document_ids": [
+        "security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-b26526b34803",
+          "security-policy-745d79200fa1",
+          "data-retention-policy-f98b355a02bf",
+          "remote-work-policy-5180b05657c0",
+          "security-policy-2ccabdb61ab8",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-ffdda1a4c235",
+          "remote-work-policy-013fbe778991",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-13b00339141b",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-819c0d64ea74",
+          "travel-policy-b2086ee38ba6",
+          "data-retention-policy-b1bf687a7c5e",
+          "expense-policy-f366e28f1330"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-b26526b34803": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-b26526b34803",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-93e63e98af34",
+          "remote-work-policy-013fbe778991",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-819c0d64ea74",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-b26526b34803": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-004",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "敏感数据可以上传到个人邮箱或外部人工智能服务吗？",
+      "relevant_chunk_ids": [
+        "security-policy-2ccabdb61ab8"
+      ],
+      "relevant_document_ids": [
+        "security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-5180b05657c0",
+          "security-policy-b26526b34803",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-6f728cd5abd7",
+          "remote-work-policy-819c0d64ea74",
+          "data-retention-policy-93e63e98af34",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-c48fef62931b",
+          "travel-policy-b2086ee38ba6",
+          "data-retention-policy-13b00339141b",
+          "leave-policy-ff3fa12d4c68"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-2ccabdb61ab8": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-5180b05657c0",
+          "data-retention-policy-f98b355a02bf",
+          "security-policy-b26526b34803",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-819c0d64ea74",
+          "vendor-security-policy-ffdda1a4c235",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-13b00339141b",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-2ccabdb61ab8": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-005",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "未使用的年假如何结转？",
+      "relevant_chunk_ids": [
+        "leave-policy-ff3fa12d4c68"
+      ],
+      "relevant_document_ids": [
+        "leave-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-006e840d1929",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e",
+          "expense-policy-f366e28f1330",
+          "expense-policy-6a345440ea24",
+          "travel-policy-b2086ee38ba6",
+          "data-retention-policy-13b00339141b",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-382db4e5c1a8",
+          "remote-work-policy-819c0d64ea74",
+          "data-retention-policy-f98b355a02bf",
+          "remote-work-policy-c87c2e5c5bd0",
+          "data-retention-policy-93e63e98af34",
+          "security-policy-745d79200fa1",
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-ff3fa12d4c68": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-006e840d1929",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-f366e28f1330",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-0faffa83b6d6",
+          "security-policy-745d79200fa1",
+          "travel-policy-382db4e5c1a8",
+          "data-retention-policy-b1bf687a7c5e",
+          "expense-policy-6a345440ea24",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-ff3fa12d4c68": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-006",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "连续病假超过两个工作日需要提供什么？",
+      "relevant_chunk_ids": [
+        "leave-policy-b442d73ebb94"
+      ],
+      "relevant_document_ids": [
+        "leave-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-b442d73ebb94",
+          "leave-policy-006e840d1929",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "expense-policy-a0ebf7dbe0a1",
+          "remote-work-policy-c87c2e5c5bd0",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a6b06e7077a8",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-ffdda1a4c235",
+          "remote-work-policy-819c0d64ea74",
+          "travel-policy-7b13223992f0",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-382db4e5c1a8",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-b442d73ebb94": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-c87c2e5c5bd0",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-a6b06e7077a8",
+          "remote-work-policy-013fbe778991",
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-0faffa83b6d6",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-382db4e5c1a8",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-7b13223992f0",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-b442d73ebb94": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-007",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "单次事假超过三个工作日由谁审批？",
+      "relevant_chunk_ids": [
+        "leave-policy-006e840d1929"
+      ],
+      "relevant_document_ids": [
+        "leave-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-006e840d1929",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-c187f0db1bf7",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-18585ccbeb97",
+          "remote-work-policy-013fbe778991",
+          "expense-policy-6a345440ea24",
+          "remote-work-policy-819c0d64ea74",
+          "travel-policy-382db4e5c1a8",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-7b13223992f0",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-eec9163ec7a3",
+          "expense-policy-f366e28f1330"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-006e840d1929": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-006e840d1929",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-c87c2e5c5bd0",
+          "travel-policy-c187f0db1bf7",
+          "procurement-policy-eec9163ec7a3",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-6a345440ea24",
+          "remote-work-policy-819c0d64ea74",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-ffdda1a4c235",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-7b13223992f0",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-006e840d1929": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-008",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "申请连续六个工作日远程办公需要哪些审批？",
+      "relevant_chunk_ids": [
+        "remote-work-policy-c87c2e5c5bd0"
+      ],
+      "relevant_document_ids": [
+        "remote-work-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-5180b05657c0",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-006e840d1929",
+          "travel-policy-382db4e5c1a8",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-7b13223992f0",
+          "vendor-security-policy-0faffa83b6d6",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-6a345440ea24",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-6f728cd5abd7",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-18585ccbeb97",
+          "data-retention-policy-b1bf687a7c5e"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-c87c2e5c5bd0": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-006e840d1929",
+          "procurement-policy-eec9163ec7a3",
+          "leave-policy-ff3fa12d4c68",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-382db4e5c1a8",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-6a345440ea24",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-7b13223992f0"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-c87c2e5c5bd0": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-009",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "远程办公期间无法联系超过两小时会怎样？",
+      "relevant_chunk_ids": [
+        "remote-work-policy-013fbe778991"
+      ],
+      "relevant_document_ids": [
+        "remote-work-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-5180b05657c0",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-006e840d1929",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-b1bf687a7c5e",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-c187f0db1bf7",
+          "vendor-security-policy-0faffa83b6d6",
+          "travel-policy-7b13223992f0",
+          "security-policy-b26526b34803",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-a6b06e7077a8",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-2f0d923133cd"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-013fbe778991": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-5180b05657c0",
+          "security-policy-745d79200fa1",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-ffdda1a4c235",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-0faffa83b6d6",
+          "security-policy-b26526b34803",
+          "travel-policy-b2086ee38ba6",
+          "data-retention-policy-f98b355a02bf",
+          "travel-policy-7b13223992f0",
+          "data-retention-policy-b1bf687a7c5e",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-013fbe778991": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-010",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "生产中断时紧急采购可以先执行吗？",
+      "relevant_chunk_ids": [
+        "procurement-policy-18585ccbeb97"
+      ],
+      "relevant_document_ids": [
+        "procurement-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-19a88f3a84a0",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-6a345440ea24",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-2f0d923133cd",
+          "security-policy-745d79200fa1",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-18585ccbeb97": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-19a88f3a84a0",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-a0ebf7dbe0a1",
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-0faffa83b6d6",
+          "security-policy-745d79200fa1",
+          "leave-policy-2f0d923133cd",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-f98b355a02bf",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-006e840d1929",
+          "data-retention-policy-13b00339141b",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-18585ccbeb97": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-011",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "采购人员与供应商存在亲属关系时应如何处理？",
+      "relevant_chunk_ids": [
+        "procurement-policy-c48fef62931b"
+      ],
+      "relevant_document_ids": [
+        "procurement-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-e628d24f4b86",
+          "vendor-security-policy-19a88f3a84a0",
+          "vendor-security-policy-6f728cd5abd7",
+          "procurement-policy-eec9163ec7a3",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-6a345440ea24",
+          "travel-policy-7b13223992f0",
+          "security-policy-745d79200fa1",
+          "remote-work-policy-013fbe778991",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-c187f0db1bf7",
+          "security-policy-b26526b34803",
+          "remote-work-policy-c87c2e5c5bd0"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-c48fef62931b": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-6f728cd5abd7",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-e628d24f4b86",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a0ebf7dbe0a1",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-19a88f3a84a0",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-6a345440ea24",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "remote-work-policy-c87c2e5c5bd0",
+          "travel-policy-c187f0db1bf7",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-013fbe778991",
+          "security-policy-b26526b34803"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-c48fef62931b": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-012",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "哪些日常费用明确禁止报销？",
+      "relevant_chunk_ids": [
+        "expense-policy-f366e28f1330"
+      ],
+      "relevant_document_ids": [
+        "expense-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 0.3333333333333333,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.5,
+          "20": 0.5
+        },
+        "first_relevant_rank": 3,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-f366e28f1330",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-006e840d1929",
+          "procurement-policy-e628d24f4b86",
+          "data-retention-policy-13b00339141b",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-0faffa83b6d6",
+          "procurement-policy-c48fef62931b",
+          "expense-policy-6a345440ea24",
+          "security-policy-745d79200fa1",
+          "remote-work-policy-819c0d64ea74",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-f366e28f1330": 3
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-f366e28f1330",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-7b13223992f0",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-6a345440ea24",
+          "leave-policy-b442d73ebb94",
+          "procurement-policy-18585ccbeb97",
+          "travel-policy-c187f0db1bf7",
+          "data-retention-policy-93e63e98af34",
+          "procurement-policy-c48fef62931b",
+          "data-retention-policy-13b00339141b",
+          "leave-policy-006e840d1929",
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-f98b355a02bf",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-f366e28f1330": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-013",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "收到法律保全通知后还能按期删除数据吗？",
+      "relevant_chunk_ids": [
+        "data-retention-policy-13b00339141b"
+      ],
+      "relevant_document_ids": [
+        "data-retention-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-93e63e98af34",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-b1bf687a7c5e",
+          "expense-policy-a0ebf7dbe0a1",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-013fbe778991",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-ffdda1a4c235",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-b442d73ebb94",
+          "procurement-policy-c48fef62931b",
+          "security-policy-b26526b34803",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-13b00339141b": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-93e63e98af34",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-b1bf687a7c5e",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-2f0d923133cd",
+          "expense-policy-f366e28f1330",
+          "security-policy-2ccabdb61ab8",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-c48fef62931b",
+          "security-policy-b26526b34803",
+          "remote-work-policy-5180b05657c0",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-13b00339141b": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-014",
+      "split": "dev",
+      "category": "single_document_fact",
+      "question": "供应商合作终止后如何处理账号和公司数据？",
+      "relevant_chunk_ids": [
+        "vendor-security-policy-0faffa83b6d6"
+      ],
+      "relevant_document_ids": [
+        "vendor-security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-19a88f3a84a0",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-c48fef62931b",
+          "security-policy-745d79200fa1",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-93e63e98af34",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6",
+          "security-policy-b26526b34803",
+          "remote-work-policy-5180b05657c0",
+          "security-policy-2ccabdb61ab8",
+          "travel-policy-7b13223992f0",
+          "remote-work-policy-013fbe778991",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-b442d73ebb94"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-0faffa83b6d6": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-f98b355a02bf",
+          "security-policy-745d79200fa1",
+          "data-retention-policy-13b00339141b",
+          "security-policy-b26526b34803",
+          "data-retention-policy-93e63e98af34",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-2ccabdb61ab8",
+          "expense-policy-a0ebf7dbe0a1",
+          "procurement-policy-e628d24f4b86",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-5180b05657c0",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-7b13223992f0",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-b442d73ebb94"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-0faffa83b6d6": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-015",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "差旅行程结束后最迟多少个工作日提交报销？",
+      "relevant_chunk_ids": [
+        "travel-policy-b2086ee38ba6"
+      ],
+      "relevant_document_ids": [
+        "travel-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-382db4e5c1a8",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-006e840d1929",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-819c0d64ea74",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-93e63e98af34"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-b2086ee38ba6": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-ff3fa12d4c68",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-f366e28f1330",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-013fbe778991",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-6a345440ea24",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-819c0d64ea74"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-b2086ee38ba6": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-016",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "日常费用应在发生后多少个工作日内报销？",
+      "relevant_chunk_ids": [
+        "expense-policy-a0ebf7dbe0a1"
+      ],
+      "relevant_document_ids": [
+        "expense-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-006e840d1929",
+          "vendor-security-policy-0faffa83b6d6",
+          "travel-policy-7b13223992f0",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-6f728cd5abd7",
+          "procurement-policy-e628d24f4b86",
+          "travel-policy-c187f0db1bf7",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-18585ccbeb97",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-93e63e98af34",
+          "expense-policy-6a345440ea24"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-a0ebf7dbe0a1": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-7b13223992f0",
+          "leave-policy-006e840d1929",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-c87c2e5c5bd0",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-f98b355a02bf",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-e628d24f4b86",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-a0ebf7dbe0a1": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-017",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "员工密码至少需要多少位，并包含哪些类型字符？",
+      "relevant_chunk_ids": [
+        "security-policy-b26526b34803"
+      ],
+      "relevant_document_ids": [
+        "security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-b26526b34803",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-7b13223992f0",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-5180b05657c0",
+          "remote-work-policy-c87c2e5c5bd0",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-19a88f3a84a0",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-ffdda1a4c235",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-819c0d64ea74",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-f366e28f1330",
+          "travel-policy-c187f0db1bf7"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-b26526b34803": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-b26526b34803",
+          "vendor-security-policy-ffdda1a4c235",
+          "security-policy-745d79200fa1",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-819c0d64ea74",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-0faffa83b6d6",
+          "procurement-policy-c48fef62931b",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-f98b355a02bf",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-7b13223992f0",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-6f728cd5abd7",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-c187f0db1bf7"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-b26526b34803": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-018",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "员工发现疑似数据泄露后应在多久内报告？",
+      "relevant_chunk_ids": [
+        "security-policy-745d79200fa1"
+      ],
+      "relevant_document_ids": [
+        "security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 0.5,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.6309297535714575,
+          "20": 0.6309297535714575
+        },
+        "first_relevant_rank": 2,
+        "first_relevant_document_rank": 2,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-f98b355a02bf",
+          "security-policy-b26526b34803",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-b2086ee38ba6",
+          "data-retention-policy-93e63e98af34",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a0ebf7dbe0a1",
+          "remote-work-policy-013fbe778991",
+          "vendor-security-policy-19a88f3a84a0",
+          "leave-policy-ff3fa12d4c68",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-5180b05657c0",
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-ffdda1a4c235",
+          "data-retention-policy-13b00339141b",
+          "leave-policy-2f0d923133cd",
+          "security-policy-2ccabdb61ab8"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-b1bf687a7c5e",
+          "security-policy-b26526b34803",
+          "remote-work-policy-c87c2e5c5bd0",
+          "data-retention-policy-f98b355a02bf",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-013fbe778991",
+          "data-retention-policy-13b00339141b",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-ffdda1a4c235",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-c48fef62931b",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-019",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "采购达到什么金额需要至少三家供应商报价？",
+      "relevant_chunk_ids": [
+        "procurement-policy-e628d24f4b86"
+      ],
+      "relevant_document_ids": [
+        "procurement-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-6a345440ea24",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-19a88f3a84a0",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-c187f0db1bf7",
+          "leave-policy-006e840d1929",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-c87c2e5c5bd0",
+          "data-retention-policy-b1bf687a7c5e",
+          "security-policy-2ccabdb61ab8",
+          "leave-policy-ff3fa12d4c68"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-e628d24f4b86": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-19a88f3a84a0",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "data-retention-policy-b1bf687a7c5e",
+          "travel-policy-b2086ee38ba6",
+          "security-policy-2ccabdb61ab8",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-6f728cd5abd7",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-006e840d1929",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-e628d24f4b86": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-020",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "五万元和二十万元采购分别增加什么审批？",
+      "relevant_chunk_ids": [
+        "procurement-policy-eec9163ec7a3"
+      ],
+      "relevant_document_ids": [
+        "procurement-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-c48fef62931b",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-7b13223992f0",
+          "leave-policy-006e840d1929",
+          "vendor-security-policy-19a88f3a84a0",
+          "remote-work-policy-c87c2e5c5bd0",
+          "security-policy-2ccabdb61ab8",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-93e63e98af34",
+          "travel-policy-382db4e5c1a8"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-eec9163ec7a3": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-382db4e5c1a8",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-7b13223992f0",
+          "security-policy-2ccabdb61ab8",
+          "data-retention-policy-f98b355a02bf"
+        ],
+        "relevant_chunk_ranks": {
+          "procurement-policy-eec9163ec7a3": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-021",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "供应商发现涉及公司系统的安全事件后多久通知？",
+      "relevant_chunk_ids": [
+        "vendor-security-policy-6f728cd5abd7"
+      ],
+      "relevant_document_ids": [
+        "vendor-security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-013fbe778991",
+          "expense-policy-a0ebf7dbe0a1",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-ff3fa12d4c68",
+          "data-retention-policy-b1bf687a7c5e",
+          "security-policy-b26526b34803",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-006e840d1929"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-6f728cd5abd7": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6",
+          "security-policy-b26526b34803",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-13b00339141b",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-c87c2e5c5bd0",
+          "procurement-policy-c48fef62931b",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-6f728cd5abd7": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-022",
+      "split": "dev",
+      "category": "exact_value",
+      "question": "供应商账号多久未使用应暂停？",
+      "relevant_chunk_ids": [
+        "vendor-security-policy-ffdda1a4c235"
+      ],
+      "relevant_document_ids": [
+        "vendor-security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-6f728cd5abd7",
+          "expense-policy-a0ebf7dbe0a1",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-013fbe778991",
+          "data-retention-policy-f98b355a02bf",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-b26526b34803",
+          "data-retention-policy-13b00339141b",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-819c0d64ea74",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-c87c2e5c5bd0",
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-93e63e98af34",
+          "leave-policy-b442d73ebb94"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-ffdda1a4c235": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-ffdda1a4c235",
+          "vendor-security-policy-0faffa83b6d6",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-18585ccbeb97",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-ff3fa12d4c68",
+          "expense-policy-a0ebf7dbe0a1",
+          "security-policy-b26526b34803",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-819c0d64ea74",
+          "vendor-security-policy-19a88f3a84a0"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-ffdda1a4c235": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-023",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "差旅住宿费和普通日常费用的报销时限是否相同？",
+      "relevant_chunk_ids": [
+        "travel-policy-b2086ee38ba6",
+        "expense-policy-a0ebf7dbe0a1"
+      ],
+      "relevant_document_ids": [
+        "travel-policy",
+        "expense-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 0.5,
+          "20": 1.0
+        },
+        "mrr": 0.5,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.38685280723454163,
+          "20": 0.6052602440527057
+        },
+        "first_relevant_rank": 2,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-7b13223992f0",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-013fbe778991",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-2f0d923133cd",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-819c0d64ea74",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-c48fef62931b",
+          "security-policy-2ccabdb61ab8",
+          "procurement-policy-18585ccbeb97"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-b2086ee38ba6": 6,
+          "expense-policy-a0ebf7dbe0a1": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.8772153153380493,
+          "20": 0.8772153153380493
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-382db4e5c1a8",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-006e840d1929",
+          "expense-policy-6a345440ea24",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-18585ccbeb97",
+          "data-retention-policy-b1bf687a7c5e",
+          "leave-policy-2f0d923133cd",
+          "security-policy-2ccabdb61ab8",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-c87c2e5c5bd0"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-b2086ee38ba6": 4,
+          "expense-policy-a0ebf7dbe0a1": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-024",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "酒店住宿交通和个人日常通勤是否都能报销？",
+      "relevant_chunk_ids": [
+        "travel-policy-7b13223992f0",
+        "expense-policy-a6b06e7077a8"
+      ],
+      "relevant_document_ids": [
+        "travel-policy",
+        "expense-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-382db4e5c1a8",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "security-policy-2ccabdb61ab8",
+          "expense-policy-6a345440ea24",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-0faffa83b6d6",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-18585ccbeb97"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 2,
+          "expense-policy-a6b06e7077a8": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-7b13223992f0",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-c187f0db1bf7",
+          "leave-policy-006e840d1929",
+          "leave-policy-b442d73ebb94",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-c48fef62931b",
+          "leave-policy-2f0d923133cd",
+          "expense-policy-6a345440ea24",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-819c0d64ea74",
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 2,
+          "expense-policy-a6b06e7077a8": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-025",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "员工和供应商发生安全事件后的报告时限分别是多少？",
+      "relevant_chunk_ids": [
+        "security-policy-745d79200fa1",
+        "vendor-security-policy-6f728cd5abd7"
+      ],
+      "relevant_document_ids": [
+        "security-policy",
+        "vendor-security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 0.5,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.6131471927654584,
+          "20": 0.8065735963827293
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-19a88f3a84a0",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-0faffa83b6d6",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-c48fef62931b",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-ffdda1a4c235",
+          "remote-work-policy-c87c2e5c5bd0",
+          "security-policy-b26526b34803",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-e628d24f4b86",
+          "data-retention-policy-b1bf687a7c5e",
+          "leave-policy-b442d73ebb94"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 8,
+          "vendor-security-policy-6f728cd5abd7": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "expense-policy-a0ebf7dbe0a1",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "security-policy-b26526b34803",
+          "vendor-security-policy-ffdda1a4c235",
+          "remote-work-policy-013fbe778991",
+          "vendor-security-policy-0faffa83b6d6",
+          "leave-policy-006e840d1929",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-19a88f3a84a0",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-2f0d923133cd",
+          "leave-policy-ff3fa12d4c68",
+          "travel-policy-c187f0db1bf7",
+          "procurement-policy-e628d24f4b86",
+          "travel-policy-7b13223992f0"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 2,
+          "vendor-security-policy-6f728cd5abd7": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-026",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "申请六天远程办公和四天事假分别需要哪些额外审批？",
+      "relevant_chunk_ids": [
+        "remote-work-policy-c87c2e5c5bd0",
+        "leave-policy-006e840d1929"
+      ],
+      "relevant_document_ids": [
+        "remote-work-policy",
+        "leave-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-eec9163ec7a3"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-c87c2e5c5bd0": 1,
+          "leave-policy-006e840d1929": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "leave-policy-006e840d1929",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-382db4e5c1a8",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-eec9163ec7a3",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-18585ccbeb97",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-c87c2e5c5bd0": 2,
+          "leave-policy-006e840d1929": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-027",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "购买一千元办公用品和五千元一般采购的流程有何不同？",
+      "relevant_chunk_ids": [
+        "expense-policy-6a345440ea24",
+        "procurement-policy-e628d24f4b86"
+      ],
+      "relevant_document_ids": [
+        "expense-policy",
+        "procurement-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-6a345440ea24",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-c48fef62931b",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-18585ccbeb97",
+          "travel-policy-7b13223992f0",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-f366e28f1330",
+          "expense-policy-a0ebf7dbe0a1",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-c187f0db1bf7",
+          "security-policy-2ccabdb61ab8",
+          "leave-policy-ff3fa12d4c68",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-6a345440ea24": 1,
+          "procurement-policy-e628d24f4b86": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "expense-policy-6a345440ea24",
+          "procurement-policy-e628d24f4b86",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-f366e28f1330",
+          "travel-policy-c187f0db1bf7",
+          "remote-work-policy-c87c2e5c5bd0",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-819c0d64ea74",
+          "leave-policy-006e840d1929",
+          "travel-policy-7b13223992f0",
+          "remote-work-policy-013fbe778991",
+          "travel-policy-382db4e5c1a8",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-ff3fa12d4c68"
+        ],
+        "relevant_chunk_ranks": {
+          "expense-policy-6a345440ea24": 1,
+          "procurement-policy-e628d24f4b86": 2
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-028",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "question": "一般业务记录和财务凭证的最低保留期限分别是多少？",
+      "relevant_chunk_ids": [
+        "data-retention-policy-b1bf687a7c5e"
+      ],
+      "relevant_document_ids": [
+        "data-retention-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-93e63e98af34",
+          "expense-policy-a0ebf7dbe0a1",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a6b06e7077a8",
+          "data-retention-policy-13b00339141b",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-6a345440ea24",
+          "leave-policy-006e840d1929",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-c187f0db1bf7",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-f366e28f1330",
+          "leave-policy-ff3fa12d4c68",
+          "procurement-policy-eec9163ec7a3",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-013fbe778991",
+          "security-policy-745d79200fa1",
+          "travel-policy-7b13223992f0"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-b1bf687a7c5e": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-b1bf687a7c5e",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-eec9163ec7a3",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-13b00339141b",
+          "expense-policy-f366e28f1330",
+          "travel-policy-c187f0db1bf7",
+          "security-policy-745d79200fa1",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-6a345440ea24",
+          "leave-policy-006e840d1929",
+          "travel-policy-7b13223992f0",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-b1bf687a7c5e": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-029",
+      "split": "dev",
+      "category": "multi_document_synthesis",
+      "question": "在家远程处理客户个人信息时需要同时遵守哪些要求？",
+      "relevant_chunk_ids": [
+        "remote-work-policy-5180b05657c0",
+        "security-policy-2ccabdb61ab8"
+      ],
+      "relevant_document_ids": [
+        "remote-work-policy",
+        "security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 0.5,
+          "20": 1.0
+        },
+        "mrr": 0.3333333333333333,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.3065735963827292,
+          "20": 0.48381288316677695
+        },
+        "first_relevant_rank": 3,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-5180b05657c0",
+          "remote-work-policy-c87c2e5c5bd0",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-7b13223992f0",
+          "vendor-security-policy-0faffa83b6d6",
+          "security-policy-2ccabdb61ab8",
+          "vendor-security-policy-19a88f3a84a0",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-c187f0db1bf7",
+          "security-policy-b26526b34803",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-b442d73ebb94",
+          "leave-policy-006e840d1929",
+          "procurement-policy-18585ccbeb97"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-5180b05657c0": 3,
+          "security-policy-2ccabdb61ab8": 10
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-5180b05657c0",
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-013fbe778991",
+          "remote-work-policy-c87c2e5c5bd0",
+          "remote-work-policy-819c0d64ea74",
+          "security-policy-745d79200fa1",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-b26526b34803",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-006e840d1929",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-382db4e5c1a8",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-7b13223992f0"
+        ],
+        "relevant_chunk_ranks": {
+          "remote-work-policy-5180b05657c0": 1,
+          "security-policy-2ccabdb61ab8": 2
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-030",
+      "split": "dev",
+      "category": "multi_document_synthesis",
+      "question": "供应商终止合作并删除公司数据时，如何兼顾账号关闭、删除证明和法律保全？",
+      "relevant_chunk_ids": [
+        "vendor-security-policy-0faffa83b6d6",
+        "data-retention-policy-13b00339141b"
+      ],
+      "relevant_document_ids": [
+        "vendor-security-policy",
+        "data-retention-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-13b00339141b",
+          "security-policy-745d79200fa1",
+          "data-retention-policy-f98b355a02bf",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-19a88f3a84a0",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "remote-work-policy-5180b05657c0",
+          "security-policy-b26526b34803",
+          "expense-policy-a0ebf7dbe0a1",
+          "data-retention-policy-b1bf687a7c5e",
+          "security-policy-2ccabdb61ab8",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-f366e28f1330",
+          "travel-policy-7b13223992f0"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-0faffa83b6d6": 1,
+          "data-retention-policy-13b00339141b": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.9197207891481876,
+          "20": 0.9197207891481876
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-13b00339141b",
+          "vendor-security-policy-ffdda1a4c235",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "procurement-policy-c48fef62931b",
+          "data-retention-policy-b1bf687a7c5e",
+          "expense-policy-f366e28f1330",
+          "security-policy-2ccabdb61ab8",
+          "procurement-policy-18585ccbeb97",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-b26526b34803",
+          "remote-work-policy-5180b05657c0",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-7b13223992f0",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-013fbe778991"
+        ],
+        "relevant_chunk_ranks": {
+          "vendor-security-policy-0faffa83b6d6": 1,
+          "data-retention-policy-13b00339141b": 3
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-031",
+      "split": "test",
+      "category": "multi_document_synthesis",
+      "question": "计划先休年假再连续远程办公六天，两个申请分别要提前多久并由谁审批？",
+      "relevant_chunk_ids": [
+        "leave-policy-ff3fa12d4c68",
+        "remote-work-policy-c87c2e5c5bd0"
+      ],
+      "relevant_document_ids": [
+        "leave-policy",
+        "remote-work-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.9197207891481876,
+          "20": 0.9197207891481876
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-006e840d1929",
+          "leave-policy-ff3fa12d4c68",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-819c0d64ea74",
+          "travel-policy-b2086ee38ba6",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-382db4e5c1a8",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-7b13223992f0",
+          "vendor-security-policy-0faffa83b6d6",
+          "procurement-policy-18585ccbeb97",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-ffdda1a4c235",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-6f728cd5abd7"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-ff3fa12d4c68": 3,
+          "remote-work-policy-c87c2e5c5bd0": 1
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-ff3fa12d4c68",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-013fbe778991",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-382db4e5c1a8",
+          "remote-work-policy-5180b05657c0",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-c187f0db1bf7",
+          "procurement-policy-18585ccbeb97",
+          "expense-policy-6a345440ea24",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-7b13223992f0",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "data-retention-policy-b1bf687a7c5e"
+        ],
+        "relevant_chunk_ranks": {
+          "leave-policy-ff3fa12d4c68": 2,
+          "remote-work-policy-c87c2e5c5bd0": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-032",
+      "split": "test",
+      "category": "multi_document_synthesis",
+      "question": "一次出差同时产生酒店费和普通业务餐费，应准备哪些材料并注意哪些时限？",
+      "relevant_chunk_ids": [
+        "travel-policy-7b13223992f0",
+        "travel-policy-b2086ee38ba6",
+        "expense-policy-a6b06e7077a8",
+        "expense-policy-a0ebf7dbe0a1"
+      ],
+      "relevant_document_ids": [
+        "travel-policy",
+        "expense-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 0.75,
+          "20": 1.0
+        },
+        "mrr": 0.5,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.6096199500078984,
+          "20": 0.7486761295186739
+        },
+        "first_relevant_rank": 2,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-7b13223992f0",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-a0ebf7dbe0a1",
+          "leave-policy-006e840d1929",
+          "remote-work-policy-013fbe778991",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-6a345440ea24",
+          "expense-policy-f366e28f1330",
+          "procurement-policy-18585ccbeb97",
+          "remote-work-policy-c87c2e5c5bd0",
+          "leave-policy-2f0d923133cd",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-b1bf687a7c5e",
+          "procurement-policy-c48fef62931b",
+          "remote-work-policy-819c0d64ea74",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 2,
+          "travel-policy-b2086ee38ba6": 4,
+          "expense-policy-a6b06e7077a8": 3,
+          "expense-policy-a0ebf7dbe0a1": 6
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.25,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.9558295932317544,
+          "20": 0.9558295932317544
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a6b06e7077a8",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-7b13223992f0",
+          "travel-policy-382db4e5c1a8",
+          "leave-policy-006e840d1929",
+          "expense-policy-f366e28f1330",
+          "data-retention-policy-b1bf687a7c5e",
+          "remote-work-policy-c87c2e5c5bd0",
+          "expense-policy-6a345440ea24",
+          "leave-policy-b442d73ebb94",
+          "remote-work-policy-013fbe778991",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-2f0d923133cd",
+          "procurement-policy-18585ccbeb97",
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-0faffa83b6d6",
+          "remote-work-policy-819c0d64ea74",
+          "remote-work-policy-5180b05657c0"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 5,
+          "travel-policy-b2086ee38ba6": 1,
+          "expense-policy-a6b06e7077a8": 2,
+          "expense-policy-a0ebf7dbe0a1": 4
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-038",
+      "split": "test",
+      "category": "report_generation",
+      "question": "生成差旅住宿制度的结构化合规报告，包含主要规则、风险和建议。",
+      "relevant_chunk_ids": [
+        "travel-policy-7b13223992f0",
+        "travel-policy-c187f0db1bf7",
+        "travel-policy-b2086ee38ba6"
+      ],
+      "relevant_document_ids": [
+        "travel-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.3333333333333333,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.9674679834891693,
+          "20": 0.9674679834891693
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-b2086ee38ba6",
+          "vendor-security-policy-19a88f3a84a0",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "expense-policy-f366e28f1330",
+          "procurement-policy-c48fef62931b",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "expense-policy-6a345440ea24",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "procurement-policy-e628d24f4b86",
+          "vendor-security-policy-0faffa83b6d6",
+          "leave-policy-ff3fa12d4c68",
+          "data-retention-policy-93e63e98af34"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 1,
+          "travel-policy-c187f0db1bf7": 2,
+          "travel-policy-b2086ee38ba6": 4
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.3333333333333333,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.9060254355346823,
+          "20": 0.9060254355346823
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "travel-policy-7b13223992f0",
+          "travel-policy-382db4e5c1a8",
+          "travel-policy-c187f0db1bf7",
+          "travel-policy-b2086ee38ba6",
+          "expense-policy-a6b06e7077a8",
+          "expense-policy-f366e28f1330",
+          "procurement-policy-c48fef62931b",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-745d79200fa1",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-006e840d1929",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-6a345440ea24",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-6f728cd5abd7",
+          "leave-policy-2f0d923133cd",
+          "vendor-security-policy-19a88f3a84a0",
+          "leave-policy-ff3fa12d4c68",
+          "data-retention-policy-93e63e98af34",
+          "vendor-security-policy-0faffa83b6d6"
+        ],
+        "relevant_chunk_ranks": {
+          "travel-policy-7b13223992f0": 1,
+          "travel-policy-c187f0db1bf7": 3,
+          "travel-policy-b2086ee38ba6": 4
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-039",
+      "split": "test",
+      "category": "report_generation",
+      "question": "生成员工与供应商安全事件响应差异的结构化报告。",
+      "relevant_chunk_ids": [
+        "security-policy-745d79200fa1",
+        "vendor-security-policy-6f728cd5abd7"
+      ],
+      "relevant_document_ids": [
+        "security-policy",
+        "vendor-security-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.0,
+          "5": 0.5,
+          "20": 1.0
+        },
+        "mrr": 0.3333333333333333,
+        "ndcg_at": {
+          "1": 0.0,
+          "5": 0.3065735963827292,
+          "20": 0.5249810332008933
+        },
+        "first_relevant_rank": 3,
+        "first_relevant_document_rank": 2,
+        "ranked_chunk_ids": [
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-19a88f3a84a0",
+          "vendor-security-policy-6f728cd5abd7",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-745d79200fa1",
+          "travel-policy-7b13223992f0",
+          "travel-policy-c187f0db1bf7",
+          "security-policy-b26526b34803",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a0ebf7dbe0a1",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-e628d24f4b86",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-382db4e5c1a8",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-2f0d923133cd",
+          "data-retention-policy-f98b355a02bf",
+          "leave-policy-006e840d1929"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 6,
+          "vendor-security-policy-6f728cd5abd7": 3
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.5,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 1.0,
+          "20": 1.0
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "vendor-security-policy-6f728cd5abd7",
+          "security-policy-745d79200fa1",
+          "procurement-policy-c48fef62931b",
+          "vendor-security-policy-19a88f3a84a0",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-b26526b34803",
+          "procurement-policy-e628d24f4b86",
+          "expense-policy-f366e28f1330",
+          "vendor-security-policy-ffdda1a4c235",
+          "travel-policy-c187f0db1bf7",
+          "vendor-security-policy-0faffa83b6d6",
+          "expense-policy-a6b06e7077a8",
+          "leave-policy-b442d73ebb94",
+          "data-retention-policy-f98b355a02bf",
+          "expense-policy-a0ebf7dbe0a1",
+          "travel-policy-7b13223992f0",
+          "leave-policy-006e840d1929",
+          "leave-policy-2f0d923133cd",
+          "travel-policy-b2086ee38ba6",
+          "travel-policy-382db4e5c1a8"
+        ],
+        "relevant_chunk_ranks": {
+          "security-policy-745d79200fa1": 2,
+          "vendor-security-policy-6f728cd5abd7": 1
+        }
+      },
+      "empty_retrieval": false
+    },
+    {
+      "id": "case-040",
+      "split": "test",
+      "category": "report_generation",
+      "question": "生成数据保留、法律保全和安全销毁的结构化报告。",
+      "relevant_chunk_ids": [
+        "data-retention-policy-b1bf687a7c5e",
+        "data-retention-policy-13b00339141b",
+        "data-retention-policy-f98b355a02bf",
+        "data-retention-policy-93e63e98af34"
+      ],
+      "relevant_document_ids": [
+        "data-retention-policy"
+      ],
+      "retrieval": {
+        "recall_at": {
+          "1": 0.25,
+          "5": 0.75,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.8318724637288826,
+          "20": 0.9294674762269081
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-93e63e98af34",
+          "data-retention-policy-13b00339141b",
+          "vendor-security-policy-19a88f3a84a0",
+          "security-policy-745d79200fa1",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "travel-policy-b2086ee38ba6",
+          "procurement-policy-c48fef62931b",
+          "expense-policy-a0ebf7dbe0a1",
+          "security-policy-2ccabdb61ab8",
+          "travel-policy-7b13223992f0",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-b26526b34803",
+          "data-retention-policy-b1bf687a7c5e",
+          "travel-policy-c187f0db1bf7",
+          "expense-policy-f366e28f1330",
+          "remote-work-policy-5180b05657c0",
+          "leave-policy-b442d73ebb94",
+          "vendor-security-policy-ffdda1a4c235"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-b1bf687a7c5e": 15,
+          "data-retention-policy-13b00339141b": 3,
+          "data-retention-policy-f98b355a02bf": 1,
+          "data-retention-policy-93e63e98af34": 2
+        }
+      },
+      "rerank": {
+        "recall_at": {
+          "1": 0.25,
+          "5": 0.75,
+          "20": 1.0
+        },
+        "mrr": 1.0,
+        "ndcg_at": {
+          "1": 1.0,
+          "5": 0.8318724637288826,
+          "20": 0.961999147059583
+        },
+        "first_relevant_rank": 1,
+        "first_relevant_document_rank": 1,
+        "ranked_chunk_ids": [
+          "data-retention-policy-f98b355a02bf",
+          "data-retention-policy-13b00339141b",
+          "data-retention-policy-93e63e98af34",
+          "security-policy-745d79200fa1",
+          "security-policy-b26526b34803",
+          "expense-policy-f366e28f1330",
+          "data-retention-policy-b1bf687a7c5e",
+          "vendor-security-policy-6f728cd5abd7",
+          "vendor-security-policy-0faffa83b6d6",
+          "vendor-security-policy-19a88f3a84a0",
+          "procurement-policy-18585ccbeb97",
+          "security-policy-2ccabdb61ab8",
+          "expense-policy-a0ebf7dbe0a1",
+          "vendor-security-policy-ffdda1a4c235",
+          "procurement-policy-c48fef62931b",
+          "travel-policy-7b13223992f0",
+          "leave-policy-b442d73ebb94",
+          "travel-policy-b2086ee38ba6",
+          "remote-work-policy-5180b05657c0",
+          "travel-policy-c187f0db1bf7"
+        ],
+        "relevant_chunk_ranks": {
+          "data-retention-policy-b1bf687a7c5e": 7,
+          "data-retention-policy-13b00339141b": 2,
+          "data-retention-policy-f98b355a02bf": 1,
+          "data-retention-policy-93e63e98af34": 3
+        }
+      },
+      "empty_retrieval": false
+    }
+  ]
+}
