@@ -43,6 +43,11 @@ class GatewaySettings:
     reranker_device: str = "cpu"
     reranker_max_length: int = 512
     reranker_batch_size: int = 8
+    knowledge_base_path: Path = Path("data/knowledge_base")
+    rag_model_route: str = "qwen3-fast"
+    rag_retrieve_limit: int = 20
+    rag_top_n: int = 5
+    rag_max_tokens: int = 512
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -86,4 +91,11 @@ class GatewaySettings:
             reranker_device=os.getenv("RERANKER_DEVICE", "cpu"),
             reranker_max_length=_positive_int("RERANKER_MAX_LENGTH", 512),
             reranker_batch_size=_positive_int("RERANKER_BATCH_SIZE", 8),
+            knowledge_base_path=Path(
+                os.getenv("KNOWLEDGE_BASE_PATH", "data/knowledge_base")
+            ),
+            rag_model_route=os.getenv("RAG_MODEL_ROUTE", "qwen3-fast"),
+            rag_retrieve_limit=_positive_int("RAG_RETRIEVE_LIMIT", 20),
+            rag_top_n=_positive_int("RAG_TOP_N", 5),
+            rag_max_tokens=_positive_int("RAG_MAX_TOKENS", 512),
         )

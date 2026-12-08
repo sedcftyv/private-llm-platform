@@ -11,6 +11,8 @@ from fastapi.testclient import TestClient
 from private_llm_platform.gateway.app import create_app
 from private_llm_platform.gateway.config import GatewaySettings
 from private_llm_platform.knowledge.embedding import EmbeddingResult
+from private_llm_platform.knowledge.models import DocumentChunk, SearchResult
+from private_llm_platform.knowledge.store import KnowledgeBase
 
 
 class MockAsyncByteStream(httpx.AsyncByteStream):
@@ -47,17 +49,55 @@ class FakeRerankerBackend:
         ]
 
 
+class FakeKnowledgeBase:
+    def __init__(self, results: list[SearchResult] | None = None) -> None:
+        self.results = results if results is not None else _search_results()
+
+    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]:
+        assert query
+        return self.results[:limit]
+
+
+def _search_results() -> list[SearchResult]:
+    chunks = [
+        DocumentChunk(
+            chunk_id="travel-normal",
+            document_id="travel-policy",
+            document_title="差旅报销制度",
+            section="住宿标准",
+            content="住宿标准以内凭发票和住宿清单报销。",
+            source_path="documents/travel_policy.md",
+            version="2026-11",
+        ),
+        DocumentChunk(
+            chunk_id="travel-exception",
+            document_id="travel-policy",
+            document_title="差旅报销制度",
+            section="住宿费超标处理",
+            content="住宿费超标需要书面说明、价格证明和两级审批。",
+            source_path="documents/travel_policy.md",
+            version="2026-11",
+        ),
+    ]
+    return [
+        SearchResult(chunk=chunks[0], score=0.82, rank=1),
+        SearchResult(chunk=chunks[1], score=0.78, rank=2),
+    ]
+
+
 def make_client(
     handler: httpx.MockTransport,
     *,
     embedding_backend: FakeEmbeddingBackend | None = None,
     reranker_backend: FakeRerankerBackend | None = None,
+    knowledge_base: KnowledgeBase | None = None,
 ) -> TestClient:
     app = create_app(
         GatewaySettings(upstream_base_url="http://upstream.test"),
         upstream_transport=handler,
         embedding_backend=embedding_backend,
         reranker_backend=reranker_backend,
+        knowledge_base=knowledge_base,
     )
     return TestClient(app)
 
@@ -268,6 +308,110 @@ def test_rerank_rejects_invalid_requests_without_loading_model() -> None:
     assert unknown_model.json()["error"]["code"] == "MODEL_NOT_FOUND"
     assert empty_query.status_code == 400
     assert invalid_documents.status_code == 400
+
+
+def test_knowledge_chat_returns_grounded_answer_and_traceable_citations() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/v1/chat/completions"
+        payload = json.loads(request.content)
+        assert payload["model"] == "qwen3-4b"
+        assert payload["temperature"] == 0.0
+        assert payload["max_tokens"] == 512
+        assert payload["stream"] is False
+        assert payload["chat_template_kwargs"]["enable_thinking"] is False
+        assert "只根据给定资料回答" in payload["messages"][0]["content"]
+        assert "[1]" in payload["messages"][1]["content"]
+        assert "住宿费超标处理" in payload["messages"][1]["content"]
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "role": "assistant",
+                            "content": "需要提交说明和证明并完成审批。[1]",
+                        }
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 120,
+                    "completion_tokens": 18,
+                    "total_tokens": 138,
+                },
+            },
+        )
+
+    with make_client(
+        httpx.MockTransport(handler),
+        reranker_backend=FakeRerankerBackend(),
+        knowledge_base=FakeKnowledgeBase(),
+    ) as client:
+        response = client.post(
+            "/v1/knowledge/chat",
+            headers={"x-request-id": "rag-request"},
+            json={"query": "住宿费超标后需要哪些材料和审批？"},
+        )
+
+    body = response.json()
+    assert response.status_code == 200
+    assert body["request_id"] == "rag-request"
+    assert body["answer"] == "需要提交说明和证明并完成审批。[1]"
+    assert body["route"] == "qwen3-fast"
+    assert body["usage"] == {
+        "prompt_tokens": 120,
+        "completion_tokens": 18,
+        "total_tokens": 138,
+    }
+    assert body["citations"][0]["chunk_id"] == "travel-exception"
+    assert body["citations"][0]["index"] == 1
+    assert body["citations"][0]["retrieval_rank"] == 2
+    assert body["citations"][0]["rank"] == 1
+    assert body["citations"][0]["retrieval_score"] == 0.78
+    assert body["citations"][0]["rerank_score"] == 0.95
+    assert all(value >= 0 for value in body["latency_ms"].values())
+
+
+def test_knowledge_chat_refuses_when_retrieval_returns_no_evidence() -> None:
+    def handler(_: httpx.Request) -> httpx.Response:
+        raise AssertionError("generation must not be called without evidence")
+
+    with make_client(
+        httpx.MockTransport(handler),
+        reranker_backend=FakeRerankerBackend(),
+        knowledge_base=FakeKnowledgeBase([]),
+    ) as client:
+        response = client.post(
+            "/v1/knowledge/chat",
+            json={"query": "资料中没有的问题"},
+        )
+
+    assert response.status_code == 200
+    assert response.json()["answer"] == "根据当前资料无法确定。"
+    assert response.json()["citations"] == []
+    assert response.json()["usage"]["total_tokens"] == 0
+
+
+def test_knowledge_chat_rejects_invalid_query_model_and_streaming() -> None:
+    def handler(_: httpx.Request) -> httpx.Response:
+        raise AssertionError("upstream must not be called")
+
+    with make_client(
+        httpx.MockTransport(handler),
+        knowledge_base=FakeKnowledgeBase(),
+    ) as client:
+        empty_query = client.post("/v1/knowledge/chat", json={"query": ""})
+        wrong_model = client.post(
+            "/v1/knowledge/chat",
+            json={"query": "问题", "model": "qwen3-reasoning"},
+        )
+        streaming = client.post(
+            "/v1/knowledge/chat",
+            json={"query": "问题", "stream": True},
+        )
+
+    assert empty_query.status_code == 400
+    assert wrong_model.status_code == 400
+    assert streaming.status_code == 400
 
 
 def test_non_streaming_chat_completion_is_forwarded() -> None:

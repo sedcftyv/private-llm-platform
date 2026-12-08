@@ -2,8 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 5 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
-能力路由、BGE Embedding、FAISS 知识库，以及 BGE Cross-Encoder 重排。
+当前进度：Day 6 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排，以及带引用的
+Qwen3-4B RAG 问答。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -193,3 +194,41 @@ curl http://127.0.0.1:8080/v1/rerank \
 可通过 `RERANKER_MODEL_PATH`、`RERANKER_DEVICE`、
 `RERANKER_MAX_LENGTH` 和 `RERANKER_BATCH_SIZE` 修改运行配置。Day 5 实测结果和
 已知限制见 [`artifacts/day5/README.md`](artifacts/day5/README.md)。
+
+## Day 6
+
+`POST /v1/knowledge/chat` 将 Day 4/5 的组件串成完整 RAG 链路：
+
+```text
+问题 → FAISS Top-20 → BGE Reranker Top-5 → 编号证据 Prompt
+     → qwen3-fast / Qwen3-4B → 答案、引用、Token 与分阶段延迟
+```
+
+先启动 vLLM 和网关：
+
+```bash
+./scripts/start_vllm_o0.sh
+./scripts/start_gateway.sh
+```
+
+发送知识问答请求：
+
+```bash
+curl http://127.0.0.1:8080/v1/knowledge/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "query": "住宿费超标需要提交哪些材料，并经过谁审批？"
+  }'
+```
+
+返回值包含带编号的答案、与编号一致的引用、召回与重排轨迹、Token 用量和分阶段
+延迟。运行真实链路验收：
+
+```bash
+.venv/bin/python scripts/rag_smoke_test.py
+```
+
+可通过 `KNOWLEDGE_BASE_PATH`、`RAG_MODEL_ROUTE`、`RAG_RETRIEVE_LIMIT`、
+`RAG_TOP_N` 和 `RAG_MAX_TOKENS` 调整服务端配置。默认固定使用
+`qwen3-fast`，不接受客户端流式 RAG 请求。实测结果见
+[`artifacts/day6/README.md`](artifacts/day6/README.md)。

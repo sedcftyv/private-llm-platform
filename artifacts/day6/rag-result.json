@@ -1,0 +1,87 @@
+{
+  "answer": "住宿费超标需要提交书面情况说明，附酒店价格或满房证明，并由部门负责人和财务负责人审批。[1]",
+  "citations": [
+    {
+      "index": 1,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-c187f0db1bf7",
+      "title": "差旅报销制度",
+      "section": "住宿费超标处理",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "因展会、极端天气或协议酒店满房导致住宿费超过标准时，员工应提交书面情况说明，\n附酒店价格或满房证明，并由部门负责人和财务负责人审批。没有说明和审批记录的\n超标部分由员工个人承担。",
+      "retrieval_score": 0.7359048128128052,
+      "rerank_score": 0.999658465385437,
+      "retrieval_rank": 1,
+      "rank": 1
+    },
+    {
+      "index": 2,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-b2086ee38ba6",
+      "title": "差旅报销制度",
+      "section": "报销时限",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "员工应在行程结束后的十五个工作日内提交报销申请。申请材料包括出差审批单、发票、\n住宿清单以及必要的情况说明。",
+      "retrieval_score": 0.6050203442573547,
+      "rerank_score": 0.8970552086830139,
+      "retrieval_rank": 3,
+      "rank": 2
+    },
+    {
+      "index": 3,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-7b13223992f0",
+      "title": "差旅报销制度",
+      "section": "住宿标准",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "员工应优先选择公司协议酒店。住宿费用在所在城市规定标准以内的，凭合规发票和\n住宿清单据实报销。",
+      "retrieval_score": 0.6066702008247375,
+      "rerank_score": 0.8363040685653687,
+      "retrieval_rank": 2,
+      "rank": 3
+    },
+    {
+      "index": 4,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-382db4e5c1a8",
+      "title": "差旅报销制度",
+      "section": "适用范围",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "本制度适用于公司员工因公发生的国内差旅。出差申请应在行程开始前提交，并由直属\n负责人审批。未经审批的个人行程不属于公司差旅。",
+      "retrieval_score": 0.4703059792518616,
+      "rerank_score": 0.7644088864326477,
+      "retrieval_rank": 4,
+      "rank": 4
+    },
+    {
+      "index": 5,
+      "document_id": "security-policy",
+      "chunk_id": "security-policy-745d79200fa1",
+      "title": "信息安全管理制度",
+      "section": "安全事件报告",
+      "source_path": "documents/security_policy.md",
+      "version": "2026-11",
+      "content": "发现设备丢失、恶意软件、数据误发或疑似泄露时，应立即停止相关操作，并在一小时内\n通过安全事件渠道报告。员工不得自行删除证据或对外披露事件细节。",
+      "retrieval_score": 0.3256247043609619,
+      "rerank_score": 0.0007381169125437737,
+      "retrieval_rank": 6,
+      "rank": 5
+    }
+  ],
+  "route": "qwen3-fast",
+  "usage": {
+    "prompt_tokens": 406,
+    "completion_tokens": 29,
+    "total_tokens": 435
+  },
+  "latency_ms": {
+    "retrieval": 11.13,
+    "rerank": 175.76,
+    "generation": 561.66,
+    "total": 748.79
+  }
+}

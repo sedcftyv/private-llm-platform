@@ -4,7 +4,8 @@ import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from threading import Lock
+from typing import Any, Protocol
 
 import faiss
 import numpy as np
@@ -15,6 +16,12 @@ from .models import DocumentChunk, SearchResult
 _INDEX_FILENAME = "index.faiss"
 _METADATA_FILENAME = "metadata.json"
 _MANIFEST_FILENAME = "manifest.json"
+
+
+class KnowledgeBase(Protocol):
+    """Search contract used by the RAG pipeline."""
+
+    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]: ...
 
 
 class FaissKnowledgeBase:
@@ -129,6 +136,32 @@ class FaissKnowledgeBase:
             )
             if index >= 0
         ]
+
+
+class LazyFaissKnowledgeBase:
+    """Load a persisted FAISS index on the first search request."""
+
+    def __init__(self, directory: Path, backend: EmbeddingBackend) -> None:
+        self._directory = directory
+        self._backend = backend
+        self._knowledge_base: FaissKnowledgeBase | None = None
+        self._lock = Lock()
+
+    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]:
+        """Search the lazily loaded index."""
+
+        return self._load().search(query, limit=limit)
+
+    def _load(self) -> FaissKnowledgeBase:
+        if self._knowledge_base is not None:
+            return self._knowledge_base
+        with self._lock:
+            if self._knowledge_base is None:
+                self._knowledge_base = FaissKnowledgeBase.load(
+                    self._directory,
+                    self._backend,
+                )
+        return self._knowledge_base
 
 
 def _read_json(path: Path) -> Any:

@@ -1,0 +1,10 @@
+Day 6 RAG smoke test passed
+query: 住宿费超标需要提交哪些材料，并经过谁审批？
+route: qwen3-fast
+top citation: 住宿费超标处理
+answer citation [1]: passed
+retrieval trace metadata: passed
+prompt tokens: 406
+completion tokens: 29
+total tokens: 435
+warm total latency: 748.79 ms

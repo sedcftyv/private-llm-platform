@@ -15,6 +15,8 @@ artifacts/day4/*.log
 artifacts/day4/*.pid
 artifacts/day5/*.log
 artifacts/day5/*.pid
+artifacts/day6/*.log
+artifacts/day6/*.pid
 
 # Rebuildable local vector indexes
 data/knowledge_base/

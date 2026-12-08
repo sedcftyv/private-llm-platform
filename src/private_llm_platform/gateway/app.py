@@ -1,10 +1,10 @@
-"""FastAPI gateway for generation, embedding, and reranking backends."""
+"""FastAPI gateway for generation, retrieval, reranking, and grounded answers."""
 
 import base64
 import math
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from time import time
+from time import perf_counter, time
 from typing import Any
 from uuid import uuid4
 
@@ -18,11 +18,14 @@ from private_llm_platform.knowledge.embedding import (
     EmbeddingBackendError,
     SentenceTransformerEmbeddingBackend,
 )
+from private_llm_platform.knowledge.rag import build_citations, build_rag_messages
 from private_llm_platform.knowledge.reranking import (
     RerankerBackend,
     RerankerBackendError,
     TransformersRerankerBackend,
+    rerank_search_results,
 )
+from private_llm_platform.knowledge.store import KnowledgeBase, LazyFaissKnowledgeBase
 
 from .config import GatewaySettings
 from .routing import ModelRegistry, ModelRoute
@@ -30,6 +33,12 @@ from .routing import ModelRegistry, ModelRoute
 
 def _request_id(request: Request) -> str:
     return request.state.request_id
+
+
+def _nonnegative_int(value: Any) -> int:
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+        return value
+    return 0
 
 
 def _error_response(
@@ -77,6 +86,7 @@ def create_app(
     model_registry: ModelRegistry | None = None,
     embedding_backend: EmbeddingBackend | None = None,
     reranker_backend: RerankerBackend | None = None,
+    knowledge_base: KnowledgeBase | None = None,
 ) -> FastAPI:
     """Create a gateway application.
 
@@ -86,6 +96,7 @@ def create_app(
         model_registry: Optional logical model registry used by tests.
         embedding_backend: Optional embedding backend used by tests.
         reranker_backend: Optional reranker backend used by tests.
+        knowledge_base: Optional searchable knowledge base used by tests.
 
     Returns:
         Configured FastAPI application.
@@ -111,6 +122,15 @@ def create_app(
         max_length=resolved_settings.reranker_max_length,
         batch_size=resolved_settings.reranker_batch_size,
     )
+    resolved_knowledge_base = knowledge_base or LazyFaissKnowledgeBase(
+        resolved_settings.knowledge_base_path,
+        resolved_embedding_backend,
+    )
+    rag_route = resolved_registry.get(resolved_settings.rag_model_route)
+    if rag_route is None:
+        raise ValueError(
+            f"RAG model route {resolved_settings.rag_model_route!r} is not registered"
+        )
     registry_created = int(time())
 
     @asynccontextmanager
@@ -523,6 +543,215 @@ def create_app(
                 "id": f"rerank-{uuid4()}",
                 "model": resolved_reranker_backend.model_name,
                 "results": results,
+            }
+        )
+
+    @application.post("/v1/knowledge/chat")
+    async def knowledge_chat(request: Request) -> Response:
+        request_id = _request_id(request)
+        started = perf_counter()
+        try:
+            payload = await request.json()
+        except ValueError:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body must be valid JSON",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        if not isinstance(payload, dict):
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body must be a JSON object",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        query = payload.get("query")
+        if (
+            not isinstance(query, str)
+            or not query.strip()
+            or len(query) > 4000
+        ):
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="query must be a non-empty string of at most 4000 characters",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        requested_model = payload.get("model", rag_route.name)
+        if requested_model != rag_route.name:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message=f"Knowledge chat only supports model {rag_route.name!r}",
+                request_id=request_id,
+                retryable=False,
+            )
+        if payload.get("stream", False) is not False:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Knowledge chat does not support streaming",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        retrieval_started = perf_counter()
+        try:
+            candidates = await run_in_threadpool(
+                resolved_knowledge_base.search,
+                query,
+                limit=resolved_settings.rag_retrieve_limit,
+            )
+        except (OSError, RuntimeError, ValueError):
+            return _error_response(
+                status_code=503,
+                code="KNOWLEDGE_BASE_UNAVAILABLE",
+                message="Knowledge base is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+        retrieval_ms = (perf_counter() - retrieval_started) * 1000
+
+        rerank_started = perf_counter()
+        try:
+            evidence = await run_in_threadpool(
+                rerank_search_results,
+                query,
+                candidates,
+                resolved_reranker_backend,
+                limit=resolved_settings.rag_top_n,
+            )
+        except (RerankerBackendError, ValueError):
+            return _error_response(
+                status_code=503,
+                code="RERANKER_UNAVAILABLE",
+                message="Reranker backend is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+        rerank_ms = (perf_counter() - rerank_started) * 1000
+
+        if not evidence:
+            total_ms = (perf_counter() - started) * 1000
+            return JSONResponse(
+                {
+                    "request_id": request_id,
+                    "answer": "根据当前资料无法确定。",
+                    "citations": [],
+                    "route": rag_route.name,
+                    "usage": {
+                        "prompt_tokens": 0,
+                        "completion_tokens": 0,
+                        "total_tokens": 0,
+                    },
+                    "latency_ms": {
+                        "retrieval": round(retrieval_ms, 2),
+                        "rerank": round(rerank_ms, 2),
+                        "generation": 0.0,
+                        "total": round(total_ms, 2),
+                    },
+                }
+            )
+
+        generation_payload = rag_route.apply(
+            {
+                "model": rag_route.name,
+                "messages": build_rag_messages(query, evidence),
+                "temperature": 0.0,
+                "max_tokens": resolved_settings.rag_max_tokens,
+                "stream": False,
+            }
+        )
+        client: httpx.AsyncClient = request.app.state.upstream_client
+        generation_started = perf_counter()
+        try:
+            upstream_response = await client.post(
+                "/v1/chat/completions",
+                json=generation_payload,
+                headers={"x-request-id": request_id},
+                timeout=httpx.Timeout(
+                    rag_route.timeout_seconds,
+                    connect=resolved_settings.connect_timeout_seconds,
+                ),
+            )
+        except httpx.TimeoutException:
+            return _error_response(
+                status_code=504,
+                code="MODEL_TIMEOUT",
+                message="Knowledge answer generation timed out",
+                request_id=request_id,
+                retryable=True,
+            )
+        except httpx.RequestError:
+            return _error_response(
+                status_code=503,
+                code="MODEL_UNAVAILABLE",
+                message="Generation backend is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+        generation_ms = (perf_counter() - generation_started) * 1000
+
+        if upstream_response.is_error:
+            return _error_response(
+                status_code=502,
+                code="GENERATION_FAILED",
+                message=(
+                    "Generation backend returned "
+                    f"HTTP {upstream_response.status_code}"
+                ),
+                request_id=request_id,
+                retryable=upstream_response.status_code >= 500,
+            )
+
+        try:
+            generation = upstream_response.json()
+            answer = generation["choices"][0]["message"]["content"]
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError("empty answer")
+        except (KeyError, IndexError, TypeError, ValueError):
+            return _error_response(
+                status_code=502,
+                code="INVALID_GENERATION_RESPONSE",
+                message="Generation backend returned an invalid response",
+                request_id=request_id,
+                retryable=True,
+            )
+
+        usage = generation.get("usage")
+        if not isinstance(usage, dict):
+            usage = {}
+        prompt_tokens = _nonnegative_int(usage.get("prompt_tokens"))
+        completion_tokens = _nonnegative_int(usage.get("completion_tokens"))
+        total_tokens = _nonnegative_int(usage.get("total_tokens"))
+        if total_tokens == 0:
+            total_tokens = prompt_tokens + completion_tokens
+        token_usage = {
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "total_tokens": total_tokens,
+        }
+        total_ms = (perf_counter() - started) * 1000
+        return JSONResponse(
+            {
+                "request_id": request_id,
+                "answer": answer,
+                "citations": build_citations(evidence),
+                "route": rag_route.name,
+                "usage": token_usage,
+                "latency_ms": {
+                    "retrieval": round(retrieval_ms, 2),
+                    "rerank": round(rerank_ms, 2),
+                    "generation": round(generation_ms, 2),
+                    "total": round(total_ms, 2),
+                },
             }
         )
 

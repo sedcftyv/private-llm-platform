@@ -129,10 +129,10 @@ def main() -> int:
         if ready_status != 200 or ready != {"status": "ready"}:
             raise RuntimeError(f"unexpected readiness response: {ready!r}")
         model_names = {model["id"] for model in models["data"]}
-        if models_status != 200 or model_names != {
+        if models_status != 200 or not {
             "qwen3-fast",
             "qwen3-reasoning",
-        }:
+        }.issubset(model_names):
             raise RuntimeError(f"unexpected model registry: {models!r}")
         if completion_status != 200 or not content.strip():
             raise RuntimeError("non-streaming completion was empty")
