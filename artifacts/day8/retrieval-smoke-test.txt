@@ -1,0 +1,9 @@
+Day 8 retrieval smoke test passed
+query: 供应商发生安全事件后多久通知公司？
+top-1 document: vendor-security-policy
+top-1 chunk: vendor-security-policy-6f728cd5abd7
+top-1 section: 安全事件
+top-1 retrieval score: 0.7870014309883118
+expected fact: 四小时内通知公司安全团队
+indexed documents: 8
+indexed chunks: 31

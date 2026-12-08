@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 7 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 8 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答，以及经过 Pydantic 校验和有限重试的结构化报告生成。
+问答、结构化报告生成，以及包含证据和事实标签的固定回归评测集。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -271,3 +271,23 @@ curl http://127.0.0.1:8080/v1/report/generate \
 可通过 `REPORT_MODEL_ROUTE`、`REPORT_RETRIEVE_LIMIT`、`REPORT_TOP_N` 和
 `REPORT_MAX_TOKENS` 修改配置。实测结果见
 [`artifacts/day7/README.md`](artifacts/day7/README.md)。
+
+## Day 8
+
+固定评测集位于
+[`evals/datasets/knowledge_eval.jsonl`](evals/datasets/knowledge_eval.jsonl)，
+包含 40 条样本，按 `dev=30`、`test=10` 固定划分。覆盖单文档事实、跨文档综合、
+精确数值、相似制度区分、无答案拒答和结构化报告六类任务。
+
+每条样本包含参考答案、相关文档/分块、必要事实、禁止事实和拒答标签。运行以下命令
+可同时校验 JSONL Schema、样本 ID 唯一性、拒答约束，以及证据标签与当前文档分块的
+一致性：
+
+```bash
+.venv/bin/python scripts/validate_evaluation_dataset.py
+```
+
+Day 8 将示例知识库扩展为 8 份制度文档、31 个确定性分块，并重建了 FAISS 索引。
+数据集设计和维护方法见
+[`evals/datasets/README.md`](evals/datasets/README.md)，实测结果见
+[`artifacts/day8/README.md`](artifacts/day8/README.md)。

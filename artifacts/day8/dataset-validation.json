@@ -1,0 +1,20 @@
+{
+  "sample_count": 40,
+  "answerable_count": 35,
+  "abstention_count": 5,
+  "categories": {
+    "exact_value": 8,
+    "multi_document_synthesis": 4,
+    "policy_disambiguation": 6,
+    "report_generation": 3,
+    "single_document_fact": 14,
+    "unanswerable": 5
+  },
+  "splits": {
+    "dev": 30,
+    "test": 10
+  },
+  "document_count": 8,
+  "chunk_count": 31,
+  "version": "2026-11"
+}
