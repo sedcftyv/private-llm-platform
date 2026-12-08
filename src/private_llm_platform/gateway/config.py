@@ -48,6 +48,10 @@ class GatewaySettings:
     rag_retrieve_limit: int = 20
     rag_top_n: int = 5
     rag_max_tokens: int = 512
+    report_model_route: str = "qwen3-reasoning"
+    report_retrieve_limit: int = 20
+    report_top_n: int = 5
+    report_max_tokens: int = 1024
 
     @classmethod
     def from_env(cls) -> "GatewaySettings":
@@ -98,4 +102,11 @@ class GatewaySettings:
             rag_retrieve_limit=_positive_int("RAG_RETRIEVE_LIMIT", 20),
             rag_top_n=_positive_int("RAG_TOP_N", 5),
             rag_max_tokens=_positive_int("RAG_MAX_TOKENS", 512),
+            report_model_route=os.getenv(
+                "REPORT_MODEL_ROUTE",
+                "qwen3-reasoning",
+            ),
+            report_retrieve_limit=_positive_int("REPORT_RETRIEVE_LIMIT", 20),
+            report_top_n=_positive_int("REPORT_TOP_N", 5),
+            report_max_tokens=_positive_int("REPORT_MAX_TOKENS", 1024),
         )

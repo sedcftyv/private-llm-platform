@@ -45,10 +45,16 @@ class KeywordRerankerBackend:
         return [0.99 if "超标" in document else 0.1 for document in documents]
 
 
-def _chunk(chunk_id: str, section: str, content: str) -> DocumentChunk:
+def _chunk(
+    chunk_id: str,
+    section: str,
+    content: str,
+    *,
+    document_id: str = "policy",
+) -> DocumentChunk:
     return DocumentChunk(
         chunk_id=chunk_id,
-        document_id="policy",
+        document_id=document_id,
         document_title="制度",
         section=section,
         content=content,
@@ -107,9 +113,24 @@ def test_long_paragraph_chunks_respect_size_limit(tmp_path: Path) -> None:
 def test_faiss_index_round_trip_and_semantic_search(tmp_path: Path) -> None:
     backend = KeywordEmbeddingBackend()
     chunks = [
-        _chunk("travel-1", "住宿", "酒店住宿超标需要提交说明后报销。"),
-        _chunk("security-1", "账号", "账号异常登录后应立即修改密码。"),
-        _chunk("security-2", "事件", "发生数据泄露应立即报告安全事件。"),
+        _chunk(
+            "travel-1",
+            "住宿",
+            "酒店住宿超标需要提交说明后报销。",
+            document_id="travel-policy",
+        ),
+        _chunk(
+            "security-1",
+            "账号",
+            "账号异常登录后应立即修改密码。",
+            document_id="security-policy",
+        ),
+        _chunk(
+            "security-2",
+            "事件",
+            "发生数据泄露应立即报告安全事件。",
+            document_id="security-policy",
+        ),
     ]
     index_path = tmp_path / "index"
 
@@ -117,11 +138,27 @@ def test_faiss_index_round_trip_and_semantic_search(tmp_path: Path) -> None:
     knowledge_base.save(index_path)
     restored = FaissKnowledgeBase.load(index_path, backend)
     results = restored.search("酒店费用如何报销", limit=2)
+    scoped_results = restored.search(
+        "酒店费用如何报销",
+        limit=2,
+        document_ids=frozenset({"security-policy"}),
+    )
+    empty_scope_results = restored.search(
+        "酒店费用如何报销",
+        limit=2,
+        document_ids=frozenset(),
+    )
 
     assert restored.size == 3
     assert results[0].chunk.chunk_id == "travel-1"
     assert results[0].rank == 1
     assert results[0].score > results[1].score
+    assert len(scoped_results) == 2
+    assert all(
+        result.chunk.document_id == "security-policy" for result in scoped_results
+    )
+    assert [result.rank for result in scoped_results] == [1, 2]
+    assert empty_scope_results == []
     assert (index_path / "index.faiss").is_file()
     assert (index_path / "metadata.json").is_file()
     assert (index_path / "manifest.json").is_file()

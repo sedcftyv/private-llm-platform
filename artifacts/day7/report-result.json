@@ -1,0 +1,96 @@
+{
+  "title": "差旅住宿制度分析",
+  "summary": "本报告分析了企业差旅住宿报销流程及合规风险。根据制度规定，员工需优先选择协议酒店，住宿费用在标准内可据实报销。超标情况需提交说明并经审批，否则个人承担。报销时限为15个工作日，材料包括审批单、发票等。未经审批的个人行程不纳入报销范围。制度强调合规性，但存在审批不严、材料不全等风险，建议加强审核和培训。",
+  "findings": [
+    "员工需优先选择协议酒店并确保住宿费用在标准内，超标情况需提交书面说明及审批。",
+    "报销申请需在行程结束后15个工作日内提交，材料包括审批单、发票和住宿清单。",
+    "未经审批的个人行程不纳入公司差旅报销范围，可能引发合规风险。"
+  ],
+  "risks": [
+    "超标住宿未按规定审批，导致个人承担超支费用。",
+    "报销材料不全或未按时提交，可能被拒绝报销。",
+    "未经审批的个人行程可能被认定为非公司差旅，影响报销资格。"
+  ],
+  "recommendations": [
+    "加强员工对住宿标准和报销流程的培训，确保合规操作。",
+    "财务部门应严格审核超标情况的审批材料，防止违规报销。",
+    "明确界定差旅审批流程，避免未经审批的个人行程被误认为公司差旅。"
+  ],
+  "citations": [
+    "travel-policy-c187f0db1bf7",
+    "travel-policy-7b13223992f0",
+    "travel-policy-b2086ee38ba6",
+    "travel-policy-382db4e5c1a8"
+  ],
+  "route": "qwen3-reasoning",
+  "format_retry_count": 0,
+  "usage": {
+    "prompt_tokens": 693,
+    "completion_tokens": 398,
+    "total_tokens": 1091
+  },
+  "latency_ms": {
+    "retrieval": 10.9,
+    "rerank": 126.3,
+    "generation": 7288.82,
+    "total": 7426.23
+  },
+  "evidence": [
+    {
+      "index": 1,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-c187f0db1bf7",
+      "title": "差旅报销制度",
+      "section": "住宿费超标处理",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "因展会、极端天气或协议酒店满房导致住宿费超过标准时，员工应提交书面情况说明，\n附酒店价格或满房证明，并由部门负责人和财务负责人审批。没有说明和审批记录的\n超标部分由员工个人承担。",
+      "retrieval_score": 0.6290028691291809,
+      "rerank_score": 0.9110186696052551,
+      "retrieval_rank": 3,
+      "rank": 1
+    },
+    {
+      "index": 2,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-7b13223992f0",
+      "title": "差旅报销制度",
+      "section": "住宿标准",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "员工应优先选择公司协议酒店。住宿费用在所在城市规定标准以内的，凭合规发票和\n住宿清单据实报销。",
+      "retrieval_score": 0.6477571725845337,
+      "rerank_score": 0.9081279635429382,
+      "retrieval_rank": 1,
+      "rank": 2
+    },
+    {
+      "index": 3,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-b2086ee38ba6",
+      "title": "差旅报销制度",
+      "section": "报销时限",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "员工应在行程结束后的十五个工作日内提交报销申请。申请材料包括出差审批单、发票、\n住宿清单以及必要的情况说明。",
+      "retrieval_score": 0.5916993618011475,
+      "rerank_score": 0.8645965456962585,
+      "retrieval_rank": 4,
+      "rank": 3
+    },
+    {
+      "index": 4,
+      "document_id": "travel-policy",
+      "chunk_id": "travel-policy-382db4e5c1a8",
+      "title": "差旅报销制度",
+      "section": "适用范围",
+      "source_path": "documents/travel_policy.md",
+      "version": "2026-11",
+      "content": "本制度适用于公司员工因公发生的国内差旅。出差申请应在行程开始前提交，并由直属\n负责人审批。未经审批的个人行程不属于公司差旅。",
+      "retrieval_score": 0.636469304561615,
+      "rerank_score": 0.8097311854362488,
+      "retrieval_rank": 2,
+      "rank": 4
+    }
+  ]
+}

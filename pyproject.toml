@@ -8,6 +8,7 @@ dependencies = [
     "faiss-cpu>=1.9",
     "fastapi>=0.115",
     "httpx>=0.27",
+    "pydantic>=2.10",
     "sentence-transformers>=3.3",
     "torch==2.9.1+cpu",
     "uvicorn>=0.30",

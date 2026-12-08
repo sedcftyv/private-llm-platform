@@ -1,0 +1,14 @@
+Day 7 report smoke test passed
+route: qwen3-reasoning
+document scope: travel-policy
+Pydantic schema: passed
+evidence citation scope: passed
+format retry count: 0
+findings: 3
+risks: 3
+recommendations: 3
+citations: 4
+prompt tokens: 693
+completion tokens: 398
+total tokens: 1091
+warm total latency: 7426.23 ms

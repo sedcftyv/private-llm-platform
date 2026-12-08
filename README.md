@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 6 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
-能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排，以及带引用的
-Qwen3-4B RAG 问答。
+当前进度：Day 7 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
+问答，以及经过 Pydantic 校验和有限重试的结构化报告生成。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -232,3 +232,42 @@ curl http://127.0.0.1:8080/v1/knowledge/chat \
 `RAG_TOP_N` 和 `RAG_MAX_TOKENS` 调整服务端配置。默认固定使用
 `qwen3-fast`，不接受客户端流式 RAG 请求。实测结果见
 [`artifacts/day6/README.md`](artifacts/day6/README.md)。
+
+## Day 7
+
+`POST /v1/report/generate` 根据主题、报告模板和文档范围生成结构化报告。默认使用
+`qwen3-reasoning`，只检索 `document_ids` 指定的文档，并返回以下固定字段：
+
+```text
+title, summary, findings, risks, recommendations, citations
+```
+
+请求示例：
+
+```bash
+curl http://127.0.0.1:8080/v1/report/generate \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "topic": "差旅住宿报销流程与合规风险",
+    "template": {
+      "title": "差旅住宿制度分析",
+      "instructions": "总结报销材料、超标审批流程、违规风险和改进建议。"
+    },
+    "document_ids": ["travel-policy"]
+  }'
+```
+
+网关使用 Chat Completions JSON Mode 约束合法 JSON，再使用 Pydantic 检查字段、长度、
+重复项、模板标题和引用范围。首次校验失败时只重试一次；响应中的
+`format_retry_count` 记录本次请求的重试次数，进程内
+`report_format_retry_total` 为 Day 12 Prometheus 指标预留累计值。
+
+真实链路验收：
+
+```bash
+.venv/bin/python scripts/report_smoke_test.py
+```
+
+可通过 `REPORT_MODEL_ROUTE`、`REPORT_RETRIEVE_LIMIT`、`REPORT_TOP_N` 和
+`REPORT_MAX_TOKENS` 修改配置。实测结果见
+[`artifacts/day7/README.md`](artifacts/day7/README.md)。

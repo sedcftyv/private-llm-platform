@@ -1,4 +1,4 @@
-"""FastAPI gateway for generation, retrieval, reranking, and grounded answers."""
+"""Gateway for generation, retrieval, grounded answers, and structured reports."""
 
 import base64
 import math
@@ -11,6 +11,7 @@ from uuid import uuid4
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
+from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from private_llm_platform.knowledge.embedding import (
@@ -19,6 +20,12 @@ from private_llm_platform.knowledge.embedding import (
     SentenceTransformerEmbeddingBackend,
 )
 from private_llm_platform.knowledge.rag import build_citations, build_rag_messages
+from private_llm_platform.knowledge.reporting import (
+    ReportGenerateRequest,
+    build_report_messages,
+    build_report_query,
+    validate_report,
+)
 from private_llm_platform.knowledge.reranking import (
     RerankerBackend,
     RerankerBackendError,
@@ -131,6 +138,12 @@ def create_app(
         raise ValueError(
             f"RAG model route {resolved_settings.rag_model_route!r} is not registered"
         )
+    report_route = resolved_registry.get(resolved_settings.report_model_route)
+    if report_route is None:
+        raise ValueError(
+            "Report model route "
+            f"{resolved_settings.report_model_route!r} is not registered"
+        )
     registry_created = int(time())
 
     @asynccontextmanager
@@ -154,6 +167,7 @@ def create_app(
         version="0.1.0",
         lifespan=lifespan,
     )
+    application.state.report_format_retry_total = 0
 
     @application.middleware("http")
     async def attach_request_id(request: Request, call_next: Any) -> Response:
@@ -752,6 +766,213 @@ def create_app(
                     "generation": round(generation_ms, 2),
                     "total": round(total_ms, 2),
                 },
+            }
+        )
+
+    @application.post("/v1/report/generate")
+    async def generate_report(request: Request) -> Response:
+        request_id = _request_id(request)
+        started = perf_counter()
+        try:
+            payload = await request.json()
+        except ValueError:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body must be valid JSON",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        try:
+            report_request = ReportGenerateRequest.model_validate(payload)
+        except ValidationError:
+            return _error_response(
+                status_code=400,
+                code="INVALID_REQUEST",
+                message="Request body does not match the report schema",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        query = build_report_query(report_request)
+        retrieval_started = perf_counter()
+        try:
+            candidates = await run_in_threadpool(
+                resolved_knowledge_base.search,
+                query,
+                limit=resolved_settings.report_retrieve_limit,
+                document_ids=frozenset(report_request.document_ids),
+            )
+        except (OSError, RuntimeError, ValueError):
+            return _error_response(
+                status_code=503,
+                code="KNOWLEDGE_BASE_UNAVAILABLE",
+                message="Knowledge base is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+        retrieval_ms = (perf_counter() - retrieval_started) * 1000
+
+        rerank_started = perf_counter()
+        try:
+            evidence = await run_in_threadpool(
+                rerank_search_results,
+                query,
+                candidates,
+                resolved_reranker_backend,
+                limit=resolved_settings.report_top_n,
+            )
+        except (RerankerBackendError, ValueError):
+            return _error_response(
+                status_code=503,
+                code="RERANKER_UNAVAILABLE",
+                message="Reranker backend is unavailable",
+                request_id=request_id,
+                retryable=True,
+            )
+        rerank_ms = (perf_counter() - rerank_started) * 1000
+
+        if not evidence:
+            return _error_response(
+                status_code=422,
+                code="INSUFFICIENT_EVIDENCE",
+                message="No evidence matched the requested document scope",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        client: httpx.AsyncClient = request.app.state.upstream_client
+        generation_started = perf_counter()
+        token_usage = {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+        }
+        report = None
+        format_retry_count = 0
+        for attempt in range(2):
+            generation_payload = report_route.apply(
+                {
+                    "model": report_route.name,
+                    "messages": build_report_messages(
+                        report_request,
+                        evidence,
+                        retry=attempt == 1,
+                    ),
+                    "temperature": 0.0,
+                    "max_tokens": resolved_settings.report_max_tokens,
+                    "stream": False,
+                    "response_format": {"type": "json_object"},
+                }
+            )
+            try:
+                upstream_response = await client.post(
+                    "/v1/chat/completions",
+                    json=generation_payload,
+                    headers={"x-request-id": request_id},
+                    timeout=httpx.Timeout(
+                        report_route.timeout_seconds,
+                        connect=resolved_settings.connect_timeout_seconds,
+                    ),
+                )
+            except httpx.TimeoutException:
+                return _error_response(
+                    status_code=504,
+                    code="MODEL_TIMEOUT",
+                    message="Report generation timed out",
+                    request_id=request_id,
+                    retryable=True,
+                )
+            except httpx.RequestError:
+                return _error_response(
+                    status_code=503,
+                    code="MODEL_UNAVAILABLE",
+                    message="Generation backend is unavailable",
+                    request_id=request_id,
+                    retryable=True,
+                )
+
+            if upstream_response.is_error:
+                return _error_response(
+                    status_code=502,
+                    code="GENERATION_FAILED",
+                    message=(
+                        "Generation backend returned "
+                        f"HTTP {upstream_response.status_code}"
+                    ),
+                    request_id=request_id,
+                    retryable=upstream_response.status_code >= 500,
+                )
+
+            try:
+                generation = upstream_response.json()
+            except ValueError:
+                generation = {}
+            if not isinstance(generation, dict):
+                generation = {}
+
+            usage = generation.get("usage")
+            if isinstance(usage, dict):
+                prompt_tokens = _nonnegative_int(usage.get("prompt_tokens"))
+                completion_tokens = _nonnegative_int(
+                    usage.get("completion_tokens")
+                )
+                total_tokens = _nonnegative_int(usage.get("total_tokens"))
+                if total_tokens == 0:
+                    total_tokens = prompt_tokens + completion_tokens
+                token_usage["prompt_tokens"] += prompt_tokens
+                token_usage["completion_tokens"] += completion_tokens
+                token_usage["total_tokens"] += total_tokens
+
+            try:
+                content = generation["choices"][0]["message"]["content"]
+                if not isinstance(content, str) or not content.strip():
+                    raise ValueError("empty report")
+                report = validate_report(
+                    content,
+                    evidence,
+                    expected_title=report_request.template.title,
+                )
+            except (KeyError, IndexError, TypeError, ValidationError, ValueError):
+                if attempt == 0:
+                    format_retry_count = 1
+                    request.app.state.report_format_retry_total += 1
+                    continue
+                return _error_response(
+                    status_code=502,
+                    code="FORMAT_ERROR",
+                    message="Report output failed schema validation after one retry",
+                    request_id=request_id,
+                    retryable=False,
+                )
+            break
+
+        if report is None:
+            return _error_response(
+                status_code=502,
+                code="FORMAT_ERROR",
+                message="Report output could not be validated",
+                request_id=request_id,
+                retryable=False,
+            )
+
+        generation_ms = (perf_counter() - generation_started) * 1000
+        total_ms = (perf_counter() - started) * 1000
+        return JSONResponse(
+            {
+                "request_id": request_id,
+                **report.model_dump(),
+                "route": report_route.name,
+                "format_retry_count": format_retry_count,
+                "usage": token_usage,
+                "latency_ms": {
+                    "retrieval": round(retrieval_ms, 2),
+                    "rerank": round(rerank_ms, 2),
+                    "generation": round(generation_ms, 2),
+                    "total": round(total_ms, 2),
+                },
+                "evidence": build_citations(evidence),
             }
         )
 

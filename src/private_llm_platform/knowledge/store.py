@@ -21,7 +21,13 @@ _MANIFEST_FILENAME = "manifest.json"
 class KnowledgeBase(Protocol):
     """Search contract used by the RAG pipeline."""
 
-    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]: ...
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int = 20,
+        document_ids: frozenset[str] | None = None,
+    ) -> list[SearchResult]: ...
 
 
 class FaissKnowledgeBase:
@@ -110,7 +116,13 @@ class FaissKnowledgeBase:
             },
         )
 
-    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]:
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int = 20,
+        document_ids: frozenset[str] | None = None,
+    ) -> list[SearchResult]:
         """Return the nearest chunks and their cosine similarity scores."""
 
         if not query.strip():
@@ -123,19 +135,27 @@ class FaissKnowledgeBase:
         if vector.shape != (1, self._index.d):
             raise ValueError("query embedding dimension does not match the index")
         faiss.normalize_L2(vector)
-        scores, indices = self._index.search(vector, min(limit, self.size))
-        return [
-            SearchResult(
-                chunk=self._chunks[index],
-                score=float(score),
-                rank=rank,
+        search_limit = (
+            self.size if document_ids is not None else min(limit, self.size)
+        )
+        scores, indices = self._index.search(vector, search_limit)
+        results: list[SearchResult] = []
+        for score, index in zip(scores[0], indices[0], strict=True):
+            if index < 0:
+                continue
+            chunk = self._chunks[index]
+            if document_ids is not None and chunk.document_id not in document_ids:
+                continue
+            results.append(
+                SearchResult(
+                    chunk=chunk,
+                    score=float(score),
+                    rank=len(results) + 1,
+                )
             )
-            for rank, (score, index) in enumerate(
-                zip(scores[0], indices[0], strict=True),
-                start=1,
-            )
-            if index >= 0
-        ]
+            if len(results) == limit:
+                break
+        return results
 
 
 class LazyFaissKnowledgeBase:
@@ -147,10 +167,20 @@ class LazyFaissKnowledgeBase:
         self._knowledge_base: FaissKnowledgeBase | None = None
         self._lock = Lock()
 
-    def search(self, query: str, *, limit: int = 20) -> list[SearchResult]:
+    def search(
+        self,
+        query: str,
+        *,
+        limit: int = 20,
+        document_ids: frozenset[str] | None = None,
+    ) -> list[SearchResult]:
         """Search the lazily loaded index."""
 
-        return self._load().search(query, limit=limit)
+        return self._load().search(
+            query,
+            limit=limit,
+            document_ids=document_ids,
+        )
 
     def _load(self) -> FaissKnowledgeBase:
         if self._knowledge_base is not None:
