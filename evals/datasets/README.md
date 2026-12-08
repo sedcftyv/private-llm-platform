@@ -49,3 +49,22 @@
 Recall@K 表示每题进入 Top-K 的相关分块数除以该题全部相关分块数，报告中的总体值为
 所有可回答题目的宏平均。MRR 只关注首个相关分块，NDCG 使用二元相关性并奖励多个
 相关分块靠前排列。无答案样本没有金标准分块，因此不参与这些排名指标。
+
+## 生成评测
+
+Day 10 将网关原始响应与评分结果分开保存。运行真实模型：
+
+```bash
+.venv/bin/python scripts/evaluate_generation.py
+```
+
+离线重评分：
+
+```bash
+.venv/bin/python scripts/evaluate_generation.py \
+  --responses-input artifacts/day10/generation-responses.jsonl
+```
+
+必要事实使用中文归一化和可审计的模糊匹配，每条结果保留分数与命中句；禁止事实使用
+更严格的顺序相似度并识别否定表达。引用指标直接比较响应引用和人工标注的金标准
+`chunk_id`。这些确定性规则适合版本回归，但不能替代对边界样本的人工复核。

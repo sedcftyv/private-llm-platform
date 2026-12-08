@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 9 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 10 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答、结构化报告生成、固定回归评测集，以及检索/重排分层评测。
+问答、结构化报告生成，以及检索、重排和生成分层评测。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -309,3 +309,27 @@ Recall@1/5/20、MRR、NDCG@1/5/20、文档 MRR、Top-5 命中率和空召回率�
 本次真实 CPU 评测中，重排将整体 MRR 从 `0.900000` 提升到 `1.000000`，
 Recall@5 从 `0.928571` 提升到 `0.992857`。指标定义、弱项分析和完整结果见
 [`artifacts/day9/README.md`](artifacts/day9/README.md)。
+
+## Day 10
+
+生成评测器通过真实网关运行 37 条 RAG 问答和 3 条结构化报告，保存原始响应后计算
+必要事实覆盖、禁止事实、引用存在/有效性、金标准引用精确率与召回率、拒答准确率和
+Schema 通过率：
+
+```bash
+./scripts/start_vllm_o0.sh
+./scripts/start_gateway.sh
+.venv/bin/python scripts/evaluate_generation.py
+```
+
+原始响应保存在 `artifacts/day10/generation-responses.jsonl`。调整评分阈值时可以离线
+重算，无需再次调用 GPU：
+
+```bash
+.venv/bin/python scripts/evaluate_generation.py \
+  --responses-input artifacts/day10/generation-responses.jsonl
+```
+
+本次 40 条真实请求全部成功；必要事实微平均覆盖率为 `0.864865`，拒答准确率、引用
+有效率和 Schema 通过率均为 `1.000000`。评分口径、弱项和边界见
+[`artifacts/day10/README.md`](artifacts/day10/README.md)。

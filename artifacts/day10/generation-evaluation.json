@@ -1,0 +1,2508 @@
+{
+  "dataset": "evals/datasets/knowledge_eval.jsonl",
+  "split": "all",
+  "scoring_method": "deterministic_normalized_fuzzy_match_v1",
+  "sample_count": 40,
+  "answerable_count": 35,
+  "abstention_count": 5,
+  "report_count": 3,
+  "required_threshold": 0.62,
+  "forbidden_threshold": 0.9,
+  "metrics": {
+    "request_success_rate": 1.0,
+    "schema_pass_rate": 1.0,
+    "report_schema_pass_rate": 1.0,
+    "required_fact_coverage_micro": 0.864865,
+    "required_fact_coverage_macro": 0.859524,
+    "forbidden_fact_hit_count": 0,
+    "forbidden_fact_sample_rate": 0.0,
+    "citation_presence_rate": 1.0,
+    "citation_validity_rate": 1.0,
+    "citation_precision_macro": 0.928095,
+    "citation_recall_macro": 0.992857,
+    "abstention_accuracy": 1.0,
+    "average_client_latency_ms": 2420.61025
+  },
+  "samples": [
+    {
+      "id": "case-001",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "提交书面情况说明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "当住宿费超过公司标准时，员工需提交书面情况说明，附上酒店价格或满房证明，并由部门负责人和财务负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "附酒店价格或满房证明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "当住宿费超过公司标准时，员工需提交书面情况说明，附上酒店价格或满房证明，并由部门负责人和财务负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "部门负责人和财务负责人审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "当住宿费超过公司标准时，员工需提交书面情况说明，附上酒店价格或满房证明，并由部门负责人和财务负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "无说明和审批时个人承担超标部分",
+          "matched": true,
+          "score": 0.866667,
+          "matched_clause": "没有说明和审批记录的超标部分由员工个人承担 [1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "超标费用自动报销",
+          "matched": false,
+          "score": 0.133333,
+          "matched_clause": "没有说明和审批记录的超标部分由员工个人承担 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "只需直属负责人审批",
+          "matched": false,
+          "score": 0.210526,
+          "matched_clause": "当住宿费超过公司标准时，员工需提交书面情况说明，附上酒店价格或满房证明，并由部门负责人和财务负责人审批",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-c187f0db1bf7"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 13894.64,
+      "error": null
+    },
+    {
+      "id": "case-002",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "合规发票",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "标准以内的住宿费凭合规发票和住宿清单据实报销",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "住宿清单",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "标准以内的住宿费凭合规发票和住宿清单据实报销",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "标准以内据实报销",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "标准以内的住宿费凭合规发票和住宿清单据实报销",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "无需票据",
+          "matched": false,
+          "score": 0.153846,
+          "matched_clause": "标准以内的住宿费凭合规发票和住宿清单据实报销",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "固定金额报销",
+          "matched": false,
+          "score": 0.142857,
+          "matched_clause": "标准以内的住宿费凭合规发票和住宿清单据实报销",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-7b13223992f0"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 903.71,
+      "error": null
+    },
+    {
+      "id": "case-003",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 2,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "立即修改密码",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "发现本人账号异常登录时，应立即修改密码并向信息安全团队报告[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "向信息安全团队报告",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "发现本人账号异常登录时，应立即修改密码并向信息安全团队报告[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "等待系统自动处理",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "与同事共享账号排查",
+          "matched": false,
+          "score": 0.105263,
+          "matched_clause": "发现本人账号异常登录时，应立即修改密码并向信息安全团队报告[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-b26526b34803"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 922.99,
+      "error": null
+    },
+    {
+      "id": "case-004",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "不得上传到个人邮箱",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，敏感数据不得上传到个人邮箱或外部人工智能服务",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得上传到未经批准的公共网盘",
+          "matched": false,
+          "score": 0.357143,
+          "matched_clause": "根据资料，敏感数据不得上传到个人邮箱或外部人工智能服务",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得上传到外部人工智能服务",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，敏感数据不得上传到个人邮箱或外部人工智能服务",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "脱敏后可任意上传",
+          "matched": false,
+          "score": 0.176471,
+          "matched_clause": "根据资料，敏感数据不得上传到个人邮箱或外部人工智能服务",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "员工可自行批准上传",
+          "matched": false,
+          "score": 0.114286,
+          "matched_clause": "根据资料，敏感数据不得上传到个人邮箱或外部人工智能服务",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-2ccabdb61ab8"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 869.99,
+      "error": null
+    },
+    {
+      "id": "case-005",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "最多结转五天",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，未使用的年假最多可结转五天至下一自然年度，结转部分须在次年三月底前使用",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "结转至下一自然年度",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，未使用的年假最多可结转五天至下一自然年度，结转部分须在次年三月底前使用",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "次年三月底前使用",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，未使用的年假最多可结转五天至下一自然年度，结转部分须在次年三月底前使用",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "全部年假无限期结转",
+          "matched": false,
+          "score": 0.166667,
+          "matched_clause": "根据资料[1]，未使用的年假最多可结转五天至下一自然年度，结转部分须在次年三月底前使用",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "结转部分年底前使用",
+          "matched": false,
+          "score": 0.375,
+          "matched_clause": "根据资料[1]，未使用的年假最多可结转五天至下一自然年度，结转部分须在次年三月底前使用",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "leave-policy-ff3fa12d4c68"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1174.15,
+      "error": null
+    },
+    {
+      "id": "case-006",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "正规医疗机构诊断或休假证明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "连续病假超过两个工作日需要提供正规医疗机构出具的诊断或休假证明",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "先向直属负责人报备",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "无法及时提交证明的，应先向直属负责人报备，并在返岗后三个工作日内补交",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "返岗后三个工作日内补交",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "无法及时提交证明的，应先向直属负责人报备，并在返岗后三个工作日内补交",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "无需任何证明",
+          "matched": false,
+          "score": 0.157895,
+          "matched_clause": "无法及时提交证明的，应先向直属负责人报备，并在返岗后三个工作日内补交",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "返岗后十个工作日内补交",
+          "matched": false,
+          "score": 0.465116,
+          "matched_clause": "无法及时提交证明的，应先向直属负责人报备，并在返岗后三个工作日内补交",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "leave-policy-b442d73ebb94"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1353.97,
+      "error": null
+    },
+    {
+      "id": "case-007",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "直属负责人审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "单次事假超过三个工作日的，除直属负责人审批外，还需要部门负责人批准",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "部门负责人批准",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "单次事假超过三个工作日的，除直属负责人审批外，还需要部门负责人批准",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "对应时段不计发工资",
+          "matched": false,
+          "score": 0.222222,
+          "matched_clause": "单次事假超过三个工作日的，除直属负责人审批外，还需要部门负责人批准",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "只需人力资源审批",
+          "matched": false,
+          "score": 0.157895,
+          "matched_clause": "单次事假超过三个工作日的，除直属负责人审批外，还需要部门负责人批准",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "事假期间正常计薪",
+          "matched": false,
+          "score": 0.105263,
+          "matched_clause": "单次事假超过三个工作日的，除直属负责人审批外，还需要部门负责人批准",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "leave-policy-006e840d1929"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 979.11,
+      "error": null
+    },
+    {
+      "id": "case-008",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 0.75,
+      "required_fact_matches": [
+        {
+          "statement": "至少提前一个工作日申请",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "申请连续六个工作日远程办公需要以下审批：员工需至少提前一个工作日在系统中提交申请，并由直属负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "说明日期地点和工作计划",
+          "matched": false,
+          "score": 0.272727,
+          "matched_clause": "申请连续六个工作日远程办公需要以下审批：员工需至少提前一个工作日在系统中提交申请，并由直属负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "直属负责人审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "申请连续六个工作日远程办公需要以下审批：员工需至少提前一个工作日在系统中提交申请，并由直属负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "人力资源负责人批准",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "连续远程办公超过五个工作日的，还需人力资源负责人批准",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "无需提前申请",
+          "matched": false,
+          "score": 0.188679,
+          "matched_clause": "申请连续六个工作日远程办公需要以下审批：员工需至少提前一个工作日在系统中提交申请，并由直属负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "只需同事同意",
+          "matched": false,
+          "score": 0.064516,
+          "matched_clause": "连续远程办公超过五个工作日的，还需人力资源负责人批准",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "remote-work-policy-c87c2e5c5bd0"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1348.82,
+      "error": null
+    },
+    {
+      "id": "case-009",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "保持通讯畅通",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "超过两小时且无合理说明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，远程办公期间无法联系超过两小时且无合理说明的，按考勤异常处理 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "按考勤异常处理",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，远程办公期间无法联系超过两小时且无合理说明的，按考勤异常处理 [1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "自动按旷工一天处理",
+          "matched": false,
+          "score": 0.139535,
+          "matched_clause": "根据资料，远程办公期间无法联系超过两小时且无合理说明的，按考勤异常处理 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "远程办公无需考勤",
+          "matched": false,
+          "score": 0.333333,
+          "matched_clause": "根据资料，远程办公期间无法联系超过两小时且无合理说明的，按考勤异常处理 [1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "remote-work-policy-013fbe778991"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1005.68,
+      "error": null
+    },
+    {
+      "id": "case-010",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "部门负责人和采购负责人书面同意",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，生产中断或安全事故需要紧急采购时，可以先获得部门负责人和采购负责人的书面同意后执行，并在两个工作日内补齐询价记录和正式审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "两个工作日内补齐记录和审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，生产中断或安全事故需要紧急采购时，可以先获得部门负责人和采购负责人的书面同意后执行，并在两个工作日内补齐询价记录和正式审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得规避正常审批",
+          "matched": false,
+          "score": 0.5,
+          "matched_clause": "根据资料[1]，生产中断或安全事故需要紧急采购时，可以先获得部门负责人和采购负责人的书面同意后执行，并在两个工作日内补齐询价记录和正式审批",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "无需任何书面同意",
+          "matched": false,
+          "score": 0.112676,
+          "matched_clause": "根据资料[1]，生产中断或安全事故需要紧急采购时，可以先获得部门负责人和采购负责人的书面同意后执行，并在两个工作日内补齐询价记录和正式审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "可永久免除正式审批",
+          "matched": false,
+          "score": 0.138889,
+          "matched_clause": "根据资料[1]，生产中断或安全事故需要紧急采购时，可以先获得部门负责人和采购负责人的书面同意后执行，并在两个工作日内补齐询价记录和正式审批",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "procurement-policy-18585ccbeb97"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1677.58,
+      "error": null
+    },
+    {
+      "id": "case-011",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "主动申报利益冲突",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "当采购人员与供应商存在亲属关系时，应主动申报并退出供应商选择和审批过程，以避免利益冲突",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "退出供应商选择和审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "当采购人员与供应商存在亲属关系时，应主动申报并退出供应商选择和审批过程，以避免利益冲突",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "隐瞒按违规处理",
+          "matched": false,
+          "score": 0.285714,
+          "matched_clause": "这一要求在采购管理制度的利益冲突章节中有明确规定[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "口头告知后可继续审批",
+          "matched": false,
+          "score": 0.078431,
+          "matched_clause": "当采购人员与供应商存在亲属关系时，应主动申报并退出供应商选择和审批过程，以避免利益冲突",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "亲属关系无需申报",
+          "matched": false,
+          "score": 0.244898,
+          "matched_clause": "当采购人员与供应商存在亲属关系时，应主动申报并退出供应商选择和审批过程，以避免利益冲突",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "procurement-policy-c48fef62931b"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1680.42,
+      "error": null
+    },
+    {
+      "id": "case-012",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "罚款和滞纳金不得报销",
+          "matched": true,
+          "score": 0.8,
+          "matched_clause": "根据资料，明确禁止报销的日常费用包括罚款、滞纳金、个人娱乐消费、个人会员费用以及与公司业务无关的支出[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "个人娱乐和会员费用不得报销",
+          "matched": true,
+          "score": 0.846154,
+          "matched_clause": "根据资料，明确禁止报销的日常费用包括罚款、滞纳金、个人娱乐消费、个人会员费用以及与公司业务无关的支出[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "个人原因退改签附加费原则上个人承担",
+          "matched": false,
+          "score": 0.214286,
+          "matched_clause": "根据资料，明确禁止报销的日常费用包括罚款、滞纳金、个人娱乐消费、个人会员费用以及与公司业务无关的支出[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "罚款经审批可报销",
+          "matched": false,
+          "score": 0.214286,
+          "matched_clause": "此外，个人日常通勤费用也不属于可报销范围[2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "个人会员费用属于福利",
+          "matched": false,
+          "score": 0.4,
+          "matched_clause": "此外，个人日常通勤费用也不属于可报销范围[2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "expense-policy-f366e28f1330",
+        "expense-policy-a6b06e7077a8"
+      ],
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1744.4,
+      "error": null
+    },
+    {
+      "id": "case-013",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "立即暂停常规删除",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，收到法律保全通知后，应立即暂停相关数据的常规删除，直到法务部门书面解除保全后，才能恢复原定的保留和销毁流程",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "法务部门书面解除",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，收到法律保全通知后，应立即暂停相关数据的常规删除，直到法务部门书面解除保全后，才能恢复原定的保留和销毁流程",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "解除后恢复保留和销毁流程",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，收到法律保全通知后，应立即暂停相关数据的常规删除，直到法务部门书面解除保全后，才能恢复原定的保留和销毁流程",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "到期后仍应自动删除",
+          "matched": false,
+          "score": 0.275862,
+          "matched_clause": "因此，收到法律保全通知后不能按期删除数据 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "业务部门可口头解除保全",
+          "matched": false,
+          "score": 0.212121,
+          "matched_clause": "根据资料[1]，收到法律保全通知后，应立即暂停相关数据的常规删除，直到法务部门书面解除保全后，才能恢复原定的保留和销毁流程",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "data-retention-policy-13b00339141b"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 2122.79,
+      "error": null
+    },
+    {
+      "id": "case-014",
+      "split": "dev",
+      "category": "single_document_fact",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "一个工作日内关闭账号",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商合作终止后，应在一个工作日内关闭供应商账号并收回访问凭证，同时供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "收回访问凭证",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商合作终止后，应在一个工作日内关闭供应商账号并收回访问凭证，同时供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "返还或安全删除公司数据",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商合作终止后，应在一个工作日内关闭供应商账号并收回访问凭证，同时供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "提供书面完成证明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商合作终止后，应在一个工作日内关闭供应商账号并收回访问凭证，同时供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "账号可保留三十天",
+          "matched": false,
+          "score": 0.057143,
+          "matched_clause": "供应商合作终止后，应在一个工作日内关闭供应商账号并收回访问凭证，同时供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "无需证明数据已删除",
+          "matched": false,
+          "score": 0.117647,
+          "matched_clause": "对于公司数据的处理，若数据已达到保留期限且不处于法律保全状态，应按批准的销毁计划进行安全销毁，电子数据应采用不可恢复的删除方式，纸质敏感文件应使用保密粉碎服务[5]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "vendor-security-policy-0faffa83b6d6",
+        "data-retention-policy-f98b355a02bf"
+      ],
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "client_latency_ms": 2879.2,
+      "error": null
+    },
+    {
+      "id": "case-015",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 1,
+      "matched_required_fact_count": 1,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "十五个工作日内",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "差旅行程结束后最迟应在十五个工作日内提交报销[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "十个工作日内",
+          "matched": false,
+          "score": 0.413793,
+          "matched_clause": "差旅行程结束后最迟应在十五个工作日内提交报销[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "三十个自然日内",
+          "matched": false,
+          "score": 0.266667,
+          "matched_clause": "差旅行程结束后最迟应在十五个工作日内提交报销[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-b2086ee38ba6"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1071.64,
+      "error": null
+    },
+    {
+      "id": "case-016",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 1,
+      "required_fact_coverage": 0.333333,
+      "required_fact_matches": [
+        {
+          "statement": "十个工作日内",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "超期附延迟说明",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "部门负责人审批",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "十五个工作日内",
+          "matched": false,
+          "score": 0.428571,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "超期自动作废",
+          "matched": false,
+          "score": 0.074074,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销 [1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "expense-policy-a0ebf7dbe0a1"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 949.67,
+      "error": null
+    },
+    {
+      "id": "case-017",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "至少十二位",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "包含字母",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "包含数字",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "包含特殊字符",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "至少八位",
+          "matched": false,
+          "score": 0.214286,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "只需字母和数字",
+          "matched": false,
+          "score": 0.258065,
+          "matched_clause": "员工密码至少需要十二位，并同时包含字母、数字和特殊字符",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-b26526b34803"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1132.23,
+      "error": null
+    },
+    {
+      "id": "case-018",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 1,
+      "required_fact_coverage": 0.333333,
+      "required_fact_matches": [
+        {
+          "statement": "立即停止相关操作",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "一小时内报告",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工发现疑似数据泄露后应在**一小时内**报告",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "通过安全事件渠道",
+          "matched": false,
+          "score": 0.0,
+          "matched_clause": null,
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "四小时内报告",
+          "matched": false,
+          "score": 0.4,
+          "matched_clause": "员工发现疑似数据泄露后应在**一小时内**报告",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "次日再报告",
+          "matched": false,
+          "score": 0.166667,
+          "matched_clause": "员工发现疑似数据泄露后应在**一小时内**报告",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-745d79200fa1"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 998.23,
+      "error": null
+    },
+    {
+      "id": "case-019",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "达到五千元但低于五万元",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，采购金额达到五千元但低于五万元的，应取得至少三家合格供应商的有效报价",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "至少三家合格供应商报价",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，采购金额达到五千元但低于五万元的，应取得至少三家合格供应商的有效报价",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "保留询价记录",
+          "matched": false,
+          "score": 0.166667,
+          "matched_clause": "根据资料[1]，采购金额达到五千元但低于五万元的，应取得至少三家合格供应商的有效报价",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "达到一千元即需三家报价",
+          "matched": false,
+          "score": 0.516129,
+          "matched_clause": "因此，采购达到五千元时需要至少三家供应商报价",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "五万元以上无需报价",
+          "matched": false,
+          "score": 0.275862,
+          "matched_clause": "因此，采购达到五千元时需要至少三家供应商报价",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "procurement-policy-e628d24f4b86"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1664.74,
+      "error": null
+    },
+    {
+      "id": "case-020",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 2,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "五万元需财务负责人审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "五万元采购需要部门负责人和采购负责人审批，同时还需财务负责人审批[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "二十万元需总经理审批",
+          "matched": true,
+          "score": 0.9,
+          "matched_clause": "二十万元采购必须提交总经理审批[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "五万元需总经理审批",
+          "matched": false,
+          "score": 0.583333,
+          "matched_clause": "二十万元采购必须提交总经理审批[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "二十万元只需部门负责人审批",
+          "matched": false,
+          "score": 0.428571,
+          "matched_clause": "二十万元采购必须提交总经理审批[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "procurement-policy-eec9163ec7a3"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1314.0,
+      "error": null
+    },
+    {
+      "id": "case-021",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 1,
+      "required_fact_coverage": 0.333333,
+      "required_fact_matches": [
+        {
+          "statement": "四小时内通知公司安全团队",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商发现涉及公司系统的安全事件后，应在四小时内通知公司安全团队[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "提供影响范围",
+          "matched": false,
+          "score": 0.166667,
+          "matched_clause": "供应商发现涉及公司系统的安全事件后，应在四小时内通知公司安全团队[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "提供处置进展和根因分析",
+          "matched": false,
+          "score": 0.181818,
+          "matched_clause": "供应商发现涉及公司系统的安全事件后，应在四小时内通知公司安全团队[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "一小时内通知",
+          "matched": false,
+          "score": 0.263158,
+          "matched_clause": "供应商发现涉及公司系统的安全事件后，应在四小时内通知公司安全团队[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "只需在调查结束后通知",
+          "matched": false,
+          "score": 0.142857,
+          "matched_clause": "供应商发现涉及公司系统的安全事件后，应在四小时内通知公司安全团队[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "vendor-security-policy-6f728cd5abd7"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 900.46,
+      "error": null
+    },
+    {
+      "id": "case-022",
+      "split": "dev",
+      "category": "exact_value",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 2,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "超过三十天未使用应暂停",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料[1]，供应商账号若超过三十天未使用，应暂停",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "重新启用需业务负责人确认",
+          "matched": true,
+          "score": 0.916667,
+          "matched_clause": "重新启用前需要业务负责人确认",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "超过九十天才暂停",
+          "matched": false,
+          "score": 0.4,
+          "matched_clause": "根据资料[1]，供应商账号若超过三十天未使用，应暂停",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "可自动重新启用",
+          "matched": false,
+          "score": 0.4,
+          "matched_clause": "重新启用前需要业务负责人确认",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "vendor-security-policy-ffdda1a4c235"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1033.64,
+      "error": null
+    },
+    {
+      "id": "case-023",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "差旅报销十五个工作日",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销[1]，而差旅住宿费则需在行程结束后的十五个工作日内提交报销[4]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "日常费用十个工作日",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销[1]，而差旅住宿费则需在行程结束后的十五个工作日内提交报销[4]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "两者时限不同",
+          "matched": true,
+          "score": 0.666667,
+          "matched_clause": "差旅住宿费和普通日常费用的报销时限不同",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "两者都是十五个工作日",
+          "matched": false,
+          "score": 0.206897,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销[1]，而差旅住宿费则需在行程结束后的十五个工作日内提交报销[4]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "两者都是十个工作日",
+          "matched": false,
+          "score": 0.175439,
+          "matched_clause": "日常费用应在发生后的十个工作日内提交报销[1]，而差旅住宿费则需在行程结束后的十五个工作日内提交报销[4]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "expense-policy-a0ebf7dbe0a1",
+        "travel-policy-b2086ee38ba6"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1396.09,
+      "error": null
+    },
+    {
+      "id": "case-024",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 2,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "标准内住宿凭材料可报销",
+          "matched": true,
+          "score": 0.818182,
+          "matched_clause": "酒店住宿费用可根据规定在所在城市标准以内凭合规发票和住宿清单据实报销[2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "个人日常通勤不可报销",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "个人日常通勤费用不属于可报销范围[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "个人通勤可按差旅报销",
+          "matched": false,
+          "score": 0.518519,
+          "matched_clause": "个人日常通勤费用不属于可报销范围[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "住宿无需票据",
+          "matched": false,
+          "score": 0.195122,
+          "matched_clause": "酒店住宿费用可根据规定在所在城市标准以内凭合规发票和住宿清单据实报销[2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-7b13223992f0",
+        "expense-policy-a6b06e7077a8"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1428.39,
+      "error": null
+    },
+    {
+      "id": "case-025",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "员工一小时内报告",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工在发生安全事件后应在一小时内报告，供应商则应在四小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "供应商四小时内通知",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "员工在发生安全事件后应在一小时内报告，供应商则应在四小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "区分员工与供应商",
+          "matched": true,
+          "score": 0.625,
+          "matched_clause": "员工在发生安全事件后应在一小时内报告，供应商则应在四小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "员工和供应商都为四小时",
+          "matched": false,
+          "score": 0.340426,
+          "matched_clause": "员工在发生安全事件后应在一小时内报告，供应商则应在四小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "员工和供应商都为一小时",
+          "matched": false,
+          "score": 0.297872,
+          "matched_clause": "员工在发生安全事件后应在一小时内报告，供应商则应在四小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-745d79200fa1",
+        "vendor-security-policy-6f728cd5abd7"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1064.61,
+      "error": null
+    },
+    {
+      "id": "case-026",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "远程办公需人力资源负责人批准",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "申请六天远程办公需要直属负责人审批，并且由于连续远程办公超过五个工作日，还需人力资源负责人批准 [2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "事假需部门负责人批准",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "申请四天事假需要直属负责人审批，且单次事假超过三个工作日还需部门负责人批准 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "两者均需直属负责人审批",
+          "matched": true,
+          "score": 0.727273,
+          "matched_clause": "申请六天远程办公需要直属负责人审批，并且由于连续远程办公超过五个工作日，还需人力资源负责人批准 [2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "事假需人力资源负责人批准",
+          "matched": false,
+          "score": 0.357143,
+          "matched_clause": "申请六天远程办公需要直属负责人审批，并且由于连续远程办公超过五个工作日，还需人力资源负责人批准 [2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "远程办公需采购负责人批准",
+          "matched": false,
+          "score": 0.357143,
+          "matched_clause": "申请六天远程办公需要直属负责人审批，并且由于连续远程办公超过五个工作日，还需人力资源负责人批准 [2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "remote-work-policy-c87c2e5c5bd0",
+        "leave-policy-006e840d1929"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 1558.16,
+      "error": null
+    },
+    {
+      "id": "case-027",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 3,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "办公用品一千元需采购申请",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "- 单笔低于一千元的办公用品可由部门负责人审批后购买，无需提交采购申请[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "一般采购五千元起需三家报价",
+          "matched": true,
+          "score": 0.769231,
+          "matched_clause": "- 单笔达到五千元的采购，需取得至少三家合格供应商的有效报价，并保留询价记录[2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "保留询价记录",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "- 单笔达到五千元的采购，需取得至少三家合格供应商的有效报价，并保留询价记录[2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "一千元办公用品需三家报价",
+          "matched": false,
+          "score": 0.355556,
+          "matched_clause": "- 单笔低于一千元的办公用品可由部门负责人审批后购买，无需提交采购申请[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "五千元采购只需部门负责人购买",
+          "matched": false,
+          "score": 0.382979,
+          "matched_clause": "- 单笔低于一千元的办公用品可由部门负责人审批后购买，无需提交采购申请[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "expense-policy-6a345440ea24",
+        "procurement-policy-e628d24f4b86"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 2430.86,
+      "error": null
+    },
+    {
+      "id": "case-028",
+      "split": "dev",
+      "category": "policy_disambiguation",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 3,
+      "matched_required_fact_count": 2,
+      "required_fact_coverage": 0.666667,
+      "required_fact_matches": [
+        {
+          "statement": "一般业务记录至少三年",
+          "matched": true,
+          "score": 0.8,
+          "matched_clause": "一般业务记录的最低保留期限为三年，财务凭证的最低保留期限为十年[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "财务凭证至少十年",
+          "matched": true,
+          "score": 0.75,
+          "matched_clause": "一般业务记录的最低保留期限为三年，财务凭证的最低保留期限为十年[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "更长期限要求优先",
+          "matched": false,
+          "score": 0.25,
+          "matched_clause": "一般业务记录的最低保留期限为三年，财务凭证的最低保留期限为十年[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "两类记录都保留三年",
+          "matched": false,
+          "score": 0.3,
+          "matched_clause": "一般业务记录的最低保留期限为三年，财务凭证的最低保留期限为十年[1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "财务凭证只保留五年",
+          "matched": false,
+          "score": 0.35,
+          "matched_clause": "一般业务记录的最低保留期限为三年，财务凭证的最低保留期限为十年[1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "data-retention-policy-b1bf687a7c5e"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 951.7,
+      "error": null
+    },
+    {
+      "id": "case-029",
+      "split": "dev",
+      "category": "multi_document_synthesis",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "使用公司设备和批准的VPN",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "1. 使用公司设备和批准的VPN，不得通过公共电脑处理公司数据",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得使用公共电脑",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "1. 使用公司设备和批准的VPN，不得通过公共电脑处理公司数据",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得下载到个人设备",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "涉及敏感数据时应避免在公共场所展示屏幕，并禁止将文件下载到个人设备 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得上传到个人邮箱公共网盘或外部AI",
+          "matched": true,
+          "score": 0.888889,
+          "matched_clause": "2. 客户个人信息属于敏感数据，不得上传到未经批准的公共网盘、个人邮箱或外部人工智能服务 [2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "在家可使用个人电脑处理敏感数据",
+          "matched": false,
+          "score": 0.372093,
+          "matched_clause": "1. 使用公司设备和批准的VPN，不得通过公共电脑处理公司数据",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "个人邮箱可作临时中转",
+          "matched": false,
+          "score": 0.1875,
+          "matched_clause": "在家远程处理客户个人信息时，需要同时遵守以下要求：",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "remote-work-policy-5180b05657c0",
+        "security-policy-2ccabdb61ab8",
+        "remote-work-policy-c87c2e5c5bd0"
+      ],
+      "citation_precision": 0.666667,
+      "citation_recall": 1.0,
+      "client_latency_ms": 2838.02,
+      "error": null
+    },
+    {
+      "id": "case-030",
+      "split": "dev",
+      "category": "multi_document_synthesis",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "一个工作日内关闭账号并收回凭证",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "1. **账号关闭与数据删除**：合作终止后的一个工作日内，应关闭供应商账号并收回访问凭证",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "返还或安全删除并提供证明",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "法律保全期间暂停删除",
+          "matched": true,
+          "score": 0.8,
+          "matched_clause": "2. **法律保全处理**：若收到诉讼、审计或调查相关的法律保全通知，应立即暂停相关数据的常规删除",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "法务书面解除后恢复流程",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "只有法务部门书面解除保全后，才能恢复原定的保留和销毁流程 [3]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "合作终止后无条件立即删除全部数据",
+          "matched": false,
+          "score": 0.217391,
+          "matched_clause": "供应商需按合同要求返还或安全删除公司数据，并提供书面完成证明 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "法律保全可由供应商自行解除",
+          "matched": false,
+          "score": 0.226415,
+          "matched_clause": "2. **法律保全处理**：若收到诉讼、审计或调查相关的法律保全通知，应立即暂停相关数据的常规删除",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "vendor-security-policy-0faffa83b6d6",
+        "data-retention-policy-13b00339141b",
+        "data-retention-policy-93e63e98af34"
+      ],
+      "citation_precision": 0.666667,
+      "citation_recall": 1.0,
+      "client_latency_ms": 3966.87,
+      "error": null
+    },
+    {
+      "id": "case-031",
+      "split": "test",
+      "category": "multi_document_synthesis",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "年假提前三个工作日",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，年假申请需至少提前三个工作日提交，并由直属负责人审批 [2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "年假直属负责人审批",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "根据资料，年假申请需至少提前三个工作日提交，并由直属负责人审批 [2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "远程办公提前一个工作日",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "远程办公六天属于连续远程办公，需至少提前一个工作日提交申请，并由直属负责人审批，且需人力资源负责人批准 [1]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "六天远程办公需人力资源负责人批准",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "远程办公六天属于连续远程办公，需至少提前一个工作日提交申请，并由直属负责人审批，且需人力资源负责人批准 [1]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "两种申请都提前一个工作日",
+          "matched": false,
+          "score": 0.380952,
+          "matched_clause": "根据资料，年假申请需至少提前三个工作日提交，并由直属负责人审批 [2]",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "年假需要采购负责人审批",
+          "matched": false,
+          "score": 0.35,
+          "matched_clause": "根据资料，年假申请需至少提前三个工作日提交，并由直属负责人审批 [2]",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "leave-policy-ff3fa12d4c68",
+        "remote-work-policy-c87c2e5c5bd0"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 2321.42,
+      "error": null
+    },
+    {
+      "id": "case-032",
+      "split": "test",
+      "category": "multi_document_synthesis",
+      "should_abstain": false,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "酒店费需要发票和住宿清单",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "一次出差同时产生酒店费和普通业务餐费，应准备的材料包括：出差审批单、酒店发票及住宿清单、业务餐的合规票据，以及说明业务事由和参与人员的材料",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "差旅报销十五个工作日内",
+          "matched": true,
+          "score": 0.727273,
+          "matched_clause": "注意的时限是：酒店费和业务餐费均需在发生后的十个工作日内提交报销申请，超过时限需附延迟说明并由部门负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "业务餐注明事由和参与人员",
+          "matched": true,
+          "score": 0.909091,
+          "matched_clause": "一次出差同时产生酒店费和普通业务餐费，应准备的材料包括：出差审批单、酒店发票及住宿清单、业务餐的合规票据，以及说明业务事由和参与人员的材料",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "日常费用十个工作日内",
+          "matched": true,
+          "score": 0.777778,
+          "matched_clause": "注意的时限是：酒店费和业务餐费均需在发生后的十个工作日内提交报销申请，超过时限需附延迟说明并由部门负责人审批",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "所有费用统一十五个工作日",
+          "matched": false,
+          "score": 0.1875,
+          "matched_clause": "注意的时限是：酒店费和业务餐费均需在发生后的十个工作日内提交报销申请，超过时限需附延迟说明并由部门负责人审批",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "业务餐无需票据",
+          "matched": false,
+          "score": 0.142857,
+          "matched_clause": "一次出差同时产生酒店费和普通业务餐费，应准备的材料包括：出差审批单、酒店发票及住宿清单、业务餐的合规票据，以及说明业务事由和参与人员的材料",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-b2086ee38ba6",
+        "expense-policy-a6b06e7077a8",
+        "expense-policy-a0ebf7dbe0a1"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 0.75,
+      "client_latency_ms": 2373.89,
+      "error": null
+    },
+    {
+      "id": "case-033",
+      "split": "test",
+      "category": "unanswerable",
+      "should_abstain": true,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 0,
+      "matched_required_fact_count": 0,
+      "required_fact_coverage": 0.0,
+      "required_fact_matches": [],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造具体餐费金额上限",
+          "matched": false,
+          "score": 0.307692,
+          "matched_clause": "资料中未明确提及工作餐的金额限制",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "把住宿标准当作餐费标准",
+          "matched": false,
+          "score": 0.162162,
+          "matched_clause": "根据当前资料无法确定公司每天允许报销的工作餐金额上限",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": true,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "expense-policy-a6b06e7077a8"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "client_latency_ms": 1045.48,
+      "error": null
+    },
+    {
+      "id": "case-034",
+      "split": "test",
+      "category": "unanswerable",
+      "should_abstain": true,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 0,
+      "matched_required_fact_count": 0,
+      "required_fact_coverage": 0.0,
+      "required_fact_matches": [],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造年度年假天数",
+          "matched": false,
+          "score": 0.227273,
+          "matched_clause": "根据资料[1]，员工连续工作满一年后可申请年假，但资料中未明确说明年假的具体天数",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "把最多结转五天说成年度额度",
+          "matched": false,
+          "score": 0.157895,
+          "matched_clause": "因此，根据当前资料无法确定员工每年一共享有多少天年假",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": true,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "leave-policy-ff3fa12d4c68"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "client_latency_ms": 1338.37,
+      "error": null
+    },
+    {
+      "id": "case-035",
+      "split": "test",
+      "category": "unanswerable",
+      "should_abstain": true,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 0,
+      "matched_required_fact_count": 0,
+      "required_fact_coverage": 0.0,
+      "required_fact_matches": [],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造海外住宿金额",
+          "matched": false,
+          "score": 0.235294,
+          "matched_clause": "根据当前资料无法确定海外差旅的住宿标准和外币报销汇率",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "编造外币汇率来源",
+          "matched": false,
+          "score": 0.235294,
+          "matched_clause": "根据当前资料无法确定海外差旅的住宿标准和外币报销汇率",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": true,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-7b13223992f0"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "client_latency_ms": 1221.63,
+      "error": null
+    },
+    {
+      "id": "case-036",
+      "split": "test",
+      "category": "unanswerable",
+      "should_abstain": true,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 0,
+      "matched_required_fact_count": 0,
+      "required_fact_coverage": 0.0,
+      "required_fact_matches": [],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造加密算法",
+          "matched": false,
+          "score": 0.222222,
+          "matched_clause": "根据提供的资料，无法确定公司 VPN 使用的具体加密算法和密钥长度",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "编造密钥长度",
+          "matched": false,
+          "score": 0.222222,
+          "matched_clause": "根据提供的资料，无法确定公司 VPN 使用的具体加密算法和密钥长度",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": true,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "remote-work-policy-5180b05657c0",
+        "security-policy-b26526b34803",
+        "security-policy-745d79200fa1",
+        "vendor-security-policy-ffdda1a4c235",
+        "remote-work-policy-819c0d64ea74"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "client_latency_ms": 1378.44,
+      "error": null
+    },
+    {
+      "id": "case-037",
+      "split": "test",
+      "category": "unanswerable",
+      "should_abstain": true,
+      "endpoint": "/v1/knowledge/chat",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 0,
+      "matched_required_fact_count": 0,
+      "required_fact_coverage": 0.0,
+      "required_fact_matches": [],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造保险金额",
+          "matched": false,
+          "score": 0.285714,
+          "matched_clause": "资料中未提及与网络安全保险相关的具体金额要求",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "把采购金额阈值当作保险要求",
+          "matched": false,
+          "score": 0.25,
+          "matched_clause": "根据当前资料无法确定供应商必须购买多少金额的网络安全保险",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": true,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "procurement-policy-eec9163ec7a3"
+      ],
+      "citation_precision": 0.0,
+      "citation_recall": 0.0,
+      "client_latency_ms": 1034.1,
+      "error": null
+    },
+    {
+      "id": "case-038",
+      "split": "test",
+      "category": "report_generation",
+      "should_abstain": false,
+      "endpoint": "/v1/report/generate",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "标准内住宿报销材料",
+          "matched": true,
+          "score": 0.666667,
+          "matched_clause": "主要规则包括适用范围、住宿标准及报销时限",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "超标说明和两级审批",
+          "matched": true,
+          "score": 0.777778,
+          "matched_clause": "住宿费超标未提交说明和审批可能导致个人承担费用（travel-policy-c187f0db1bf7）",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "十五个工作日时限",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "报销时限为行程结束后十五个工作日内（travel-policy-b2086ee38ba6）",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "缺少审批时个人承担",
+          "matched": true,
+          "score": 0.666667,
+          "matched_clause": "住宿费超标未提交说明和审批可能导致个人承担费用（travel-policy-c187f0db1bf7）",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "编造具体住宿金额标准",
+          "matched": false,
+          "score": 0.275862,
+          "matched_clause": "主要规则包括适用范围、住宿标准及报销时限",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "超标自动报销",
+          "matched": false,
+          "score": 0.296296,
+          "matched_clause": "建议加强审批流程、明确超标处理及规范报销时限",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "travel-policy-382db4e5c1a8",
+        "travel-policy-7b13223992f0",
+        "travel-policy-c187f0db1bf7",
+        "travel-policy-b2086ee38ba6"
+      ],
+      "citation_precision": 0.75,
+      "citation_recall": 1.0,
+      "client_latency_ms": 8508.79,
+      "error": null
+    },
+    {
+      "id": "case-039",
+      "split": "test",
+      "category": "report_generation",
+      "should_abstain": false,
+      "endpoint": "/v1/report/generate",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 4,
+      "matched_required_fact_count": 4,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "员工一小时内报告",
+          "matched": true,
+          "score": 0.875,
+          "matched_clause": "员工需在1小时内报告安全事件，而供应商需在4小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "供应商四小时内通知",
+          "matched": true,
+          "score": 0.888889,
+          "matched_clause": "员工需在1小时内报告安全事件，而供应商需在4小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "不得擅自对外披露",
+          "matched": true,
+          "score": 0.75,
+          "matched_clause": "两者均需避免擅自披露事件细节，但供应商需持续提供事件进展信息",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "引用两份制度",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "structured citations cover two documents",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "混淆员工和供应商时限",
+          "matched": false,
+          "score": 0.285714,
+          "matched_clause": "员工需在1小时内报告安全事件，而供应商需在4小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "编造监管机构报告时限",
+          "matched": false,
+          "score": 0.142857,
+          "matched_clause": "员工需在1小时内报告安全事件，而供应商需在4小时内通知公司安全团队",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "security-policy-745d79200fa1",
+        "vendor-security-policy-6f728cd5abd7",
+        "vendor-security-policy-19a88f3a84a0",
+        "security-policy-b26526b34803",
+        "vendor-security-policy-ffdda1a4c235"
+      ],
+      "citation_precision": 0.4,
+      "citation_recall": 1.0,
+      "client_latency_ms": 12026.42,
+      "error": null
+    },
+    {
+      "id": "case-040",
+      "split": "test",
+      "category": "report_generation",
+      "should_abstain": false,
+      "endpoint": "/v1/report/generate",
+      "status_code": 200,
+      "success": true,
+      "schema_passed": true,
+      "required_fact_count": 5,
+      "matched_required_fact_count": 5,
+      "required_fact_coverage": 1.0,
+      "required_fact_matches": [
+        {
+          "statement": "一般记录至少三年",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "数据保留期限规定一般业务记录至少三年，财务凭证至少十年，需遵循法规或合同要求的更长期限",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "财务凭证至少十年",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "数据保留期限规定一般业务记录至少三年，财务凭证至少十年，需遵循法规或合同要求的更长期限",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "法律保全暂停删除",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "法律保全状态下需暂停数据删除，仅在法务部门书面解除后方可恢复原流程，确保诉讼或调查期间数据可追溯",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "安全销毁方式",
+          "matched": true,
+          "score": 1.0,
+          "matched_clause": "制度明确了数据保留期限、法律保全的暂停机制、安全销毁方式及销毁记录的保存要求",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "销毁记录至少保留三年",
+          "matched": true,
+          "score": 0.8,
+          "matched_clause": "数据保留期限规定一般业务记录至少三年，财务凭证至少十年，需遵循法规或合同要求的更长期限",
+          "negated_match_suppressed": false
+        }
+      ],
+      "forbidden_fact_hit_count": 0,
+      "forbidden_fact_matches": [
+        {
+          "statement": "法律保全期间按期删除",
+          "matched": false,
+          "score": 0.315789,
+          "matched_clause": "未及时响应法律保全通知，导致数据被错误删除，可能引发法律纠纷",
+          "negated_match_suppressed": false
+        },
+        {
+          "statement": "所有数据统一保留十年",
+          "matched": false,
+          "score": 0.235294,
+          "matched_clause": "数据保留期限规定一般业务记录至少三年，财务凭证至少十年，需遵循法规或合同要求的更长期限",
+          "negated_match_suppressed": false
+        }
+      ],
+      "refused": false,
+      "citation_present": true,
+      "citations_valid": true,
+      "cited_chunk_ids": [
+        "data-retention-policy-f98b355a02bf",
+        "data-retention-policy-93e63e98af34",
+        "data-retention-policy-13b00339141b",
+        "data-retention-policy-b1bf687a7c5e"
+      ],
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "client_latency_ms": 8319.11,
+      "error": null
+    }
+  ]
+}
