@@ -1,0 +1,69 @@
+[[checks]]
+name = "retrieval_recall_at_5"
+report = "retrieval"
+path = "overall.retrieval.recall_at.5"
+operator = ">="
+threshold = 0.90
+
+[[checks]]
+name = "retrieval_mrr"
+report = "retrieval"
+path = "overall.retrieval.mrr"
+operator = ">="
+threshold = 0.80
+
+[[checks]]
+name = "rerank_recall_at_5"
+report = "retrieval"
+path = "overall.rerank.recall_at.5"
+operator = ">="
+threshold = 0.98
+
+[[checks]]
+name = "required_fact_coverage"
+report = "generation"
+path = "metrics.required_fact_coverage_micro"
+operator = ">="
+threshold = 0.85
+
+[[checks]]
+name = "forbidden_fact_hits"
+report = "generation"
+path = "metrics.forbidden_fact_hit_count"
+operator = "=="
+threshold = 0
+
+[[checks]]
+name = "citation_precision"
+report = "generation"
+path = "metrics.citation_precision_macro"
+operator = ">="
+threshold = 0.90
+
+[[checks]]
+name = "citation_validity"
+report = "generation"
+path = "metrics.citation_validity_rate"
+operator = "=="
+threshold = 1.0
+
+[[checks]]
+name = "abstention_accuracy"
+report = "generation"
+path = "metrics.abstention_accuracy"
+operator = ">="
+threshold = 0.85
+
+[[checks]]
+name = "schema_pass_rate"
+report = "generation"
+path = "metrics.schema_pass_rate"
+operator = ">="
+threshold = 0.98
+
+[[checks]]
+name = "request_success_rate"
+report = "generation"
+path = "metrics.request_success_rate"
+operator = "=="
+threshold = 1.0

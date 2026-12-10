@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 10 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 11 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答、结构化报告生成，以及检索、重排和生成分层评测。
+问答、结构化报告生成、分层评测、失败归因和质量回归门禁。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -333,3 +333,19 @@ Schema 通过率：
 本次 40 条真实请求全部成功；必要事实微平均覆盖率为 `0.864865`，拒答准确率、引用
 有效率和 Schema 通过率均为 `1.000000`。评分口径、弱项和边界见
 [`artifacts/day10/README.md`](artifacts/day10/README.md)。
+
+## Day 11
+
+版本化门禁策略位于
+[`evals/regression_thresholds.toml`](evals/regression_thresholds.toml)。以下命令读取
+Day 9/10 的真实报告，执行 10 项质量阈值检查，并为每个未完全通过的样本分配一个
+主要失败原因：
+
+```bash
+.venv/bin/python scripts/run_regression_gate.py
+```
+
+门禁通过时退出码为 `0`，任一指标失败时返回 `1`，可直接用于 CI。本次基线 10/10
+检查通过；40 条样本中 27 条完全通过，12 条归因为 `GENERATION_OMISSION`，1 条归因
+为 `CITATION_ERROR`。完整规则和结果见
+[`artifacts/day11/README.md`](artifacts/day11/README.md)。

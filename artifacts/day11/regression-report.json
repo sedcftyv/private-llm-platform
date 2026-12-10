@@ -1,0 +1,688 @@
+{
+  "retrieval_report": "artifacts/day9/retrieval-evaluation.json",
+  "generation_report": "artifacts/day10/generation-evaluation.json",
+  "responses": "artifacts/day10/generation-responses.jsonl",
+  "policy": "evals/regression_thresholds.toml",
+  "gate": {
+    "status": "PASS",
+    "check_count": 10,
+    "passed_count": 10,
+    "failed_count": 0,
+    "checks": [
+      {
+        "name": "retrieval_recall_at_5",
+        "report": "retrieval",
+        "path": "overall.retrieval.recall_at.5",
+        "operator": ">=",
+        "threshold": 0.9,
+        "actual": 0.928571,
+        "passed": true
+      },
+      {
+        "name": "retrieval_mrr",
+        "report": "retrieval",
+        "path": "overall.retrieval.mrr",
+        "operator": ">=",
+        "threshold": 0.8,
+        "actual": 0.9,
+        "passed": true
+      },
+      {
+        "name": "rerank_recall_at_5",
+        "report": "retrieval",
+        "path": "overall.rerank.recall_at.5",
+        "operator": ">=",
+        "threshold": 0.98,
+        "actual": 0.992857,
+        "passed": true
+      },
+      {
+        "name": "required_fact_coverage",
+        "report": "generation",
+        "path": "metrics.required_fact_coverage_micro",
+        "operator": ">=",
+        "threshold": 0.85,
+        "actual": 0.864865,
+        "passed": true
+      },
+      {
+        "name": "forbidden_fact_hits",
+        "report": "generation",
+        "path": "metrics.forbidden_fact_hit_count",
+        "operator": "==",
+        "threshold": 0.0,
+        "actual": 0.0,
+        "passed": true
+      },
+      {
+        "name": "citation_precision",
+        "report": "generation",
+        "path": "metrics.citation_precision_macro",
+        "operator": ">=",
+        "threshold": 0.9,
+        "actual": 0.928095,
+        "passed": true
+      },
+      {
+        "name": "citation_validity",
+        "report": "generation",
+        "path": "metrics.citation_validity_rate",
+        "operator": "==",
+        "threshold": 1.0,
+        "actual": 1.0,
+        "passed": true
+      },
+      {
+        "name": "abstention_accuracy",
+        "report": "generation",
+        "path": "metrics.abstention_accuracy",
+        "operator": ">=",
+        "threshold": 0.85,
+        "actual": 1.0,
+        "passed": true
+      },
+      {
+        "name": "schema_pass_rate",
+        "report": "generation",
+        "path": "metrics.schema_pass_rate",
+        "operator": ">=",
+        "threshold": 0.98,
+        "actual": 1.0,
+        "passed": true
+      },
+      {
+        "name": "request_success_rate",
+        "report": "generation",
+        "path": "metrics.request_success_rate",
+        "operator": "==",
+        "threshold": 1.0,
+        "actual": 1.0,
+        "passed": true
+      }
+    ]
+  },
+  "failure_attribution": {
+    "sample_count": 40,
+    "passed_sample_count": 27,
+    "failed_sample_count": 13,
+    "failure_counts": {
+      "CITATION_ERROR": 1,
+      "GENERATION_OMISSION": 12
+    },
+    "samples": [
+      {
+        "id": "case-001",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-002",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-003",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-004",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "不得上传到未经批准的公共网盘"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-005",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-006",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-007",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "对应时段不计发工资"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-008",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "说明日期地点和工作计划"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.75,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-009",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "保持通讯畅通"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-010",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "不得规避正常审批"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-011",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "隐瞒按违规处理"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-012",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "个人原因退改签附加费原则上个人承担"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-013",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-014",
+        "split": "dev",
+        "category": "single_document_fact",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-015",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-016",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "超期附延迟说明",
+          "部门负责人审批"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.333333,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-017",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-018",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "立即停止相关操作",
+          "通过安全事件渠道"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.333333,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-019",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "保留询价记录"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-020",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-021",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "提供影响范围",
+          "提供处置进展和根因分析"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.333333,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-022",
+        "split": "dev",
+        "category": "exact_value",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-023",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-024",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-025",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-026",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-027",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-028",
+        "split": "dev",
+        "category": "policy_disambiguation",
+        "passed": false,
+        "primary_failure": "GENERATION_OMISSION",
+        "reasons": [
+          "required_facts_missing"
+        ],
+        "missing_required_facts": [
+          "更长期限要求优先"
+        ],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.666667,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-029",
+        "split": "dev",
+        "category": "multi_document_synthesis",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-030",
+        "split": "dev",
+        "category": "multi_document_synthesis",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-031",
+        "split": "test",
+        "category": "multi_document_synthesis",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-032",
+        "split": "test",
+        "category": "multi_document_synthesis",
+        "passed": false,
+        "primary_failure": "CITATION_ERROR",
+        "reasons": [
+          "gold_citation_missing"
+        ],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 0.75,
+        "status_code": 200
+      },
+      {
+        "id": "case-033",
+        "split": "test",
+        "category": "unanswerable",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.0,
+        "citation_recall": 0.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-034",
+        "split": "test",
+        "category": "unanswerable",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.0,
+        "citation_recall": 0.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-035",
+        "split": "test",
+        "category": "unanswerable",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.0,
+        "citation_recall": 0.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-036",
+        "split": "test",
+        "category": "unanswerable",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.0,
+        "citation_recall": 0.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-037",
+        "split": "test",
+        "category": "unanswerable",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 0.0,
+        "citation_recall": 0.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-038",
+        "split": "test",
+        "category": "report_generation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-039",
+        "split": "test",
+        "category": "report_generation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      },
+      {
+        "id": "case-040",
+        "split": "test",
+        "category": "report_generation",
+        "passed": true,
+        "primary_failure": null,
+        "reasons": [],
+        "missing_required_facts": [],
+        "missing_evidence_chunk_ids": [],
+        "required_fact_coverage": 1.0,
+        "citation_recall": 1.0,
+        "status_code": 200
+      }
+    ]
+  }
+}
