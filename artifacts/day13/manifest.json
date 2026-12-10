@@ -1,0 +1,297 @@
+{
+  "model": "/home/aida/vllm/Qwen3-4B",
+  "served_model": "qwen3-4b",
+  "num_prompts": 100,
+  "runs": [
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "disabled",
+      "concurrency": 8,
+      "repetition": 1,
+      "filename": "shared-prefix-o0-prefix-disabled-c8-r1.json",
+      "elapsed_seconds": 100.742,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "disabled",
+      "concurrency": 8,
+      "repetition": 2,
+      "filename": "shared-prefix-o0-prefix-disabled-c8-r2.json",
+      "elapsed_seconds": 99.665,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "disabled",
+      "concurrency": 8,
+      "repetition": 3,
+      "filename": "shared-prefix-o0-prefix-disabled-c8-r3.json",
+      "elapsed_seconds": 98.96,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 1,
+      "repetition": 1,
+      "filename": "rag-o0-prefix-enabled-c1-r1.json",
+      "elapsed_seconds": 267.132,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 1,
+      "repetition": 2,
+      "filename": "rag-o0-prefix-enabled-c1-r2.json",
+      "elapsed_seconds": 248.213,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 1,
+      "repetition": 3,
+      "filename": "rag-o0-prefix-enabled-c1-r3.json",
+      "elapsed_seconds": 266.078,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 4,
+      "repetition": 1,
+      "filename": "rag-o0-prefix-enabled-c4-r1.json",
+      "elapsed_seconds": 87.639,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 4,
+      "repetition": 2,
+      "filename": "rag-o0-prefix-enabled-c4-r2.json",
+      "elapsed_seconds": 81.695,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 4,
+      "repetition": 3,
+      "filename": "rag-o0-prefix-enabled-c4-r3.json",
+      "elapsed_seconds": 83.698,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 1,
+      "filename": "rag-o0-prefix-enabled-c8-r1.json",
+      "elapsed_seconds": 53.821,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 2,
+      "filename": "rag-o0-prefix-enabled-c8-r2.json",
+      "elapsed_seconds": 53.602,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 3,
+      "filename": "rag-o0-prefix-enabled-c8-r3.json",
+      "elapsed_seconds": 53.796,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 16,
+      "repetition": 1,
+      "filename": "rag-o0-prefix-enabled-c16-r1.json",
+      "elapsed_seconds": 40.613,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 16,
+      "repetition": 2,
+      "filename": "rag-o0-prefix-enabled-c16-r2.json",
+      "elapsed_seconds": 39.576,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 16,
+      "repetition": 3,
+      "filename": "rag-o0-prefix-enabled-c16-r3.json",
+      "elapsed_seconds": 40.49,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 32,
+      "repetition": 1,
+      "filename": "rag-o0-prefix-enabled-c32-r1.json",
+      "elapsed_seconds": 35.75,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 32,
+      "repetition": 2,
+      "filename": "rag-o0-prefix-enabled-c32-r2.json",
+      "elapsed_seconds": 39.18,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 32,
+      "repetition": 3,
+      "filename": "rag-o0-prefix-enabled-c32-r3.json",
+      "elapsed_seconds": 36.165,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 2,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 1,
+      "filename": "rag-o2-prefix-enabled-c8-r1.json",
+      "elapsed_seconds": 63.007,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 2,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 2,
+      "filename": "rag-o2-prefix-enabled-c8-r2.json",
+      "elapsed_seconds": 60.634,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "rag",
+      "optimization_level": 2,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 3,
+      "filename": "rag-o2-prefix-enabled-c8-r3.json",
+      "elapsed_seconds": 59.853,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 1,
+      "filename": "shared-prefix-o0-prefix-enabled-c8-r1.json",
+      "elapsed_seconds": 84.998,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 2,
+      "filename": "shared-prefix-o0-prefix-enabled-c8-r2.json",
+      "elapsed_seconds": 64.855,
+      "status": "passed",
+      "returncode": 0
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "concurrency": 8,
+      "repetition": 3,
+      "filename": "shared-prefix-o0-prefix-enabled-c8-r3.json",
+      "elapsed_seconds": 64.584,
+      "status": "passed",
+      "returncode": 0
+    }
+  ],
+  "servers": [
+    {
+      "optimization_level": 0,
+      "prefix_caching": "disabled",
+      "startup_seconds": 22.047,
+      "workload": "shared-prefix"
+    },
+    {
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "startup_seconds": 21.044,
+      "workload": "rag"
+    },
+    {
+      "optimization_level": 2,
+      "prefix_caching": "enabled",
+      "startup_seconds": 30.363,
+      "workload": "rag"
+    },
+    {
+      "workload": "shared-prefix",
+      "optimization_level": 0,
+      "prefix_caching": "enabled",
+      "startup_seconds": 52.103
+    }
+  ]
+}

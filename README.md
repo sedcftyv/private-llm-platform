@@ -2,7 +2,7 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 12 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 13 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
 问答、分层评测、回归门禁，以及 Prometheus 指标和脱敏结构化日志。
 
@@ -363,3 +363,19 @@ curl http://127.0.0.1:8080/metrics
 阶段延迟和候选数量。日志不记录问题、答案、API Key 或文档正文；Prometheus 标签只
 使用固定端点、路由、状态码和稳定错误码。真实验收结果见
 [`artifacts/day12/README.md`](artifacts/day12/README.md)。
+
+## Day 13
+
+容量实验使用 `vllm bench serve` 对 Qwen3-4B 进行 O0 并发扫描、O0/O2 对照和
+Prefix Cache 对照。完整矩阵包含 24 个样本、2400 个请求，并保存逐请求原始 JSON、
+GPU 遥测和机器可读汇总：
+
+```bash
+.venv/bin/python scripts/run_day13_benchmarks.py
+.venv/bin/python scripts/summarize_day13_benchmarks.py
+```
+
+本次 2080 Ti 实测中，O0 在并发 32 时仍满足成功率 100%、P95 TTFT ≤ 2 秒、
+P95 TPOT ≤ 100 ms；O2 在并发 8 时比 O0 吞吐低 15.15%，共享 512 Token 前缀
+开启缓存后吞吐提高 46.81%。完整实验口径、限制和结果见
+[`artifacts/day13/README.md`](artifacts/day13/README.md)。

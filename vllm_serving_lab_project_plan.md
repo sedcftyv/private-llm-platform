@@ -725,7 +725,7 @@ rag_output_validation_failures_total
 
 ```bash
 vllm bench serve \
-  --backend vllm \
+  --backend openai \
   --endpoint /v1/completions \
   --model /home/aida/vllm/Qwen3-4B \
   --served-model-name qwen3-4b \
@@ -759,7 +759,7 @@ max_concurrency = 1, 4, 8, 16, 32
 
 ```text
 开启：--enable-prefix-caching
-关闭：--no-enable-prefix-caching
+关闭：--disable-prefix-caching
 ```
 
 使用共享 512～1024 Token 企业 System Prompt 的负载验证缓存收益。每组实验必须
@@ -795,6 +795,18 @@ max_concurrency = 1, 4, 8, 16, 32
 6. Profiling 数据不作为正式 benchmark 数字；
 7. 不把 Turing 结果直接与 H100 数字比较；
 8. 所有简历性能数字都能追溯到原始结果。
+
+### 10.5 Day 13 实测结果
+
+在 Qwen3-4B、FP16、单张 22 GB RTX 2080 Ti 上完成 24 个正式样本、2400 个
+请求，未出现请求失败或 OOM。以成功率 100%、P95 TTFT ≤ 2000 ms、P95 TPOT
+≤ 100 ms 为 SLO，O0 在已测试的并发 1/4/8/16/32 下全部通过，并发 32 平均达到
+3.652 请求/s 和 467.459 输出 Token/s。
+
+并发 8 下 O2 相对 O0 吞吐降低 15.15%，当前 Turing 环境推荐 O0。512 Token
+共享前缀负载开启 Prefix Cache 后吞吐提升 46.81%、P95 TTFT 降低 28.85%。完整
+数据和适用边界见 `artifacts/day13/README.md`，并发 32 是已测试范围内的推荐上限，
+不是硬件绝对极限。
 
 ## 11. 项目结构
 
