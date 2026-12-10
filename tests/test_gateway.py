@@ -2,10 +2,12 @@
 
 import base64
 import json
+import logging
 from collections.abc import AsyncIterator, Sequence
 
 import httpx
 import numpy as np
+import pytest
 from fastapi.testclient import TestClient
 
 from private_llm_platform.gateway.app import create_app
@@ -106,6 +108,7 @@ def make_client(
     embedding_backend: FakeEmbeddingBackend | None = None,
     reranker_backend: FakeRerankerBackend | None = None,
     knowledge_base: KnowledgeBase | None = None,
+    request_logger: logging.Logger | None = None,
 ) -> TestClient:
     app = create_app(
         GatewaySettings(upstream_base_url="http://upstream.test"),
@@ -113,6 +116,7 @@ def make_client(
         embedding_backend=embedding_backend,
         reranker_backend=reranker_backend,
         knowledge_base=knowledge_base,
+        request_logger=request_logger,
     )
     return TestClient(app)
 
@@ -386,6 +390,61 @@ def test_knowledge_chat_returns_grounded_answer_and_traceable_citations() -> Non
     assert all(value >= 0 for value in body["latency_ms"].values())
 
 
+def test_metrics_and_structured_logs_are_content_free(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def handler(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": "合规回答。[1]"}}],
+                "usage": {
+                    "prompt_tokens": 120,
+                    "completion_tokens": 18,
+                    "total_tokens": 138,
+                },
+            },
+        )
+
+    logger = logging.getLogger("test.gateway.requests")
+    caplog.set_level(logging.INFO, logger=logger.name)
+    with make_client(
+        httpx.MockTransport(handler),
+        reranker_backend=FakeRerankerBackend(),
+        knowledge_base=FakeKnowledgeBase(),
+        request_logger=logger,
+    ) as client:
+        response = client.post(
+            "/v1/knowledge/chat",
+            headers={"x-request-id": "observable-request"},
+            json={"query": "这是不能进入日志的敏感问题"},
+        )
+        metrics = client.get("/metrics").text
+
+    assert response.status_code == 200
+    assert "llm_gateway_requests_total" in metrics
+    assert 'endpoint="/v1/knowledge/chat"' in metrics
+    assert 'route="qwen3-fast"' in metrics
+    assert "llm_gateway_input_tokens_total" in metrics
+    assert "rag_retrieval_duration_seconds" in metrics
+    assert "rag_rerank_duration_seconds" in metrics
+    assert "rag_citations_per_response" in metrics
+    log_messages = [
+        record.message
+        for record in caplog.records
+        if '"endpoint":"/v1/knowledge/chat"' in record.message
+    ]
+    assert len(log_messages) == 1
+    log = json.loads(log_messages[0])
+    assert log["request_id"] == "observable-request"
+    assert log["route"] == "qwen3-fast"
+    assert log["input_tokens"] == 120
+    assert log["output_tokens"] == 18
+    assert log["citation_count"] == 2
+    assert "敏感问题" not in log_messages[0]
+    assert "合规回答" not in log_messages[0]
+
+
 def test_knowledge_chat_refuses_when_retrieval_returns_no_evidence() -> None:
     def handler(_: httpx.Request) -> httpx.Response:
         raise AssertionError("generation must not be called without evidence")
@@ -423,10 +482,15 @@ def test_knowledge_chat_rejects_invalid_query_model_and_streaming() -> None:
             "/v1/knowledge/chat",
             json={"query": "问题", "stream": True},
         )
+        metrics = client.get("/metrics").text
 
     assert empty_query.status_code == 400
     assert wrong_model.status_code == 400
     assert streaming.status_code == 400
+    assert (
+        'llm_gateway_request_errors_total{endpoint="/v1/knowledge/chat",'
+        'error_code="INVALID_REQUEST"} 3.0'
+    ) in metrics
 
 
 def _report_request() -> dict[str, object]:
@@ -537,12 +601,21 @@ def test_report_generate_retries_once_after_schema_failure() -> None:
     )
     with TestClient(app) as client:
         response = client.post("/v1/report/generate", json=_report_request())
+        metrics = client.get("/metrics").text
 
     assert response.status_code == 200
     assert attempts == 2
     assert response.json()["format_retry_count"] == 1
     assert response.json()["usage"]["total_tokens"] == 280
     assert app.state.report_format_retry_total == 1
+    assert (
+        'llm_gateway_retries_total{endpoint="/v1/report/generate",'
+        'route="qwen3-reasoning"} 1.0'
+    ) in metrics
+    assert (
+        'rag_output_validation_failures_total{endpoint="/v1/report/generate",'
+        'route="qwen3-reasoning"} 1.0'
+    ) in metrics
 
 
 def test_report_generate_stops_after_one_failed_retry() -> None:

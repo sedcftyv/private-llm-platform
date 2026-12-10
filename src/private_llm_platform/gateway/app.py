@@ -1,6 +1,8 @@
 """Gateway for generation, retrieval, grounded answers, and structured reports."""
 
 import base64
+import json
+import logging
 import math
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -11,6 +13,7 @@ from uuid import uuid4
 import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
@@ -35,11 +38,23 @@ from private_llm_platform.knowledge.reranking import (
 from private_llm_platform.knowledge.store import KnowledgeBase, LazyFaissKnowledgeBase
 
 from .config import GatewaySettings
+from .observability import (
+    GatewayMetrics,
+    RequestObservation,
+    emit_request_log,
+    normalize_endpoint,
+)
 from .routing import ModelRegistry, ModelRoute
+
+_ERROR_CODE_HEADER = "x-internal-error-code"
 
 
 def _request_id(request: Request) -> str:
     return request.state.request_id
+
+
+def _observation(request: Request) -> RequestObservation:
+    return request.state.observation
 
 
 def _nonnegative_int(value: Any) -> int:
@@ -58,6 +73,7 @@ def _error_response(
 ) -> JSONResponse:
     return JSONResponse(
         status_code=status_code,
+        headers={_ERROR_CODE_HEADER: code},
         content={
             "error": {
                 "code": code,
@@ -94,6 +110,7 @@ def create_app(
     embedding_backend: EmbeddingBackend | None = None,
     reranker_backend: RerankerBackend | None = None,
     knowledge_base: KnowledgeBase | None = None,
+    request_logger: logging.Logger | None = None,
 ) -> FastAPI:
     """Create a gateway application.
 
@@ -104,6 +121,7 @@ def create_app(
         embedding_backend: Optional embedding backend used by tests.
         reranker_backend: Optional reranker backend used by tests.
         knowledge_base: Optional searchable knowledge base used by tests.
+        request_logger: Optional logger receiving privacy-safe JSON request logs.
 
     Returns:
         Configured FastAPI application.
@@ -145,6 +163,17 @@ def create_app(
             f"{resolved_settings.report_model_route!r} is not registered"
         )
     registry_created = int(time())
+    gateway_metrics = GatewayMetrics()
+    resolved_request_logger = request_logger or logging.getLogger(
+        "private_llm_platform.gateway.requests"
+    )
+    if request_logger is None:
+        resolved_request_logger.setLevel(logging.INFO)
+        if not resolved_request_logger.handlers:
+            handler = logging.StreamHandler()
+            handler.setFormatter(logging.Formatter("%(message)s"))
+            resolved_request_logger.addHandler(handler)
+        resolved_request_logger.propagate = False
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -168,17 +197,72 @@ def create_app(
         lifespan=lifespan,
     )
     application.state.report_format_retry_total = 0
+    application.state.gateway_metrics = gateway_metrics
 
     @application.middleware("http")
     async def attach_request_id(request: Request, call_next: Any) -> Response:
-        request.state.request_id = request.headers.get("x-request-id") or str(uuid4())
-        response = await call_next(request)
+        supplied_request_id = request.headers.get("x-request-id")
+        request.state.request_id = (
+            supplied_request_id
+            if supplied_request_id and len(supplied_request_id) <= 128
+            else str(uuid4())
+        )
+        endpoint = normalize_endpoint(request.url.path)
+        observation = RequestObservation(
+            request_id=request.state.request_id,
+            endpoint=endpoint,
+        )
+        request.state.observation = observation
+        started = perf_counter()
+        gateway_metrics.start(endpoint)
+        try:
+            response = await call_next(request)
+        except Exception:
+            total_ms = (perf_counter() - started) * 1000
+            observation.failure_type = "INTERNAL_ERROR"
+            gateway_metrics.finish(
+                observation,
+                method=request.method,
+                status_code=500,
+                total_ms=total_ms,
+            )
+            emit_request_log(
+                resolved_request_logger,
+                observation,
+                status_code=500,
+                total_ms=total_ms,
+            )
+            raise
         response.headers["x-request-id"] = request.state.request_id
+        error_code = response.headers.get(_ERROR_CODE_HEADER)
+        if error_code:
+            observation.failure_type = error_code
+            del response.headers[_ERROR_CODE_HEADER]
+        total_ms = (perf_counter() - started) * 1000
+        gateway_metrics.finish(
+            observation,
+            method=request.method,
+            status_code=response.status_code,
+            total_ms=total_ms,
+        )
+        emit_request_log(
+            resolved_request_logger,
+            observation,
+            status_code=response.status_code,
+            total_ms=total_ms,
+        )
         return response
 
     @application.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @application.get("/metrics")
+    async def metrics() -> Response:
+        return Response(
+            content=generate_latest(gateway_metrics.registry),
+            media_type=CONTENT_TYPE_LATEST,
+        )
 
     @application.get("/ready")
     async def ready(request: Request) -> Response:
@@ -237,6 +321,7 @@ def create_app(
     @application.post("/v1/embeddings")
     async def create_embeddings(request: Request) -> Response:
         request_id = _request_id(request)
+        observation = _observation(request)
         try:
             payload = await request.json()
         except ValueError:
@@ -274,6 +359,7 @@ def create_app(
                 request_id=request_id,
                 retryable=False,
             )
+        observation.route = resolved_embedding_backend.model_name
 
         raw_input = payload.get("input")
         if isinstance(raw_input, str):
@@ -371,6 +457,7 @@ def create_app(
                 request_id=request_id,
                 retryable=False,
             )
+        observation.input_tokens = result.prompt_tokens
 
         data: list[dict[str, Any]] = []
         for index, vector in enumerate(result.vectors):
@@ -404,6 +491,7 @@ def create_app(
     @application.post("/v1/rerank")
     async def create_rerank(request: Request) -> Response:
         request_id = _request_id(request)
+        observation = _observation(request)
         try:
             payload = await request.json()
         except ValueError:
@@ -441,6 +529,7 @@ def create_app(
                 request_id=request_id,
                 retryable=False,
             )
+        observation.route = resolved_reranker_backend.model_name
 
         query = payload.get("query")
         if not isinstance(query, str) or not query.strip():
@@ -501,6 +590,8 @@ def create_app(
                 retryable=False,
             )
         top_n = min(top_n, len(documents))
+        observation.retrieved_chunks = len(documents)
+        observation.selected_chunks = top_n
 
         return_documents = payload.get("return_documents", False)
         if not isinstance(return_documents, bool):
@@ -563,6 +654,8 @@ def create_app(
     @application.post("/v1/knowledge/chat")
     async def knowledge_chat(request: Request) -> Response:
         request_id = _request_id(request)
+        observation = _observation(request)
+        observation.route = rag_route.name
         started = perf_counter()
         try:
             payload = await request.json()
@@ -632,6 +725,8 @@ def create_app(
                 retryable=True,
             )
         retrieval_ms = (perf_counter() - retrieval_started) * 1000
+        observation.retrieval_ms = retrieval_ms
+        observation.retrieved_chunks = len(candidates)
 
         rerank_started = perf_counter()
         try:
@@ -651,8 +746,11 @@ def create_app(
                 retryable=True,
             )
         rerank_ms = (perf_counter() - rerank_started) * 1000
+        observation.rerank_ms = rerank_ms
+        observation.selected_chunks = len(evidence)
 
         if not evidence:
+            observation.empty_retrieval = True
             total_ms = (perf_counter() - started) * 1000
             return JSONResponse(
                 {
@@ -712,6 +810,7 @@ def create_app(
                 retryable=True,
             )
         generation_ms = (perf_counter() - generation_started) * 1000
+        observation.generation_ms = generation_ms
 
         if upstream_response.is_error:
             return _error_response(
@@ -752,6 +851,9 @@ def create_app(
             "completion_tokens": completion_tokens,
             "total_tokens": total_tokens,
         }
+        observation.input_tokens = prompt_tokens
+        observation.output_tokens = completion_tokens
+        observation.citation_count = len(evidence)
         total_ms = (perf_counter() - started) * 1000
         return JSONResponse(
             {
@@ -772,6 +874,8 @@ def create_app(
     @application.post("/v1/report/generate")
     async def generate_report(request: Request) -> Response:
         request_id = _request_id(request)
+        observation = _observation(request)
+        observation.route = report_route.name
         started = perf_counter()
         try:
             payload = await request.json()
@@ -813,6 +917,8 @@ def create_app(
                 retryable=True,
             )
         retrieval_ms = (perf_counter() - retrieval_started) * 1000
+        observation.retrieval_ms = retrieval_ms
+        observation.retrieved_chunks = len(candidates)
 
         rerank_started = perf_counter()
         try:
@@ -832,8 +938,11 @@ def create_app(
                 retryable=True,
             )
         rerank_ms = (perf_counter() - rerank_started) * 1000
+        observation.rerank_ms = rerank_ms
+        observation.selected_chunks = len(evidence)
 
         if not evidence:
+            observation.empty_retrieval = True
             return _error_response(
                 status_code=422,
                 code="INSUFFICIENT_EVIDENCE",
@@ -935,8 +1044,10 @@ def create_app(
                     expected_title=report_request.template.title,
                 )
             except (KeyError, IndexError, TypeError, ValidationError, ValueError):
+                observation.output_validation_failures += 1
                 if attempt == 0:
                     format_retry_count = 1
+                    observation.retries = 1
                     request.app.state.report_format_retry_total += 1
                     continue
                 return _error_response(
@@ -958,6 +1069,10 @@ def create_app(
             )
 
         generation_ms = (perf_counter() - generation_started) * 1000
+        observation.generation_ms = generation_ms
+        observation.input_tokens = token_usage["prompt_tokens"]
+        observation.output_tokens = token_usage["completion_tokens"]
+        observation.citation_count = len(report.citations)
         total_ms = (perf_counter() - started) * 1000
         return JSONResponse(
             {
@@ -979,6 +1094,7 @@ def create_app(
     @application.post("/v1/chat/completions")
     async def chat_completions(request: Request) -> Response:
         request_id = _request_id(request)
+        observation = _observation(request)
         try:
             payload = await request.json()
         except ValueError:
@@ -1018,6 +1134,7 @@ def create_app(
                 request_id=request_id,
                 retryable=False,
             )
+        observation.route = route.name
 
         upstream_payload = route.apply(payload)
 
@@ -1033,6 +1150,7 @@ def create_app(
             ),
         )
 
+        generation_started = perf_counter()
         try:
             upstream_response = await client.send(
                 upstream_request,
@@ -1054,9 +1172,26 @@ def create_app(
                 request_id=request_id,
                 retryable=True,
             )
+        observation.generation_ms = (
+            perf_counter() - generation_started
+        ) * 1000
 
         headers = _response_headers(upstream_response, route)
+        if upstream_response.is_error:
+            observation.failure_type = "UPSTREAM_ERROR"
         if not upstream_payload.get("stream"):
+            try:
+                upstream_json = json.loads(upstream_response.content)
+                usage = upstream_json.get("usage", {})
+                if isinstance(usage, dict):
+                    observation.input_tokens = _nonnegative_int(
+                        usage.get("prompt_tokens")
+                    )
+                    observation.output_tokens = _nonnegative_int(
+                        usage.get("completion_tokens")
+                    )
+            except (AttributeError, TypeError, ValueError):
+                pass
             return Response(
                 content=upstream_response.content,
                 status_code=upstream_response.status_code,

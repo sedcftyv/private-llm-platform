@@ -1,0 +1,12 @@
+llm_gateway_requests_total{endpoint="/v1/knowledge/chat",method="POST",status_code="200"} 1.0
+llm_gateway_request_duration_seconds_count{endpoint="/v1/knowledge/chat"} 1.0
+llm_gateway_request_duration_seconds_sum{endpoint="/v1/knowledge/chat"} 8.067290000000001
+llm_gateway_input_tokens_total{endpoint="/v1/knowledge/chat",route="qwen3-fast"} 404.0
+llm_gateway_output_tokens_total{endpoint="/v1/knowledge/chat",route="qwen3-fast"} 18.0
+llm_gateway_route_total{endpoint="/v1/knowledge/chat",route="qwen3-fast"} 1.0
+rag_retrieval_duration_seconds_count{endpoint="/v1/knowledge/chat"} 1.0
+rag_retrieval_duration_seconds_sum{endpoint="/v1/knowledge/chat"} 4.190509380000094
+rag_rerank_duration_seconds_count{endpoint="/v1/knowledge/chat"} 1.0
+rag_rerank_duration_seconds_sum{endpoint="/v1/knowledge/chat"} 3.51667971400002
+rag_citations_per_response_count{endpoint="/v1/knowledge/chat"} 1.0
+rag_citations_per_response_sum{endpoint="/v1/knowledge/chat"} 5.0

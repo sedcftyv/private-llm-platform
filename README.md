@@ -2,9 +2,9 @@
 
 基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
 
-当前进度：Day 11 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
+当前进度：Day 12 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
 能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答、结构化报告生成、分层评测、失败归因和质量回归门禁。
+问答、分层评测、回归门禁，以及 Prometheus 指标和脱敏结构化日志。
 
 完整计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
@@ -349,3 +349,17 @@ Day 9/10 的真实报告，执行 10 项质量阈值检查，并为每个未完�
 检查通过；40 条样本中 27 条完全通过，12 条归因为 `GENERATION_OMISSION`，1 条归因
 为 `CITATION_ERROR`。完整规则和结果见
 [`artifacts/day11/README.md`](artifacts/day11/README.md)。
+
+## Day 12
+
+网关在 `GET /metrics` 暴露应用私有 Prometheus Registry，覆盖请求量、错误、延迟、
+活跃请求、Token、路由、重试、检索/重排阶段延迟、空召回、引用数和输出校验失败：
+
+```bash
+curl http://127.0.0.1:8080/metrics
+```
+
+每个请求还会输出单行 JSON 日志，包含请求 ID、固定端点、逻辑路由、状态、Token、
+阶段延迟和候选数量。日志不记录问题、答案、API Key 或文档正文；Prometheus 标签只
+使用固定端点、路由、状态码和稳定错误码。真实验收结果见
+[`artifacts/day12/README.md`](artifacts/day12/README.md)。
