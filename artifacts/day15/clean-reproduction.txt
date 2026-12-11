@@ -1,0 +1,11 @@
+[1/5] creating a clean source snapshot
+[2/5] creating a new Python 3.12 virtual environment
+[3/5] installing exactly from uv.lock
+[4/5] running lint and tests outside the project .venv
+All checks passed!
+..........................................                               [100%]
+42 passed in 0.96s
+[5/5] auditing versioned evidence and documented claims
+Clean reproduction PASS
+Python: Python 3.12.16
+Environment: /tmp/private-llm-platform-repro.mzCkfC/venv

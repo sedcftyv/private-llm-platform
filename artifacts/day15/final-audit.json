@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "check_count": 28,
+  "passed_count": 28,
+  "failed_count": 0,
+  "checks": [
+    {
+      "name": "day_1_to_14_evidence",
+      "passed": true,
+      "detail": "all README evidence exists"
+    },
+    {
+      "name": "evaluation_sample_count",
+      "passed": true,
+      "detail": "actual=40, expected=40"
+    },
+    {
+      "name": "evaluation_split",
+      "passed": true,
+      "detail": "actual={'dev': 30, 'test': 10}, expected={'dev': 30, 'test': 10}"
+    },
+    {
+      "name": "abstention_sample_count",
+      "passed": true,
+      "detail": "actual=5, expected=5"
+    },
+    {
+      "name": "retrieval_recall_at_5",
+      "passed": true,
+      "detail": "actual=0.928571, expected=0.928571"
+    },
+    {
+      "name": "rerank_recall_at_5",
+      "passed": true,
+      "detail": "actual=0.992857, expected=0.992857"
+    },
+    {
+      "name": "retrieval_mrr",
+      "passed": true,
+      "detail": "actual=0.9, expected=0.9"
+    },
+    {
+      "name": "rerank_mrr",
+      "passed": true,
+      "detail": "actual=1.0, expected=1.0"
+    },
+    {
+      "name": "required_fact_coverage",
+      "passed": true,
+      "detail": "actual=0.864865, expected=0.864865"
+    },
+    {
+      "name": "citation_validity",
+      "passed": true,
+      "detail": "actual=1.0, expected=1.0"
+    },
+    {
+      "name": "abstention_accuracy",
+      "passed": true,
+      "detail": "actual=1.0, expected=1.0"
+    },
+    {
+      "name": "request_success_rate",
+      "passed": true,
+      "detail": "actual=1.0, expected=1.0"
+    },
+    {
+      "name": "regression_gate",
+      "passed": true,
+      "detail": "actual='PASS', expected='PASS'"
+    },
+    {
+      "name": "regression_check_count",
+      "passed": true,
+      "detail": "actual=10, expected=10"
+    },
+    {
+      "name": "failure_attribution",
+      "passed": true,
+      "detail": "actual={'CITATION_ERROR': 1, 'GENERATION_OMISSION': 12}, expected={'CITATION_ERROR': 1, 'GENERATION_OMISSION': 12}"
+    },
+    {
+      "name": "benchmark_result_count",
+      "passed": true,
+      "detail": "actual=24, expected=24"
+    },
+    {
+      "name": "benchmark_completed_requests",
+      "passed": true,
+      "detail": "actual=2400, expected=2400"
+    },
+    {
+      "name": "benchmark_failed_requests",
+      "passed": true,
+      "detail": "actual=0, expected=0"
+    },
+    {
+      "name": "recommended_max_tested_concurrency",
+      "passed": true,
+      "detail": "actual=32, expected=32"
+    },
+    {
+      "name": "concurrency_32_request_throughput",
+      "passed": true,
+      "detail": "actual=3.652, expected=3.652"
+    },
+    {
+      "name": "concurrency_32_p95_ttft",
+      "passed": true,
+      "detail": "actual=774.54, expected=774.54"
+    },
+    {
+      "name": "concurrency_32_p95_tpot",
+      "passed": true,
+      "detail": "actual=61.704, expected=61.704"
+    },
+    {
+      "name": "o0_to_o2_throughput_change",
+      "passed": true,
+      "detail": "actual=-15.15, expected=-15.15"
+    },
+    {
+      "name": "prefix_cache_throughput_change",
+      "passed": true,
+      "detail": "actual=46.81, expected=46.81"
+    },
+    {
+      "name": "day14_demo",
+      "passed": true,
+      "detail": "actual='PASS', expected='PASS'"
+    },
+    {
+      "name": "day14_demo_step_count",
+      "passed": true,
+      "detail": "actual=7, expected=7"
+    },
+    {
+      "name": "simulated_regression_detection",
+      "passed": true,
+      "detail": "actual='FAIL', expected='FAIL'"
+    },
+    {
+      "name": "documented_claim_traceability",
+      "passed": true,
+      "detail": "all key claims found"
+    }
+  ]
+}

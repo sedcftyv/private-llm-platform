@@ -979,6 +979,19 @@ README 已按“企业问题—系统架构—安装复现—API—评测回归�
 拒答、Prometheus 指标、回归门禁和容量证据 7/7 通过；机器可读证据保存在
 `artifacts/day14/demo-output.json`。
 
+### 15.2 Day 15 实现结果
+
+新增 `scripts/verify_clean_reproduction.sh`，将受 Git 管理的源码复制到 `/tmp`，创建
+全新 Python 3.12 虚拟环境并严格按 `uv.lock` 安装，然后执行 Ruff、pytest 和证据
+审计，不复用项目 `.venv`。`scripts/audit_project.py` 自动核对 Day 1～14 证据、40 条
+评测样本、质量指标、回归门禁、24 个 benchmark 样本/2400 个请求以及 README/报告
+中的关键数字。
+
+面试材料保存在 `docs/interview_guide.md`，覆盖系统设计、RAG、评测监控和 vLLM 性能
+问题；`docs/demo_script.md` 将真实路由、RAG、拒答、回归退化检测、监控和容量结论
+组织为 8～10 分钟演示。2026-12-11 的独立 Python 3.12.16 环境复现中，Ruff
+通过、42 个测试通过，最终证据审计 28/28 通过；结果保存在 `artifacts/day15`。
+
 ## 16. 简历表述模板
 
 获得真实结果后再替换所有方括号：
@@ -1047,30 +1060,30 @@ README 已按“企业问题—系统架构—安装复现—API—评测回归�
 
 ### 18.1 最小完成标准
 
-- [ ] Qwen3-4B FP16 vLLM 服务稳定运行；
-- [ ] 网关支持 Chat、Embedding、Rerank 和 RAG 接口；
-- [ ] 实现 fast/reasoning 路由；
-- [ ] 至少导入 20 份自建或公开文档；
-- [ ] RAG 返回答案、引用、召回和重排元数据；
+- [x] Qwen3-4B FP16 vLLM 服务稳定运行（Day 1、Day 14 一键验收）；
+- [x] 网关支持 Chat、Embedding、Rerank 和 RAG 接口（Day 2～6）；
+- [x] 实现 fast/reasoning 路由（Day 3）；
+- [ ] 至少导入 20 份自建或公开文档（当前为 8 份合成制度文档）；
+- [x] RAG 返回答案、引用、召回和重排元数据（Day 6）；
 - [x] 至少 30 条人工评测样本（Day 8：40 条，`dev=30`、`test=10`）；
 - [x] 实现 Recall@K、MRR、事实覆盖率和拒答率（Day 9～10）；
 - [x] 每个失败样本具有明确失败分类（Day 11）；
 - [x] 至少一个回归门禁测试（Day 11：10 项版本化阈值）；
 - [x] 暴露 Prometheus 指标并输出脱敏结构化日志（Day 12）；
-- [ ] 完成并发、O0/O2 和 Prefix Cache 性能对比；
-- [ ] README 可供另一位开发者复现；
-- [ ] 简历中的所有数字都可追溯到原始结果。
+- [x] 完成并发、O0/O2 和 Prefix Cache 性能对比（Day 13）；
+- [x] README 可供另一位开发者复现（Day 15 独立环境验证）；
+- [x] 简历中的所有数字都可追溯到原始结果（Day 15 自动审计）。
 
 ### 18.2 理想完成标准
 
 - [ ] 支持流式 RAG 响应；
-- [ ] 报告生成结果通过 JSON Schema 校验；
+- [x] 报告生成结果通过 JSON Schema 校验（Day 7：Pydantic 校验与受控重试）；
 - [ ] 评测报告能够自动生成 Markdown/HTML；
 - [ ] 提供 Grafana Dashboard；
-- [ ] 自动运行服务健康检查和 benchmark；
-- [ ] 保存版本化评测基线；
+- [x] 自动运行服务健康检查和 benchmark（Day 13 runner、Day 14 demo）；
+- [x] 保存版本化评测基线（Day 11 阈值与基线报告）；
 - [ ] 完成一次 Profile 并解释 O0/O2 差异；
-- [ ] 能在 10 分钟内完整演示和讲解项目。
+- [x] 能在 10 分钟内完整演示和讲解项目（Day 15 分时讲稿）。
 
 ## 19. 风险与回退方案
 

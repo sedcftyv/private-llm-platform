@@ -5,7 +5,7 @@
 Embedding、FAISS、BGE Reranker、带引用生成、结构化报告、Prometheus 指标和脱敏
 日志，并用固定评测集与原始 benchmark 数据约束所有效果和性能结论。
 
-> 当前进度：Day 14。代码、文档、架构图、一键演示和全部真实实验产物已就绪。
+> 当前进度：Day 15。代码、文档、干净环境复现、证据审计和面试演示材料已就绪。
 
 ## 结果概览
 
@@ -301,6 +301,27 @@ uv lock --check
 快速单元/集成测试使用 mock backend，不加载真实生成模型。模型效果回归和性能测试与
 日常测试分开，避免把昂贵、波动的 GPU 测试混入普通开发循环。
 
+### 干净环境复现与证据审计
+
+以下脚本在 `/tmp` 创建独立源码快照和全新 Python 3.12 虚拟环境，严格按 `uv.lock`
+安装依赖，并执行 Ruff、pytest 和证据审计。它不会复用项目中的 `.venv`：
+
+```bash
+./scripts/verify_clean_reproduction.sh
+```
+
+只校验已保存的评测、benchmark 和文档数字时，不需要加载模型或 GPU：
+
+```bash
+.venv/bin/python scripts/audit_project.py
+```
+
+审计检查数据集规模、质量指标、回归门禁、24 个正式 benchmark 样本、2400 个请求和
+简历数字的文档可追溯性。Day 15 结果见
+[`artifacts/day15`](artifacts/day15/README.md)。面试讲解与演示顺序见
+[`docs/interview_guide.md`](docs/interview_guide.md) 和
+[`docs/demo_script.md`](docs/demo_script.md)。
+
 ## 项目结构
 
 ```text
@@ -313,8 +334,8 @@ private-llm-platform/
 │   └── evaluation/            # 检索/生成评分、回归与失败归因
 ├── tests/                     # 快速单元与集成测试
 ├── scripts/                   # 启动、演示、评测和 benchmark 入口
-├── artifacts/day1...day14/    # 可追溯的真实结果
-├── docs/architecture.md       # 架构与边界
+├── artifacts/day1...day15/    # 可追溯的真实结果与最终审计
+├── docs/                      # 架构、面试问答与演示讲稿
 ├── report.md                  # 最终实验报告
 ├── pyproject.toml
 └── uv.lock
@@ -352,6 +373,7 @@ private-llm-platform/
 - 监控：[`artifacts/day12`](artifacts/day12/README.md)
 - 容量：[`artifacts/day13`](artifacts/day13/README.md)
 - 一键演示：`artifacts/day14`
+- 干净环境复现与最终审计：[`artifacts/day15`](artifacts/day15/README.md)
 
 完整 15 天实现计划见
 [`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
