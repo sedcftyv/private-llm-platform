@@ -971,6 +971,14 @@ README 必须包含：
 - Prefix Caching 对共享前缀的收益；
 - SLO 下推荐的最大并发配置。
 
+### 15.1 Day 14 实现结果
+
+README 已按“企业问题—系统架构—安装复现—API—评测回归—监控容量—安全边界”
+重构，并新增 `docs/architecture.md`、`report.md`、环境变量示例和一键演示脚本。
+2026-12-11 的真实演示中，服务/注册表、fast/reasoning 路由、带引用 RAG、无答案
+拒答、Prometheus 指标、回归门禁和容量证据 7/7 通过；机器可读证据保存在
+`artifacts/day14/demo-output.json`。
+
 ## 16. 简历表述模板
 
 获得真实结果后再替换所有方括号：
@@ -979,17 +987,17 @@ README 必须包含：
 > 基于 vLLM 在单张 22 GB RTX 2080 Ti 上部署 Qwen3-4B FP16 服务，使用
 > FastAPI 构建统一模型网关，支持 Chat、Embedding、Rerank、知识问答和报告生成；
 > 构建文档分块、向量召回、CrossEncoder 重排及带引用生成的 RAG 链路，并实现
-> fast/reasoning 能力路由；建立包含 `[真实数量]` 条样本的回归评测集，通过
+> fast/reasoning 能力路由；建立包含 40 条样本的回归评测集，通过
 > Recall@K、MRR、事实覆盖率、引用正确率和拒答率进行分层评测与失败归因；接入
-> Prometheus 指标和结构化日志，并通过并发、CUDA Graph 与 Prefix Caching 实验，
-> 在 P95 TTFT `[真实数字]` ms 的约束下实现 `[真实数字]` requests/s。
+> Prometheus 指标和结构化日志，并通过并发、O0/O2 与 Prefix Caching 实验，
+> 在 P95 TTFT 774.54 ms、P95 TPOT 61.70 ms 下实现 3.652 requests/s。
 
 可拆分为：
 
 - 基于 vLLM 部署 Qwen3-4B OpenAI-compatible 服务，使用 FastAPI 实现统一模型
   网关、能力路由、流式转发、超时控制和统一错误处理；
 - 构建 Embedding 召回、FAISS 索引、Reranker 重排和带引用生成的 RAG 链路；
-- 建立 `[真实数量]` 条评测样本，通过 Recall@K、MRR、事实覆盖率、引用正确率和
+- 建立 40 条评测样本，通过 Recall@K、MRR、事实覆盖率、引用正确率和
   拒答率评估效果，并实现检索失败、重排失败、幻觉和超时归因；
 - 接入 Prometheus 与结构化日志，监控请求量、错误率、端到端延迟、Token 用量和
   模型路由分布；

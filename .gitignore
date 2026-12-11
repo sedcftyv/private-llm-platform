@@ -30,6 +30,7 @@ artifacts/day11/*.pid
 artifacts/day12/*.log
 artifacts/day12/*.pid
 artifacts/day13/logs/
+artifacts/day14/logs/
 
 # Rebuildable local vector indexes
 data/knowledge_base/

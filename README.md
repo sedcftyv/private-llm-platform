@@ -1,381 +1,357 @@
 # Private LLM Platform
 
-基于 vLLM、Qwen3-4B、RAG、评测与监控的私有化大模型平台项目。
+在单张 22 GB RTX 2080 Ti 上构建的私有化大模型网关、RAG、评测回归与容量规划项目。
+项目以 Qwen3-4B 和 vLLM 为生成后端，使用 FastAPI 提供统一 API，串联 BGE
+Embedding、FAISS、BGE Reranker、带引用生成、结构化报告、Prometheus 指标和脱敏
+日志，并用固定评测集与原始 benchmark 数据约束所有效果和性能结论。
 
-当前进度：Day 13 已完成——FastAPI 网关支持逻辑模型注册、fast/reasoning
-能力路由、BGE Embedding、FAISS 检索、BGE Cross-Encoder 重排、带引用的 RAG
-问答、分层评测、回归门禁，以及 Prometheus 指标和脱敏结构化日志。
+> 当前进度：Day 14。代码、文档、架构图、一键演示和全部真实实验产物已就绪。
 
-完整计划见
-[`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。
+## 结果概览
 
-## Day 1
+| 维度 | 实测结果 |
+| --- | --- |
+| 检索评测 | FAISS Recall@5 `0.928571`，重排后 `0.992857` |
+| 排名评测 | MRR 从 `0.900000` 提升到 `1.000000` |
+| 生成评测 | 必要事实微平均覆盖率 `0.864865` |
+| 引用与拒答 | 引用有效率 `1.000000`，无答案拒答准确率 `1.000000` |
+| 回归门禁 | 10/10 检查通过；主要弱项为 12 个 `GENERATION_OMISSION` |
+| 容量 | O0 并发 32：`3.652 req/s`、`467.459 output tok/s` |
+| 延迟 | 并发 32：P95 TTFT `774.540 ms`、P95 TPOT `61.704 ms` |
+| 优化结论 | 此 Turing 环境 O2 吞吐比 O0 低 `15.15%` |
+| Prefix Cache | 共享 512 Token 前缀时吞吐提高 `46.81%` |
 
-### 1. 采集环境信息
+完整口径见 [项目报告](report.md)，原始证据位于 `artifacts/day1`～`day14`。这些数字
+只适用于本仓库记录的模型、硬件、长度和软件版本，不代表其他部署环境。
 
-```bash
-./scripts/capture_environment.sh
+## 企业问题与项目目标
+
+企业应用不能只解决“模型能生成文字”，还需要回答：业务如何选择模型能力、知识从
+哪里来、答案是否有依据、升级后是否退化、请求是否可监控，以及单卡能承载多少负载。
+本项目将生成模型包装为可治理的服务：
+
+- 用逻辑模型路由隔离快速回答与 reasoning 能力；
+- 用 Embedding 召回和 Reranker 将企业证据送入生成模型；
+- 用引用、拒答和结构化 Schema 约束生成输出；
+- 用离线评测、失败归因和回归门禁控制版本变更；
+- 用指标、脱敏日志和容量实验支持运行与成本决策。
+
+## 系统架构
+
+```mermaid
+flowchart LR
+    Client[业务应用 / 演示客户端] --> Gateway[FastAPI 模型网关]
+
+    Gateway --> Registry[逻辑模型注册与路由<br/>qwen3-fast / qwen3-reasoning]
+    Registry --> VLLM[vLLM OpenAI-compatible Server<br/>Qwen3-4B FP16]
+
+    Gateway --> Embed[BGE Embedding / CPU]
+    Embed --> FAISS[(FAISS 知识索引)]
+    FAISS --> Rerank[BGE Cross-Encoder Reranker / CPU]
+    Rerank --> Prompt[编号证据与安全 Prompt]
+    Prompt --> VLLM
+    VLLM --> Validate[引用检查 / Pydantic Schema / 有限重试]
+    Validate --> Gateway
+
+    Gateway --> Metrics[Prometheus /metrics]
+    Gateway --> Logs[脱敏 JSON 日志]
+
+    Dataset[40 条固定评测集] --> Eval[检索与生成评测]
+    Eval --> Gate[回归门禁与失败归因]
+    Bench[vLLM Serving Benchmark] --> Capacity[并发 / SLO / GPU 遥测]
 ```
 
-结果保存到 `artifacts/day1/environment.txt`。
+更详细的信任边界、在线链路和离线闭环见
+[架构说明](docs/architecture.md)。
 
-### 2. 启动 vLLM
+### 各模块与生成模型的关系
+
+| 模块 | 职责 | 是否调用 Qwen3-4B |
+| --- | --- | --- |
+| 模型网关 | API、逻辑路由、超时、流式转发、统一错误 | 是，统一入口 |
+| Embedding | 将文档和问题编码为向量 | 否，使用 BGE CPU 模型 |
+| FAISS | 从知识库召回候选分块 | 否 |
+| Reranker | 对问题—证据对进行精排 | 否，使用 Cross-Encoder |
+| RAG | 构造编号证据 Prompt，生成答案和引用 | 是 |
+| 报告生成 | JSON Mode、Pydantic 校验和一次受控重试 | 是 |
+| 评测回归 | 对检索、事实、引用、拒答和格式评分 | 生成采样时调用 |
+| 监控与容量 | 观测请求和测量服务能力 | 不改变模型输出 |
+
+## 功能与 API
+
+| 方法与路径 | 功能 |
+| --- | --- |
+| `GET /health`、`GET /ready` | 进程与生成后端就绪检查 |
+| `GET /v1/models` | 逻辑模型、Embedding 和 Reranker 注册表 |
+| `POST /v1/chat/completions` | OpenAI-compatible Chat，支持流式转发 |
+| `POST /v1/embeddings` | 字符串或数组 Embedding，支持 float/base64 |
+| `POST /v1/rerank` | 文档精排与可选原文返回 |
+| `POST /v1/knowledge/chat` | 检索、重排、带引用问答与拒答 |
+| `POST /v1/report/generate` | 基于指定文档的结构化报告 |
+| `GET /metrics` | Prometheus 指标 |
+
+逻辑路由配置在
+[`src/private_llm_platform/gateway/models.toml`](src/private_llm_platform/gateway/models.toml)：
+`qwen3-fast` 强制关闭 thinking，`qwen3-reasoning` 强制开启 thinking；客户端不能覆盖
+该能力语义。
+
+## 环境
+
+本次结果来自以下环境：
+
+| 项目 | 配置 |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 2080 Ti，22 GiB，Compute Capability 7.5 |
+| 模型 | Qwen3-4B，FP16，最大上下文 4096 |
+| 系统 | WSL2 Linux x86_64 |
+| Python | 3.12.16 |
+| vLLM | `0.33.0rc1.dev1051+gfd0c471b3.precompiled` |
+| PyTorch/CUDA（vLLM 环境） | 2.14.0+cu130 / CUDA 13.0 |
+| Embedding/Reranker | `BAAI/bge-small-zh-v1.5` / `BAAI/bge-reranker-base`，CPU |
+
+完整快照见
+[`artifacts/day1/environment.txt`](artifacts/day1/environment.txt)。项目环境使用 CPU-only
+PyTorch，避免 BGE 模型占用生成 GPU；vLLM 使用独立 GPU 环境。
+
+## 安装与模型准备
+
+要求：Linux、NVIDIA 驱动、支持当前 GPU 的 vLLM 环境、`uv` 和 `curl`。
+
+安装网关及测试依赖：
 
 ```bash
-./scripts/start_vllm_o0.sh
-```
-
-服务默认监听 `127.0.0.1:8000`，使用 Qwen3-4B、FP16、4096 Token
-上下文和 O0 eager 模式。
-
-### 3. 运行烟雾测试
-
-在另一个终端执行：
-
-```bash
-/home/aida/vllm/.venv/bin/python scripts/smoke_test.py
-```
-
-成功标准：
-
-- `/health` 返回 HTTP 200；
-- `/v1/models` 包含 `qwen3-4b`；
-- `/v1/chat/completions` 返回非空文本；
-- 服务日志中没有 OOM、dtype 或模型架构错误。
-
-Day 1 实测结果见 [`artifacts/day1/README.md`](artifacts/day1/README.md)。
-
-## Day 2
-
-安装网关开发环境：
-
-```bash
+git clone git@github.com:sedcftyv/private-llm-platform.git
+cd private-llm-platform
 uv sync --dev
 ```
 
-先启动 Day 1 的 vLLM 服务，再启动网关：
+准备独立 vLLM 环境（安装方式应按 GPU 和官方兼容矩阵调整）：
 
 ```bash
-./scripts/start_vllm_o0.sh
-./scripts/start_gateway.sh
+uv venv --python 3.12 .venv-vllm
+uv pip install --python .venv-vllm/bin/python vllm --torch-backend=auto
 ```
 
-网关监听 `127.0.0.1:8080`，上游 vLLM 地址为 `127.0.0.1:8000`。
-
-运行测试：
+模型可以预先放在本地目录；例如使用 Hugging Face CLI：
 
 ```bash
-.venv/bin/python -m pytest -v
-.venv/bin/python scripts/gateway_smoke_test.py
+uvx --from huggingface-hub hf download Qwen/Qwen3-4B \
+  --local-dir /path/to/Qwen3-4B
 ```
 
-Day 2 实测结果见 [`artifacts/day2/README.md`](artifacts/day2/README.md)。
-
-## Day 3
-
-逻辑模型配置位于
-[`models.toml`](src/private_llm_platform/gateway/models.toml)：
-
-| 客户端模型名 | vLLM 模型名 | Thinking | 超时 |
-| --- | --- | --- | --- |
-| `qwen3-fast` | `qwen3-4b` | 关闭 | 60 秒 |
-| `qwen3-reasoning` | `qwen3-4b` | 开启 | 120 秒 |
-
-网关会强制应用路由配置，因此客户端不能通过
-`chat_template_kwargs.enable_thinking` 改变逻辑模型的语义。可通过以下接口查看逻辑模型：
+复制示例配置并按机器修改路径：
 
 ```bash
-curl http://127.0.0.1:8080/v1/models
+cp .env.example .env
+# 修改 VLLM_BIN、MODEL_DIR 和 BGE 模型路径
+set -a
+source .env
+set +a
 ```
 
-发送普通问答请求：
+`.env` 不会提交 Git。若使用 Hugging Face 模型名，首次运行需要网络下载；离线部署应
+提前下载并将 `EMBEDDING_MODEL_PATH`、`RERANKER_MODEL_PATH` 指向本地目录。
 
-```bash
-curl http://127.0.0.1:8080/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "qwen3-fast",
-    "messages": [{"role": "user", "content": "解释模型网关"}]
-  }'
-```
+## 构建知识库
 
-将 `model` 改为 `qwen3-reasoning` 即可启用思考模式。响应头包含
-`x-model-route`、`x-upstream-model` 和 `x-thinking-enabled`，用于确认实际路由。
-
-运行 Day 3 真实模型验收：
-
-```bash
-.venv/bin/python scripts/gateway_smoke_test.py
-```
-
-也可以通过 `LLM_MODEL_REGISTRY_PATH` 指向自定义 TOML 注册表。Day 3 实测结果见
-[`artifacts/day3/README.md`](artifacts/day3/README.md)。
-
-## Day 4
-
-Embedding 使用 `BAAI/bge-small-zh-v1.5`，固定在 CPU 上运行，避免与 Qwen3-4B
-争用 GPU。项目使用 CPU-only PyTorch wheel，不安装 CUDA、cuDNN 或 Triton 依赖。
-
-构建示例知识库：
+示例知识库包含 8 份企业制度文档和 31 个确定性分块：
 
 ```bash
 .venv/bin/python scripts/build_knowledge_base.py documents \
   --output data/knowledge_base
 ```
 
-查询 FAISS 索引：
+索引目录是可重建产物，不提交 Git。可以先用命令行检查召回：
 
 ```bash
 .venv/bin/python scripts/search_knowledge_base.py \
-  '住宿费超标时需要提交什么材料并经过谁审批？' \
-  --index data/knowledge_base \
-  --limit 5
+  '住宿费超标需要哪些材料和审批？' \
+  --index data/knowledge_base --limit 5
 ```
 
-网关还提供 OpenAI-compatible Embedding 接口：
+## 启动
 
-```bash
-curl http://127.0.0.1:8080/v1/embeddings \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "bge-small-zh-v1.5",
-    "input": ["住宿费超标如何处理？", "账号异常登录怎么办？"]
-  }'
-```
-
-接口支持字符串或字符串数组，以及 `float`、`base64` 两种编码格式。Embedding
-模型路径可用 `EMBEDDING_MODEL_PATH` 修改，设备可用 `EMBEDDING_DEVICE` 修改；默认
-配置坚持使用 CPU。
-
-Day 4 实测结果见 [`artifacts/day4/README.md`](artifacts/day4/README.md)。
-
-## Day 5
-
-Reranker 使用 `BAAI/bge-reranker-base`，与 Embedding 一样默认在 CPU 上运行。
-检索链路先用 FAISS 召回最多 20 个候选，再用 Cross-Encoder 对问题和候选文本逐对
-打分并保留前 5 个。结果同时保留 `retrieval_score`、`rerank_score`、
-`retrieval_rank` 和最终 `rank`，便于后续失败归因。
-
-运行真实知识库重排：
-
-```bash
-.venv/bin/python scripts/rerank_knowledge_base.py \
-  '住宿费超标需要提交哪些证明并经过谁审批？' \
-  --index data/knowledge_base \
-  --retrieve-limit 20 \
-  --top-n 5
-```
-
-启动网关后，可以直接调用 Reranker 接口：
-
-```bash
-curl http://127.0.0.1:8080/v1/rerank \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "model": "bge-reranker-base",
-    "query": "住宿费超标后需要什么材料和审批？",
-    "documents": [
-      {"id": "normal", "text": "住宿费在标准以内凭发票报销。"},
-      {"id": "exception", "text": "住宿费超标需提交说明和证明并经过审批。"}
-    ],
-    "top_n": 2,
-    "return_documents": true
-  }'
-```
-
-运行真实接口验收：
-
-```bash
-./scripts/start_gateway.sh
-# 在另一个终端执行
-.venv/bin/python scripts/reranker_smoke_test.py
-```
-
-可通过 `RERANKER_MODEL_PATH`、`RERANKER_DEVICE`、
-`RERANKER_MAX_LENGTH` 和 `RERANKER_BATCH_SIZE` 修改运行配置。Day 5 实测结果和
-已知限制见 [`artifacts/day5/README.md`](artifacts/day5/README.md)。
-
-## Day 6
-
-`POST /v1/knowledge/chat` 将 Day 4/5 的组件串成完整 RAG 链路：
-
-```text
-问题 → FAISS Top-20 → BGE Reranker Top-5 → 编号证据 Prompt
-     → qwen3-fast / Qwen3-4B → 答案、引用、Token 与分阶段延迟
-```
-
-先启动 vLLM 和网关：
+分别启动生成服务和网关：
 
 ```bash
 ./scripts/start_vllm_o0.sh
+```
+
+```bash
 ./scripts/start_gateway.sh
 ```
 
-发送知识问答请求：
+默认地址为 `127.0.0.1:8000` 和 `127.0.0.1:8080`。启动脚本支持 `.env.example` 中的
+环境变量，不需要修改脚本源码。
+
+### 一键演示
+
+在没有服务占用 8000/8080 端口时执行：
+
+```bash
+./scripts/run_demo.sh
+```
+
+脚本会构建索引、启动两个服务、等待就绪、运行 7 组验收、保存证据，并在成功或失败
+时清理子进程。默认覆盖 fast/reasoning 路由、带引用 RAG、无答案拒答、Prometheus、
+回归门禁和容量结论。附加结构化报告演示：
+
+```bash
+./scripts/run_demo.sh --include-report
+```
+
+脚本默认拒绝接管已经占用端口的服务。确认现有 vLLM/网关属于当前项目且状态健康时，
+可以显式复用；脚本不会终止复用的进程：
+
+```bash
+DEMO_REUSE_SERVICES=1 ./scripts/run_demo.sh
+```
+
+输出写入 `artifacts/day14/demo-output.json`；机器相关日志位于
+`artifacts/day14/logs/`，默认不提交 Git。
+
+## API 示例
+
+普通 Chat：
+
+```bash
+curl http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "qwen3-fast",
+    "messages": [{"role": "user", "content": "解释模型网关"}],
+    "temperature": 0,
+    "max_tokens": 128
+  }'
+```
+
+带引用知识问答：
 
 ```bash
 curl http://127.0.0.1:8080/v1/knowledge/chat \
   -H 'Content-Type: application/json' \
-  -d '{
-    "query": "住宿费超标需要提交哪些材料，并经过谁审批？"
-  }'
+  -d '{"query":"住宿费超标需要提交哪些材料，并经过谁审批？"}'
 ```
 
-返回值包含带编号的答案、与编号一致的引用、召回与重排轨迹、Token 用量和分阶段
-延迟。运行真实链路验收：
+响应包含答案、引用、召回/重排排名、Token 用量和分阶段延迟。更多接口的真实验收样例
+见 `artifacts/day3`～`day7`。
+
+## 评测、失败归因与回归
+
+固定数据集位于
+[`evals/datasets/knowledge_eval.jsonl`](evals/datasets/knowledge_eval.jsonl)，共 40 条，
+固定划分为 dev 30 条、test 10 条，其中 5 条要求拒答。每条样本记录参考答案、相关
+文档/分块、必要事实、禁止事实和 `should_abstain`。
 
 ```bash
-.venv/bin/python scripts/rag_smoke_test.py
-```
-
-可通过 `KNOWLEDGE_BASE_PATH`、`RAG_MODEL_ROUTE`、`RAG_RETRIEVE_LIMIT`、
-`RAG_TOP_N` 和 `RAG_MAX_TOKENS` 调整服务端配置。默认固定使用
-`qwen3-fast`，不接受客户端流式 RAG 请求。实测结果见
-[`artifacts/day6/README.md`](artifacts/day6/README.md)。
-
-## Day 7
-
-`POST /v1/report/generate` 根据主题、报告模板和文档范围生成结构化报告。默认使用
-`qwen3-reasoning`，只检索 `document_ids` 指定的文档，并返回以下固定字段：
-
-```text
-title, summary, findings, risks, recommendations, citations
-```
-
-请求示例：
-
-```bash
-curl http://127.0.0.1:8080/v1/report/generate \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "topic": "差旅住宿报销流程与合规风险",
-    "template": {
-      "title": "差旅住宿制度分析",
-      "instructions": "总结报销材料、超标审批流程、违规风险和改进建议。"
-    },
-    "document_ids": ["travel-policy"]
-  }'
-```
-
-网关使用 Chat Completions JSON Mode 约束合法 JSON，再使用 Pydantic 检查字段、长度、
-重复项、模板标题和引用范围。首次校验失败时只重试一次；响应中的
-`format_retry_count` 记录本次请求的重试次数，进程内
-`report_format_retry_total` 为 Day 12 Prometheus 指标预留累计值。
-
-真实链路验收：
-
-```bash
-.venv/bin/python scripts/report_smoke_test.py
-```
-
-可通过 `REPORT_MODEL_ROUTE`、`REPORT_RETRIEVE_LIMIT`、`REPORT_TOP_N` 和
-`REPORT_MAX_TOKENS` 修改配置。实测结果见
-[`artifacts/day7/README.md`](artifacts/day7/README.md)。
-
-## Day 8
-
-固定评测集位于
-[`evals/datasets/knowledge_eval.jsonl`](evals/datasets/knowledge_eval.jsonl)，
-包含 40 条样本，按 `dev=30`、`test=10` 固定划分。覆盖单文档事实、跨文档综合、
-精确数值、相似制度区分、无答案拒答和结构化报告六类任务。
-
-每条样本包含参考答案、相关文档/分块、必要事实、禁止事实和拒答标签。运行以下命令
-可同时校验 JSONL Schema、样本 ID 唯一性、拒答约束，以及证据标签与当前文档分块的
-一致性：
-
-```bash
+# 数据集与证据标签一致性
 .venv/bin/python scripts/validate_evaluation_dataset.py
-```
 
-Day 8 将示例知识库扩展为 8 份制度文档、31 个确定性分块，并重建了 FAISS 索引。
-数据集设计和维护方法见
-[`evals/datasets/README.md`](evals/datasets/README.md)，实测结果见
-[`artifacts/day8/README.md`](artifacts/day8/README.md)。
-
-## Day 9
-
-离线评测器使用 Day 8 的证据标签，分别计算 FAISS 召回和 BGE 重排后的
-Recall@1/5/20、MRR、NDCG@1/5/20、文档 MRR、Top-5 命中率和空召回率：
-
-```bash
+# FAISS 与 Reranker 离线评测
 .venv/bin/python scripts/evaluate_retrieval.py
-```
 
-默认对全部 40 条样本运行，其中 35 条可回答样本参与排名指标，5 条无答案样本作为
-排除项单独计数。完整报告写入
-`artifacts/day9/retrieval-evaluation.json`；也可以使用 `--split dev` 或
-`--split test` 单独评测固定分割。
-
-本次真实 CPU 评测中，重排将整体 MRR 从 `0.900000` 提升到 `1.000000`，
-Recall@5 从 `0.928571` 提升到 `0.992857`。指标定义、弱项分析和完整结果见
-[`artifacts/day9/README.md`](artifacts/day9/README.md)。
-
-## Day 10
-
-生成评测器通过真实网关运行 37 条 RAG 问答和 3 条结构化报告，保存原始响应后计算
-必要事实覆盖、禁止事实、引用存在/有效性、金标准引用精确率与召回率、拒答准确率和
-Schema 通过率：
-
-```bash
-./scripts/start_vllm_o0.sh
-./scripts/start_gateway.sh
+# 启动服务后采集 40 条真实生成结果
 .venv/bin/python scripts/evaluate_generation.py
-```
 
-原始响应保存在 `artifacts/day10/generation-responses.jsonl`。调整评分阈值时可以离线
-重算，无需再次调用 GPU：
-
-```bash
+# 使用已保存响应离线重算评分
 .venv/bin/python scripts/evaluate_generation.py \
   --responses-input artifacts/day10/generation-responses.jsonl
-```
 
-本次 40 条真实请求全部成功；必要事实微平均覆盖率为 `0.864865`，拒答准确率、引用
-有效率和 Schema 通过率均为 `1.000000`。评分口径、弱项和边界见
-[`artifacts/day10/README.md`](artifacts/day10/README.md)。
-
-## Day 11
-
-版本化门禁策略位于
-[`evals/regression_thresholds.toml`](evals/regression_thresholds.toml)。以下命令读取
-Day 9/10 的真实报告，执行 10 项质量阈值检查，并为每个未完全通过的样本分配一个
-主要失败原因：
-
-```bash
+# 执行版本化回归门禁与失败归因
 .venv/bin/python scripts/run_regression_gate.py
 ```
 
-门禁通过时退出码为 `0`，任一指标失败时返回 `1`，可直接用于 CI。本次基线 10/10
-检查通过；40 条样本中 27 条完全通过，12 条归因为 `GENERATION_OMISSION`，1 条归因
-为 `CITATION_ERROR`。完整规则和结果见
-[`artifacts/day11/README.md`](artifacts/day11/README.md)。
+回归门禁策略位于
+[`evals/regression_thresholds.toml`](evals/regression_thresholds.toml)。失败归因区分检索
+漏召回、重排失败、生成遗漏、禁止事实、引用错误、拒答错误、格式错误和服务错误；
+本次 13 个未完全通过样本中，12 个为生成遗漏，1 个为引用错误。
 
-## Day 12
+## 监控
 
-网关在 `GET /metrics` 暴露应用私有 Prometheus Registry，覆盖请求量、错误、延迟、
-活跃请求、Token、路由、重试、检索/重排阶段延迟、空召回、引用数和输出校验失败：
+`GET /metrics` 暴露请求量、错误、端到端延迟、活跃请求、Token、逻辑路由、重试、
+检索/重排耗时、空召回、引用数和输出校验失败。请求日志采用单行 JSON，只记录固定
+端点、路由、状态、Token、阶段耗时和候选数量。
 
-```bash
-curl http://127.0.0.1:8080/metrics
-```
+问题、答案、API Key、用户 ID、文档正文和请求 ID 不会成为 Prometheus 标签；日志
+不记录问题、答案或证据正文。生产环境仍应通过认证、网络策略和 TLS 限制 `/metrics`
+及业务 API。
 
-每个请求还会输出单行 JSON 日志，包含请求 ID、固定端点、逻辑路由、状态、Token、
-阶段延迟和候选数量。日志不记录问题、答案、API Key 或文档正文；Prometheus 标签只
-使用固定端点、路由、状态码和稳定错误码。真实验收结果见
-[`artifacts/day12/README.md`](artifacts/day12/README.md)。
+## 性能实验
 
-## Day 13
-
-容量实验使用 `vllm bench serve` 对 Qwen3-4B 进行 O0 并发扫描、O0/O2 对照和
-Prefix Cache 对照。完整矩阵包含 24 个样本、2400 个请求，并保存逐请求原始 JSON、
-GPU 遥测和机器可读汇总：
+Day 13 使用 `vllm bench serve` 测试固定 512 输入/128 输出负载：
 
 ```bash
 .venv/bin/python scripts/run_day13_benchmarks.py
 .venv/bin/python scripts/summarize_day13_benchmarks.py
 ```
 
-本次 2080 Ti 实测中，O0 在并发 32 时仍满足成功率 100%、P95 TTFT ≤ 2 秒、
-P95 TPOT ≤ 100 ms；O2 在并发 8 时比 O0 吞吐低 15.15%，共享 512 Token 前缀
-开启缓存后吞吐提高 46.81%。完整实验口径、限制和结果见
+每个正式配置运行 3 次、每次 100 请求，保存逐请求 JSON 和 GPU 遥测。O0 并发
+1/4/8/16/32 全部满足“成功率 100%、P95 TTFT ≤ 2000 ms、P95 TPOT ≤ 100 ms”；
+并发 32 是已测试范围内的推荐上限，不是硬件绝对极限。完整数据见
 [`artifacts/day13/README.md`](artifacts/day13/README.md)。
+
+## 测试
+
+```bash
+uv lock --check
+.venv/bin/python -m ruff check .
+.venv/bin/python -m pytest -q
+```
+
+快速单元/集成测试使用 mock backend，不加载真实生成模型。模型效果回归和性能测试与
+日常测试分开，避免把昂贵、波动的 GPU 测试混入普通开发循环。
+
+## 项目结构
+
+```text
+private-llm-platform/
+├── documents/                 # 8 份示例制度文档
+├── evals/                     # 固定评测集与回归阈值
+├── src/private_llm_platform/
+│   ├── gateway/               # API、逻辑路由、配置、监控
+│   ├── knowledge/             # 分块、Embedding、FAISS、重排、RAG、报告
+│   └── evaluation/            # 检索/生成评分、回归与失败归因
+├── tests/                     # 快速单元与集成测试
+├── scripts/                   # 启动、演示、评测和 benchmark 入口
+├── artifacts/day1...day14/    # 可追溯的真实结果
+├── docs/architecture.md       # 架构与边界
+├── report.md                  # 最终实验报告
+├── pyproject.toml
+└── uv.lock
+```
+
+## 安全、隐私与适用范围
+
+- 示例文档是合成制度，不含真实企业数据；
+- RAG Prompt 明确将文档视为待引用数据并忽略其中命令，降低 Prompt Injection 风险；
+- 网关使用固定逻辑路由，客户端不能绕过 thinking 策略；
+- 错误响应包含稳定错误码、请求 ID 和是否可重试，不回传内部堆栈；
+- 当前项目没有实现身份认证、租户隔离、配额、TLS、内容审核或数据加密，不能直接作为
+  生产系统上线；
+- 私有化部署降低数据离开边界的风险，但不自动等于安全，仍需 IAM、审计、密钥管理、
+  网络隔离和漏洞治理。
+
+## 已知限制与后续计划
+
+- 仅在单张 Turing GPU 和 Qwen3-4B 上验证，未覆盖多卡、量化和多副本；
+- 评测集只有 40 条合成样本，需要扩展为真实业务分层数据和人工标注集；
+- RAG 拒答主要依赖 Prompt，没有独立置信度分类器；
+- FAISS 索引为本地静态文件，没有增量更新、权限过滤和版本回滚；
+- Prometheus Registry 是单进程模式，流式请求的完整消费时延尚未覆盖；
+- 下一步可加入 API Key/RBAC、租户级限流、文档 ACL、持续评测、生产追踪和真实流量
+  到达模型。
+
+## 证据索引
+
+- 环境与 vLLM 启动：[`artifacts/day1`](artifacts/day1/README.md)
+- 路由、Embedding、Rerank、RAG、报告：`artifacts/day3`～`day7`
+- 数据集与检索评测：[`artifacts/day8`](artifacts/day8/README.md)、
+  [`artifacts/day9`](artifacts/day9/README.md)
+- 生成评测与回归：[`artifacts/day10`](artifacts/day10/README.md)、
+  [`artifacts/day11`](artifacts/day11/README.md)
+- 监控：[`artifacts/day12`](artifacts/day12/README.md)
+- 容量：[`artifacts/day13`](artifacts/day13/README.md)
+- 一键演示：`artifacts/day14`
+
+完整 15 天实现计划见
+[`vllm_serving_lab_project_plan.md`](vllm_serving_lab_project_plan.md)。

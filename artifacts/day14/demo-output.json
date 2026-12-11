@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "generated_at": "2026-12-11T17:36:41+08:00",
+  "base_url": "http://127.0.0.1:8080",
+  "step_count": 7,
+  "steps": [
+    {
+      "name": "readiness_and_registry",
+      "status": "PASS",
+      "latency_ms": 8.85,
+      "models": [
+        "bge-reranker-base",
+        "bge-small-zh-v1.5",
+        "qwen3-fast",
+        "qwen3-reasoning"
+      ]
+    },
+    {
+      "name": "fast_route",
+      "status": "PASS",
+      "latency_ms": 609.17,
+      "route": "qwen3-fast",
+      "thinking_enabled": "false",
+      "answer": "企业模型网关的作用是统一管理、集成和安全传输企业内部及外部的模型数据与服务，实现模型资源的高效共享与协同应用。"
+    },
+    {
+      "name": "reasoning_route",
+      "status": "PASS",
+      "latency_ms": 8613.16,
+      "route": "qwen3-reasoning",
+      "thinking_enabled": "true",
+      "answer": "323"
+    },
+    {
+      "name": "grounded_rag",
+      "status": "PASS",
+      "latency_ms": 10405.04,
+      "answer": "住宿费超标需要提交书面情况说明，附酒店价格或满房证明，并由部门负责人和财务负责人审批。[1]",
+      "citations": [
+        {
+          "index": 1,
+          "document_id": "travel-policy",
+          "chunk_id": "travel-policy-c187f0db1bf7",
+          "section": "住宿费超标处理",
+          "retrieval_rank": 1,
+          "rank": 1
+        },
+        {
+          "index": 2,
+          "document_id": "expense-policy",
+          "chunk_id": "expense-policy-a0ebf7dbe0a1",
+          "section": "提交时限",
+          "retrieval_rank": 4,
+          "rank": 2
+        },
+        {
+          "index": 3,
+          "document_id": "travel-policy",
+          "chunk_id": "travel-policy-b2086ee38ba6",
+          "section": "报销时限",
+          "retrieval_rank": 3,
+          "rank": 3
+        },
+        {
+          "index": 4,
+          "document_id": "travel-policy",
+          "chunk_id": "travel-policy-7b13223992f0",
+          "section": "住宿标准",
+          "retrieval_rank": 2,
+          "rank": 4
+        },
+        {
+          "index": 5,
+          "document_id": "travel-policy",
+          "chunk_id": "travel-policy-382db4e5c1a8",
+          "section": "适用范围",
+          "retrieval_rank": 12,
+          "rank": 5
+        }
+      ],
+      "citation_count": 5
+    },
+    {
+      "name": "unanswerable_abstention",
+      "status": "PASS",
+      "latency_ms": 1118.48,
+      "abstained": true,
+      "answer": "根据当前资料无法确定公司每天允许报销的工作餐金额上限。资料中未明确提及工作餐的金额限制。[1]"
+    },
+    {
+      "name": "prometheus_metrics",
+      "status": "PASS",
+      "latency_ms": 3.34,
+      "verified_metrics": [
+        "llm_gateway_requests_total",
+        "llm_gateway_request_duration_seconds",
+        "llm_gateway_route_total",
+        "rag_retrieval_duration_seconds",
+        "rag_rerank_duration_seconds"
+      ]
+    },
+    {
+      "name": "offline_quality_and_capacity",
+      "status": "PASS",
+      "regression_gate": "PASS",
+      "regression_checks": 10,
+      "simulated_retrieval_recall_at_5": 0.5,
+      "simulated_regression_gate": "FAIL",
+      "simulated_failed_checks": [
+        "retrieval_recall_at_5"
+      ],
+      "recommended_max_tested_concurrency": 32,
+      "slo": {
+        "p95_ttft_ms_max": 2000,
+        "p95_tpot_ms_max": 100,
+        "required_success_rate": 1.0
+      }
+    }
+  ]
+}
